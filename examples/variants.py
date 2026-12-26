@@ -49,6 +49,11 @@ def takeover_weeks(df, group):
     return None if end is None else (end - reached(df, group, 0.1)) / pd.Timedelta(weeks=1)
 
 
+def strength(share):
+    """Power follows share. Shares under 1% are left silent: they are 20 dB down and would only blur the picture."""
+    return np.sqrt(share.where(share >= 0.01, 0))
+
+
 def build():
     df = load()
     first, last = df.index[0], df.index[-1]
@@ -80,8 +85,8 @@ def build():
     pan = dict(zip(GROUPS, np.linspace(-0.7, 0.7, len(GROUPS))))
     sound = au.Soundscape(end + 1.8, wet=0.15)
     for group, (instrument, note, _) in GROUPS.items():
-        sound.glide(group, at, au.midi(note), instrument, pan[group], strength=np.sqrt(df[group]))
-    sound.glide("Others", at, au.midi("E2"), "strings", 0.0, strength=np.sqrt(df["Others"]), role="bed", db=-8)
+        sound.glide(group, at, au.midi(note), instrument, pan[group], strength=strength(df[group]))
+    sound.glide("Others", at, au.midi("E2"), "strings", 0.0, strength=strength(df["Others"]), role="bed", db=-8)
     lead = {g: reached(df, g, 0.5) for g in list(GROUPS)[1:]}
     sound.notes("takeover", when(list(lead.values()), first), [au.midi(GROUPS[g][1]) + 12 for g in lead], voice="glass",
                 pan=[pan[g] for g in lead], role="landmark", db=2)
@@ -120,5 +125,5 @@ def build():
             ("new year", "A click at the start of each year", "A time ruler.")],
         keys=[("Early, Alpha, Delta", key(list(GROUPS)[:3])), ("The Omicron family", key(list(GROUPS)[3:]))],
         credit=(f"CDC variant proportions, to {last:%d %B %Y}. Weighted estimates until May 2025, then raw shares over four weeks, from few samples in late 2026. "
-                "Pitch shows the order of arrival and nothing else. A share says nothing about how many people were infected."),
+                "Pitch shows the order of arrival and nothing else. Shares under 1% are not played. A share says nothing about how many people were infected."),
     )

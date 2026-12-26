@@ -8,8 +8,9 @@ __ICON__
 <style>
 :root{color-scheme:dark;--surface:#191919;--raised:#242424;--line:#383838;--text:#efefef;--muted:#9c9c9c;--accent:#338ced}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{background:var(--surface);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(14px,2.4vw,36px);gap:clamp(8px,1.6vh,18px)}
+html{height:100%}
+body{margin:0;min-height:100vh;min-height:100dvh}
+body{background:var(--surface);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(300px,1fr) auto;padding:clamp(14px,2.4vw,36px);gap:clamp(8px,1.6vh,18px)}
 h1{font-size:clamp(22px,2.7vw,40px);line-height:1.15;font-weight:600;margin:0;text-wrap:balance}
 header p{margin:8px 0 0;font-size:clamp(15px,1.45vw,21px);color:var(--muted);max-width:105ch;min-height:2.9em}
 header p.on{color:var(--text)}
@@ -22,8 +23,9 @@ nav a:first-child{font-weight:600;color:var(--text)}
 .here{stroke:var(--text)!important;stroke-width:2.5px!important}
 #place[hidden]{display:none}
 select{font:inherit;color:var(--text);background:var(--raised);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
-#stage{position:relative;min-height:0;display:flex;align-items:center;justify-content:center}
-#stage svg{width:100%;height:100%;display:block}
+/* The chart always keeps a usable size. If the controls do not fit under it, the page scrolls. */
+#stage{position:relative;display:grid;place-items:center;overflow:hidden}
+#stage svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 #stage.listen svg{visibility:hidden}
 #stage.listen::after{content:"Listening without the chart";position:absolute;color:var(--muted);font-size:20px}
 .pending{opacity:0}
@@ -51,7 +53,8 @@ thead th{border:0;color:var(--muted);font-weight:400}
 tbody th{font-weight:600;white-space:nowrap}
 dialog p{color:var(--muted);font-size:14px}
 #tip{position:fixed;pointer-events:none;background:var(--raised);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:14px;max-width:320px;display:none;z-index:2}
-@media(max-width:760px){body{height:auto;min-height:100%}#stage{height:46vh;overflow-x:auto;justify-content:flex-start}#stage svg{min-width:680px}.bar{flex-wrap:wrap}#seek{order:9;flex-basis:100%}dialog{padding:18px}}
+@media(max-height:560px){body{grid-template-rows:auto max(200px,calc(100dvh - 76px)) auto;padding-block:10px}header p{min-height:0}}
+@media(max-width:760px){body{grid-template-rows:auto max(300px,46vh) auto}#stage{overflow-x:auto}#stage svg{width:max(100%,var(--wide,680px))}.bar{flex-wrap:wrap}#seek{order:9;flex-basis:100%}dialog{padding:18px}}
 </style>
 </head>
 <body>
@@ -186,12 +189,14 @@ function locate() {
 // The audio clock drives everything on screen. outputLatency covers Bluetooth and HDMI delay.
 function now() {
   if (!playing) return offset;
-  return Math.max(0, Math.min(scene.seconds, ctx.currentTime - startedAt - (ctx.outputLatency || 0)));
+  return Math.max(0, Math.min(scene.seconds, ctx.currentTime - startedAt - Math.min(ctx.outputLatency || 0, 0.5)));
 }
 async function play() {
   if (playing || busy) return;
   busy = true;
   const mine = token;
+  $('play').textContent = 'Loading';
+  bringIntoView();
   try {
     stopKey();
     await audio();
@@ -205,13 +210,15 @@ async function play() {
       source.buffer = buffer;
       gain.gain.value = muted.has(i) ? 0 : 1;
       source.connect(gain).connect(ctx.destination);
-      source.start(at, offset);
+      // Quiet ends of a layer are left out of its recording, so it can start later than the scene.
+      const from = scene.layers[i].from || 0;
+      source.start(at + Math.max(0, from - offset), Math.max(0, offset - from));
       return { source, gain };
     });
     playing = true;
     $('play').textContent = 'Pause';
     requestAnimationFrame(frame);
-  } finally { busy = false; }
+  } finally { busy = false; if (!playing) $('play').textContent = 'Play'; }
 }
 function pause() {
   token++;
@@ -234,6 +241,11 @@ async function playKey(key) {
   keySource.buffer = buffer;
   keySource.connect(ctx.destination);
   keySource.start();
+}
+// On a small screen, playing puts the chart and the play button on screen together.
+function bringIntoView() {
+  const top = $('stage').getBoundingClientRect().top, bottom = document.querySelector('.bar').getBoundingClientRect().bottom;
+  if (top < 0 || bottom > innerHeight) scrollBy({ top: bottom - top > innerHeight ? top : bottom - innerHeight + 8, behavior: 'smooth' });
 }
 let last = 0;
 function frame() {
@@ -269,9 +281,12 @@ function show(i) {
   $('title').textContent = scene.title;
   $('count').textContent = `${index + 1} / ${scenes.length}`;
   $('seek').max = scene.seconds;
+  buffers.clear(); rendered.clear(); // decoded sound is large, so keep one scene at a time
   history.replaceState(null, '', '#' + scene.id);
   $('credit').textContent = 'Data: ' + scene.credit;
   $('stage').innerHTML = scene.svg;
+  $('stage').style.setProperty('--wide', scene.growth.length ? '0px' : '680px'); // a map is shown whole on a phone, other charts scroll
+  $('stage').scrollLeft = 0;
   const svg = $('stage').querySelector('svg');
   svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
   svg.removeAttribute('width'); svg.removeAttribute('height');
@@ -359,12 +374,21 @@ function draw(t, before) {
     if (playing && t > before && share > (g.shown || 0)) g.node.animate([{ opacity: 1 }, { opacity: 0.55 }], 500);
     g.shown = share;
   }
+  let moving = null;
   for (const c of curtains) {
     const p = Math.max(0, Math.min(1, (t - c.from) / (c.to - c.from))), x = c.box.x + p * c.box.width;
     c.cover.setAttribute('x', x);
     c.cover.setAttribute('width', p >= 1 ? 0 : c.box.width * (1 - p) + 2);
     c.head.setAttribute('x1', x); c.head.setAttribute('x2', x);
     c.head.style.visibility = p > 0 && p < 1 ? 'visible' : 'hidden';
+    if (p > 0 && p < 1) moving = c.head;
+  }
+  const stage = $('stage');
+  if (stage.scrollWidth > stage.clientWidth + 1 && (playing || t !== before || !t)) {
+    if (moving) {
+      const here = moving.getBoundingClientRect().left - stage.getBoundingClientRect().left;
+      stage.scrollLeft += here - stage.clientWidth * 0.7;
+    } else if (!t) stage.scrollLeft = 0;
   }
 }
 function pulse(m) {

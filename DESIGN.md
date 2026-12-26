@@ -75,6 +75,7 @@ This is what separates a soundscape from a string of beeps. It also limits load:
 - **No compressor or limiter.** Either would rewrite the loudness channel. Each scene gets a single gain.
 - **No sirens, coughs or heartbeats.** These are people's illnesses. A plain dry tap per case is enough, and it leaves the feeling to the listener.
 - **Reverb is decoration.** It creates the sense of a room and is the same for every value.
+- **The chart always has room.** On a small screen the page scrolls and the chart follows the moving line, so controls never squeeze it out.
 - **The chart appears as it sounds.** The audience's eye and ear get the same item at the same moment, and nobody reads ahead.
 - **Ask, listen, then tell.** Each scene opens with a question and a cue for what to listen for. The takeaway appears only at the end.
 - **A sound key replaces the legend.** Buttons play reference values. Layers can be muted, so a speaker can build the scene up one layer at a time.

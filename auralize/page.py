@@ -60,6 +60,13 @@ class Scene:
         return path
 
 
+def _trimmed(x, floor=1e-4):
+    """Cut the silence (below -80 dBFS) around a layer. Decoded audio is large, and phones have to hold every layer."""
+    loud = np.flatnonzero(np.abs(x).max(axis=1) > floor)
+    first, last = loud[0] // SR * SR, loud[-1] + 1  # start on a whole second
+    return {"audio": _mp3(x[first:last]), "from": int(first // SR)}
+
+
 def _mp3(x):
     buffer = io.BytesIO()
     sf.write(buffer, x, SR, format="MP3", bitrate_mode="VARIABLE", compression_level=0.45)
@@ -69,7 +76,7 @@ def _mp3(x):
 def _audio(layer, stem, gain):
     """Recorded sound, or the recipe for a layer that the page renders around the listener."""
     if layer.kind != "around":
-        return {"audio": _mp3(stem)}
+        return _trimmed(stem)
     p = layer.params
     used = sorted(set(p["source"].tolist()))
     return {"around": {
