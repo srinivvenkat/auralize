@@ -5,6 +5,7 @@ examples/data, so the scenes build offline.
 """
 
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import urlopen
@@ -285,13 +286,57 @@ def variants():
     return wide.div(wide.sum(axis=1), axis=0).round(4).reset_index()
 
 
+CLUSTERS = "https://raw.githubusercontent.com/SiyuChenOxf/USmeasles_outbreak/main"
+NCES = "https://nces.ed.gov/opengis/rest/services/K12_School_Locations"
+# Districts, students, unvaccinated students and positions as written in script_Figure2_updated.R of the same repository.
+GAINES = [("Seminole ISD", 2932, 452, -102.6451, 32.7187), ("Seagraves ISD", 479, 20, -102.5647, 32.9413), ("Loop ISD", 149, 59, -102.4054, 32.9028)]
+# School names in the state report that the federal files write differently. The freshman campus is placed at its high school.
+FEDERAL_NAMES = {"Dorman Freshman Campus": "Dorman High", "Montessori Academy - Spartanburg": "Montessori Academy",
+                 "SC School for the Blind Elem/Middle": "SC School for the Blind High", "SC School for the Deaf Elem/Middle": "SC School for the Deaf High"}
+
+
+def plain(name):
+    words = re.sub(r"[^a-z ]", "", name.lower().replace("-", " ").replace("&", " and ")).split()
+    return " ".join(w for w in words if w not in ("school", "schools", "elementary", "the", "of", "at"))
+
+
+def measles_clusters():
+    """Unvaccinated students by school in Spartanburg County and by district in Gaines County, with positions."""
+    where = {}
+    for survey in ("PRIVATESCH_1718", "PRIVATESCH_1920", "PRIVATESCH_2122", "PRIVATESCH_2324", "PUBLICSCH_2425"):  # newest wins
+        query = urlencode({"where": "STATE='SC' AND NMCNTY LIKE 'Spartanburg%'", "outFields": "NAME,LAT,LON", "returnGeometry": "false", "f": "json"})
+        for school in read_json(f"{NCES}/EDGE_GEOCODE_{survey}/MapServer/0/query?{query}")["features"]:
+            where[plain(school["attributes"]["NAME"])] = (school["attributes"]["LON"], school["attributes"]["LAT"])
+    df = pd.read_excel(f"{CLUSTERS}/SC_Spartanburg_Detailed_Calculations.xlsx", sheet_name="SC_1_All_Schools")
+    df = df[pd.to_numeric(df["#"], errors="coerce").notna()]
+    rows = [("Gaines", *g) for g in GAINES]
+    for name, students, unvaccinated in zip(df["School Name"], df.Students, df.Unvaccinated):
+        lon, lat = where.get(plain(FEDERAL_NAMES.get(name, name)), (None, None))
+        rows.append(("Spartanburg", name, int(students), int(unvaccinated), lon, lat))
+    return pd.DataFrame(rows, columns=["county", "place", "students", "unvaccinated", "longitude", "latitude"])
+
+
+def county_outlines(codes):
+    """The outer ring of each county, in degrees."""
+    topo = read_json(ATLAS)
+    scale, shift = np.array(topo["transform"]["scale"]), np.array(topo["transform"]["translate"])
+    out = {}
+    for g in topo["objects"]["counties"]["geometries"]:
+        if g["id"] in codes:
+            arcs = [np.cumsum(topo["arcs"][i if i >= 0 else ~i], axis=0) * scale + shift for i in arcs_of(g)]
+            out[codes[g["id"]]] = np.concatenate([a if i >= 0 else a[::-1] for i, a in zip(arcs_of(g), arcs)]).round(4).tolist()
+    return out
+
+
 def main():
     counties, states, outline = atlas()
     (DATA / "us-places.json").write_text(json.dumps(state_places(states, outline), separators=(",", ":")))
     (DATA / "us-states.json").write_text(json.dumps(outline, separators=(",", ":")))
+    (DATA / "measles-counties.json").write_text(json.dumps(county_outlines({48165: "Gaines", 45083: "Spartanburg"}), separators=(",", ":")))
     for name, df in {
         "measles_tycho_1928-2002.csv": tycho(states),
         "measles_jhu_county.csv": jhu(counties, states),
+        "measles_clusters.csv": measles_clusters(),
         "flu_percent_positive.csv": flu(),
         "flu_admissions.csv": flu_admissions(),
         "flu_ilinet.csv": ilinet(),

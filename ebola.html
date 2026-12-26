@@ -258,7 +258,7 @@ function frame() {
 }
 function seek(t) {
   const resume = playing;
-  pause(); offset = t; last = t; draw(t, t);
+  pause(); offset = t; last = t; draw(t, NaN); // NaN: nothing came before, so follow the playhead but pulse nothing
   if (resume) play();
 }
 
@@ -383,6 +383,8 @@ function draw(t, before) {
     c.head.style.visibility = p > 0 && p < 1 ? 'visible' : 'hidden';
     if (p > 0 && p < 1) moving = c.head;
   }
+  // Between panels, turn to the one that plays next.
+  if (!moving && t > 0 && curtains.some(c => c.to <= t)) moving = curtains.find(c => c.from >= t)?.head;
   const stage = $('stage');
   if (stage.scrollWidth > stage.clientWidth + 1 && (playing || t !== before || !t)) {
     if (moving) {

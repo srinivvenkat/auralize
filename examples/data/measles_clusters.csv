@@ -1,0 +1,97 @@
+county,place,students,unvaccinated,longitude,latitude
+Gaines,Seminole ISD,2932,452,-102.6451,32.7187
+Gaines,Seagraves ISD,479,20,-102.5647,32.9413
+Gaines,Loop ISD,149,59,-102.4054,32.9028
+Spartanburg,Boiling Springs Elementary,852,167,-81.984329,35.038351
+Spartanburg,Boiling Springs High,2781,236,-81.973348,35.04769
+Spartanburg,Center,15,3,,
+Spartanburg,James H. Hendrix Elementary,661,87,-82.005135,35.00415
+Spartanburg,Libertas Academy - Boiling Springs,822,211,-81.982773,35.056762
+Spartanburg,Shoally Creek Elementary,807,113,-81.953397,35.028486
+Spartanburg,Sugar Ridge Elementary,890,200,-82.016375,35.050274
+Spartanburg,Campobello-Gramling School,797,158,-82.145663,35.101735
+Spartanburg,Holly Springs-Motlow Elementary,482,98,-82.189227,35.051296
+Spartanburg,Landrum High,516,33,-82.164593,35.139683
+Spartanburg,Carlisle-Foster's Grove Elementary,513,128,-81.907801,35.060573
+Spartanburg,Chesnee Elementary,607,43,-81.876304,35.146024
+Spartanburg,Chesnee High,715,35,-81.861634,35.132902
+Spartanburg,Chesnee Middle,585,46,-81.859205,35.133335
+Spartanburg,Cooley Springs-Fingerville Elementary,314,72,-81.975829,35.150424
+Spartanburg,Rainbow Lake Middle,998,178,-81.98061,35.102077
+Spartanburg,Cowpens Elementary,394,17,-81.818469,35.026459
+Spartanburg,Mountain View Christian Academy,153,28,-81.815331,35.046285
+Spartanburg,Abner Creek Academy,784,95,-82.163731,34.869583
+Spartanburg,Beech Springs Middle,645,59,-82.13062,34.925219
+Spartanburg,Berry Shoals Elementary,509,34,-82.074199,34.89969
+Spartanburg,Duncan Elementary School of the Arts,587,51,-82.128115,34.930365
+Spartanburg,Florence Chapel Middle,502,48,-82.072494,34.898384
+Spartanburg,James Byrnes Freshman Academy,880,87,-82.129654,34.928479
+Spartanburg,James F. Byrnes High,2350,150,-82.12786,34.933095
+Spartanburg,Tyger River Elementary,510,55,-82.150687,34.954079
+Spartanburg,Abner Creek Middle,713,77,-82.16509,34.866639
+Spartanburg,Boiling Springs Middle,1114,278,-82.007035,35.065104
+Spartanburg,Chapman High,1012,129,-82.100305,35.062634
+Spartanburg,Inman Elementary,456,96,-82.096537,35.047788
+Spartanburg,Inman Intermediate,365,63,-82.09822,35.05183
+Spartanburg,New Prospect Elementary,391,71,-82.045766,35.128084
+Spartanburg,Oakland Elementary,653,111,-82.006427,35.068359
+Spartanburg,T. E. Mabry Middle,415,79,-82.098932,35.049536
+Spartanburg,Landrum Middle,218,23,-82.172466,35.176308
+Spartanburg,O. P. Earle Elementary,448,60,-82.175469,35.176817
+Spartanburg,D. R. Hill Middle,533,64,-82.165207,34.978168
+Spartanburg,Lyman Elementary,693,79,-82.163171,34.97633
+Spartanburg,Mayo Elementary,314,33,-81.855244,35.086495
+Spartanburg,Anderson Mill Elementary,633,45,-82.003639,34.883493
+Spartanburg,R. P. Dawkins Middle,764,53,-81.975998,34.901902
+Spartanburg,River Ridge Elementary,764,81,-82.070932,34.88462
+Spartanburg,Pacolet Elementary,429,21,-81.767447,34.903983
+Spartanburg,Pauline-Glenn Springs Elementary,498,33,-81.870119,34.832061
+Spartanburg,Reidville Elementary,645,79,-82.107268,34.860402
+Spartanburg,Dorman Freshman Campus,906,59,-81.971507,34.849447
+Spartanburg,Dorman High,2870,118,-81.971507,34.849447
+Spartanburg,L. E. Gable Middle,779,45,-81.946007,34.855912
+Spartanburg,Roebuck Elementary,873,142,-81.959891,34.875432
+Spartanburg,St. Paul United Methodist Preschool,26,0,,
+Spartanburg,Arcadia Elementary,395,17,-81.991016,34.964365
+Spartanburg,Broome High,875,29,-81.844197,34.986479
+Spartanburg,Cannons Elementary,339,18,-81.863283,35.011269
+Spartanburg,Carver Middle,640,32,-81.927208,34.93726
+Spartanburg,Cedar Springs Academy,38,3,-81.882361,34.911561
+Spartanburg,Clifdale Middle,561,15,-81.836591,34.977843
+Spartanburg,Drayton Mills Elementary,787,48,-81.900147,34.972378
+Spartanburg,E. P. Todd School,462,57,-81.903038,34.911463
+Spartanburg,Eddlemon Adventist School,55,12,-81.964532,34.927495
+Spartanburg,Fairforest Elementary,839,147,-82.061449,34.981769
+Spartanburg,Fairforest Middle,341,33,-82.013161,34.94998
+Spartanburg,Global Academy of SC,607,478,-82.062445,34.940625
+Spartanburg,GREEN Charter School Spartanburg,415,56,-82.006018,34.936279
+Spartanburg,High Point Academy,1297,169,-82.022591,34.98507
+Spartanburg,Jesse Boyd Elementary,507,46,-81.877665,34.957577
+Spartanburg,Jesse S. Bobo Elementary,367,23,-81.980941,34.947711
+Spartanburg,Legacy Christian School,11,1,-81.964229,34.921812
+Spartanburg,Lone Oak Elementary,363,16,-81.971855,34.989009
+Spartanburg,Mary H. Wright Elementary,392,12,-81.926274,34.938355
+Spartanburg,McCracken Middle,957,36,-81.870289,34.976774
+Spartanburg,Meeting Street Academy - Spartanburg,216,1,-81.928371,34.94916
+Spartanburg,Montessori Academy - Spartanburg,24,2,-81.930781,34.94183
+Spartanburg,Mountain View Preparatory,554,81,-82.008014,35.000604
+Spartanburg,Oakbrook Preparatory Schools,360,39,-82.015191,34.945164
+Spartanburg,Pine St. Elementary,620,32,-81.910715,34.944126
+Spartanburg,SC School for the Blind Elem/Middle,20,1,-81.882361,34.911561
+Spartanburg,SC School for the Blind High,26,2,-81.882361,34.911561
+Spartanburg,SC School for the Deaf Elem/Middle,50,8,-81.882361,34.911561
+Spartanburg,SC School for the Deaf High,33,8,-81.882361,34.911561
+Spartanburg,Spartanburg Christian Academy,605,106,-82.007651,35.00445
+Spartanburg,Spartanburg Day School,484,25,-81.892121,34.97629
+Spartanburg,Spartanburg High,2152,80,-81.879378,34.97958
+Spartanburg,Spartanburg Preparatory School,400,25,-81.929526,34.941903
+Spartanburg,St. Paul the Apostle Catholic School,36,0,-81.925801,34.95247
+Spartanburg,The Cleveland Academy of Leadership,498,42,-81.948963,34.958494
+Spartanburg,West View Elementary,649,44,-82.002909,34.925846
+Spartanburg,Westgate Christian School,310,165,-81.994591,34.92512
+Spartanburg,Woodland Heights Elementary,393,24,-81.964095,34.930051
+Spartanburg,Wellford Academy of Science and Technology,592,88,-82.093326,34.95072
+Spartanburg,Woodruff Elementary,651,16,-82.014675,34.730956
+Spartanburg,Woodruff High,852,23,-82.022624,34.73214
+Spartanburg,Woodruff Middle,699,35,-82.016742,34.73593
+Spartanburg,Woodruff Primary,627,59,-82.01197,34.730735

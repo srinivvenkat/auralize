@@ -13,7 +13,7 @@ import auralize as au
 from auralize import synth
 from auralize.synth import SR
 from demos import anscombe, barley
-from examples import ebola, flu, flu_severity, flu_wave, india, resurgence, vaccine, variants, virginia
+from examples import clusters, ebola, flu, flu_severity, flu_wave, india, resurgence, vaccine, variants, virginia
 
 
 @pytest.fixture(scope="module")
@@ -87,6 +87,36 @@ def test_resurgence_is_one_tap_per_person():
     assert pd.Series(week).value_counts().sort_index().tolist() == expected.tolist()
     steps = resurgence.growth(df, resurgence.places(df))
     assert all(s[-1][1] == 1 for s in steps)
+
+
+def test_county_taps_are_ten_students_each():
+    df = clusters.load()
+    borders, middles = clusters.outlines()
+    dots = clusters.students(df, borders, middles, np.random.default_rng(0))
+    placed = df.dropna()
+    for county, group in placed.groupby("county"):
+        mine = dots[dots.county == county]
+        assert abs(len(mine) * clusters.PER_TAP - group.unvaccinated.sum()) <= clusters.PER_TAP
+        assert clusters.inside(mine[["east", "north"]].to_numpy(), borders[county]).all()
+        # Scattering must not move the crowd: its middle stays within a mile and a half of the schools' middle.
+        where = clusters.miles(group.longitude, group.latitude, middles[county])
+        assert np.abs(mine[["east", "north"]].mean() - np.average(where, axis=0, weights=group.unvaccinated)).max() < 1.5
+    assert df.unvaccinated.sum() - placed.unvaccinated.sum() == 3
+
+
+def test_county_averages_sound_alike_and_taps_do_not():
+    share = clusters.averages(clusters.load())
+    assert share.round(3).to_dict() == {"Gaines": 0.851, "Spartanburg": 0.888}
+    stems = clusters.build().sound.dry()
+    pitch, energy = {}, {}
+    for county, start in clusters.STARTS.items():
+        pitch[county] = heard_pitch(stems["average"][int((start + 0.5) * SR) :])
+        first = int((start + clusters.OPENING) * SR)
+        energy[county] = (stems["unvaccinated students"][first : first + int(clusters.SWEEP * SR)] ** 2).sum()
+    heard = au.scale(list(pitch.values()), [au.midi(p) for p in clusters.COVERAGE], (0, 1))
+    assert np.abs(heard - share[list(pitch)]).max() < 0.01
+    assert abs(pitch["Spartanburg"] - pitch["Gaines"]) < 1
+    assert 8 < energy["Spartanburg"] / energy["Gaines"] < 16  # 12 times as many students
 
 
 def test_flu_takeaway():
@@ -289,7 +319,7 @@ def test_from_chart_refuses_what_it_cannot_translate():
 
 
 @pytest.mark.parametrize("module", [
-    anscombe, barley, flu, flu_severity, flu_wave, india, resurgence, vaccine, variants, virginia, ebola.drc, ebola.west_africa, ebola.pace])
+    anscombe, barley, clusters, flu, flu_severity, flu_wave, india, resurgence, vaccine, variants, virginia, ebola.drc, ebola.west_africa, ebola.pace])
 def test_marks_match_onsets_and_mix_is_clean(module):
     """Every mark on the chart has a sound, in the same order, and nothing clips."""
     import re

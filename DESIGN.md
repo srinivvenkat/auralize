@@ -1,6 +1,6 @@
 # Auralize: design
 
-Auralize turns an Altair chart into a short stereo soundscape that a speaker can play in a talk. The subject is epidemiology, mobility and public health. This document sets out the design and the reason for each choice. Eleven worked scenes implement it, grouped by disease, and two classic datasets remain as teaching demos.
+Auralize turns an Altair chart into a short stereo soundscape that a speaker can play in a talk. The subject is epidemiology, mobility and public health. This document sets out the design and the reason for each choice. Twelve worked scenes implement it, grouped by disease, and two classic datasets remain as teaching demos.
 
 **On the name.** We *auralize* data as we would *visualize* it, a use of the word that goes back to early 1990s papers on listening to computer programs [10, 11]. In acoustics the word means rendering a modelled sound field audible [12]. The technique here is **sonification**, and that is the term to use in a paper.
 
@@ -96,7 +96,22 @@ Taps are counted on each state's running total, so small years carry over instea
 
 This picks up where the first scene falls silent. Every confirmed case since January 2025 is one tap, placed by longitude, at 0.4 s per week. Circles grow on the map as cases are reported. The sound starts near the centre in Texas, moves left to Utah and right to South Carolina, then settles over Pennsylvania and Wisconsin and thickens. A low gong marks 17 November 2026, when elimination status was lost.
 
-The two measles scenes use different units, 25 per 100,000 and one person. **They must not be compared by loudness.** The page states the unit each time.
+The measles scenes use different units: 25 per 100,000, one person, and ten students. **They must not be compared by loudness.** The page states the unit each time.
+
+### Measles: two counties, one average
+*Can two counties with the same average carry different risk?*
+
+Two of the large US measles outbreaks of 2025 and 2026 centred on Gaines County, Texas, and Spartanburg County, South Carolina. In a table they look alike: 85.1% and 88.8% of students vaccinated. The scene follows a preprint by Chen, Hupert and Bento, which argues that the average hides where unvaccinated students are.
+
+Each county opens on a held string tone whose pitch is its average. The two tones are less than a semitone apart. The tone then steps back, and the map plays from west to east with one tap for every ten unvaccinated students. Left is west, a higher tap is further north. **Both counties use the same miles and the same seconds per mile**, so how closely the taps fall is the number of unvaccinated students per mile. Gaines gives 53 separate taps. Spartanburg gives 642, which merge into a crowd.
+
+Three choices keep the comparison honest.
+
+- **The same smoothing for both.** Texas reports by district and South Carolina by school. Played at their exact positions, Seminole's 452 students would fall as one burst while Spartanburg's were spread over 91 places, and the listener would hear the reporting system. So taps are scattered around every place by the distance the preprint uses, about four miles, and kept inside the county. The scatter itself is not data.
+- **The contrast is mostly numbers.** Spartanburg has 12 times as many unvaccinated students. Its peak density is only about 6 times higher, so relative to its total it is no more clustered than Gaines. The takeaway therefore says "how many unvaccinated children are near each other", and does not credit clustering alone.
+- **No claim about outcomes.** The preprint links density to how the outbreaks ended. Two counties cannot show that, so the scene leaves it out.
+
+Schools are marked but not named on the page.
 
 ### Flu: ten seasons against a baseline
 *Flu comes every winter. Does it come the same way?*
@@ -197,6 +212,9 @@ sound.save("trend.wav")
 |---|---|
 | Vaccine taps against reported rates, in four eras | Within one tap per state |
 | Resurgence taps against confirmed cases, every week | Exact |
+| Cluster data against the preprint: students, unvaccinated students, coverage | The same: 3,560 and 57,280 students, 531 and 6,425 unvaccinated, 85.1% and 88.8% |
+| Peak density with our school positions, by the preprint's method | 4.1 per square mile in Gaines, 22 to 24 in Spartanburg. The preprint gives 4.1 and 23 |
+| County tones and taps | Coverage read back within 1 point. One tap per ten students, all inside the county |
 | Flu percentages decoded from the finished mix | 296 of 330 weeks within about 1 percentage point, median error 0.05. At the slower pace of the first version it was 130 of 132 |
 | Wave as rendered by the page against Python | The same to within rounding, for the default listener |
 | Wave at other listeners | Directions tested for Virginia and Maine. No clipping at Maine, Alaska, Virginia or DC |
@@ -209,7 +227,7 @@ sound.save("trend.wav")
 | Every revealed mark matches its data, in all scenes | Pass |
 | Clipping | None |
 
-These show that the data is *in* the sound. They do not show that people hear it. Srini listened to the measles, Virginia and first flu scenes and liked them. **No one has listened to the new flu and Ebola scenes yet.**
+These show that the data is *in* the sound. They do not show that people hear it. Srini listened to the measles, Virginia and first flu scenes and liked them. Srini also liked the continuous tones for Ebola and the variants scene. **No one has listened to the two-counties scene yet.**
 
 **The test that matters next:** play each scene to 5 to 8 people with the chart hidden (press L). For flu, ask them to match each season to one of four curves. Guessing gets one in four right. If most people do not clearly beat that, the mapping is wrong, whatever the measurements say.
 
@@ -217,6 +235,7 @@ These show that the data is *in* the sound. They do not show that people hear it
 
 - **Vaccine.** Reported cases, not infections. Reporting was far from complete before the vaccine, so the early roar is an undercount.
 - **Resurgence.** Dated by report, not by rash onset, and later than onset by an unknown amount. Weekly batches make the rhythm inside a week meaningless. Its total is higher than CDC's 2025 and 2026 counts together (11,499 as of 17 December 2026). About 8% of cases have no exact county and sit at the centre of their state.
+- **Two counties.** The vaccination measures differ: all required vaccines in South Carolina, measles vaccine in kindergarten and 7th grade in Texas, carried to other grades by the authors. Private and home-schooled children in Gaines are not counted. Two of 93 Spartanburg schools have no federal location, with 3 unvaccinated students between them. The Dorman freshman campus is placed at its high school. The data come from a preprint, not yet peer reviewed.
 - **Flu.** Share of tests positive, which depends on who gets tested. The typical season is the median of the same ten seasons shown.
 - **ILINet and NHSN.** Flu-like illness includes COVID-19, RSV and other viruses, and NHSN counts laboratory-confirmed flu, so they would differ even with perfect reporting. NHSN reporting was voluntary from May to October 2024 and covered well under half of hospitals, just before the 2024-25 season starts. Seven missing state-weeks are filled in from their neighbours.
 - **The wave.** Weekly reports limit how finely arrivals can be ordered. In 2025-26 most states are within one week, so their order inside that week means little.
@@ -253,4 +272,4 @@ These show that the data is *in* the sound. They do not show that people hear it
 
 Statements without a number are design judgement or general audio practice.
 
-**Data:** [Project Tycho](https://www.tycho.pitt.edu/) measles by state and year, from the copy in the dslabs R package. [JHU Measles Tracking Team Data](https://github.com/CSSEGISandData/measles_data), CC BY 4.0. [CDC measles counts and elimination status](https://www.cdc.gov/measles/data-research/index.html). CDC flu laboratory data, ILINet, SafeGraph mobility and JHU COVID-19 cases, from the [Delphi Epidata API](https://api.delphi.cmu.edu/). [NHSN hospital admissions](https://data.cdc.gov/d/ua7e-t2fy) from CDC. West Africa from [WHO](https://data.humdata.org/dataset/0d089fa0-3567-4b01-9c03-39d340ff34e3) and [OCHA](https://data.humdata.org/dataset/f326cf9d-8e37-437d-9b85-5ea3d36e3d39). DRC 2026 and the West Africa comparison from the [ONE Campaign](https://github.com/ONEcampaign/ebola-2026-outbreak), MIT licence, compiled from INSP reports. Kivu 2018 from [UNICEF](https://data.humdata.org/dataset/a3fe7795-dbe3-410f-942c-ef407c040868), CC BY, of which only weekly totals are kept. India from [JHU CSSE](https://github.com/CSSEGISandData/COVID-19), CC BY 4.0, with the WHO estimate as reported in the [BMJ](https://www.bmj.com/content/377/bmj.o1144) and [The Quint](https://www.thequint.com/coronavirus/india-most-pandemic-related-deaths-47-million-who). [CDC variant proportions](https://data.cdc.gov/d/jr58-6ysp), grouped by [Pango](https://github.com/cov-lineages/pango-designation) ancestry. State outlines from [vega-datasets](https://github.com/vega/vega-datasets).
+**Data:** [Project Tycho](https://www.tycho.pitt.edu/) measles by state and year, from the copy in the dslabs R package. [JHU Measles Tracking Team Data](https://github.com/CSSEGISandData/measles_data), CC BY 4.0. [CDC measles counts and elimination status](https://www.cdc.gov/measles/data-research/index.html). Unvaccinated students from [Chen, Hupert and Bento](https://github.com/SiyuChenOxf/USmeasles_outbreak), MIT licence, with their [preprint](https://doi.org/10.64898/2026.02.25.26347103), placed with [NCES school locations](https://nces.ed.gov/programs/edge/Geographic/SchoolLocations). CDC flu laboratory data, ILINet, SafeGraph mobility and JHU COVID-19 cases, from the [Delphi Epidata API](https://api.delphi.cmu.edu/). [NHSN hospital admissions](https://data.cdc.gov/d/ua7e-t2fy) from CDC. West Africa from [WHO](https://data.humdata.org/dataset/0d089fa0-3567-4b01-9c03-39d340ff34e3) and [OCHA](https://data.humdata.org/dataset/f326cf9d-8e37-437d-9b85-5ea3d36e3d39). DRC 2026 and the West Africa comparison from the [ONE Campaign](https://github.com/ONEcampaign/ebola-2026-outbreak), MIT licence, compiled from INSP reports. Kivu 2018 from [UNICEF](https://data.humdata.org/dataset/a3fe7795-dbe3-410f-942c-ef407c040868), CC BY, of which only weekly totals are kept. India from [JHU CSSE](https://github.com/CSSEGISandData/COVID-19), CC BY 4.0, with the WHO estimate as reported in the [BMJ](https://www.bmj.com/content/377/bmj.o1144) and [The Quint](https://www.thequint.com/coronavirus/india-most-pandemic-related-deaths-47-million-who). [CDC variant proportions](https://data.cdc.gov/d/jr58-6ysp), grouped by [Pango](https://github.com/cov-lineages/pango-designation) ancestry. State outlines from [vega-datasets](https://github.com/vega/vega-datasets).
