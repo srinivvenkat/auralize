@@ -98,10 +98,19 @@ def test_flu_takeaway():
     assert peak.epiweek[2025] == 202552 and peak.percent_positive[2025] > typical.max()
 
 
-def test_virginia_weekend_disappears():
+def test_virginia_level_returns_but_the_weekend_does_not():
     df = virginia.load()
+    last = df[df.date >= "2021-03-18"]  # the final 30 days
+    assert len(last) == 30 and last.date.max() == pd.Timestamp("2021-04-16")
+    weekend = last.day == "Weekend"
+    april_2020 = df.home[df.date.between("2020-04-01", "2020-04-30")].mean()
+    usual = virginia.normal(df)
+    returned = 1 - (last.home[~weekend].mean() - usual) / (april_2020 - usual)
+    print("share of the rise undone", returned, "weekend gap", last.home[weekend].mean() - last.home[~weekend].mean())
+    assert returned > 0.85
+    assert last.home[weekend].mean() - last.home[~weekend].mean() < 0.02
     gap = {}
-    for month, g in df.groupby(df.date.dt.month):
+    for month, g in df[df.date < "2020-07-01"].groupby(df.date.dt.month):
         gap[month] = g.home[g.day == "Weekend"].mean() - g.home[g.day == "Weekday"].mean()
     assert gap[1] > 0.05 and gap[2] > 0.035
     assert abs(gap[5]) < 0.01 and abs(gap[6]) < 0.01

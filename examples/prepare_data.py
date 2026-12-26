@@ -99,9 +99,10 @@ def flu():
 
 
 def virginia():
+    """From January 2020 to the last day SafeGraph shared this signal."""
     def signal(source, name):
         url = (f"{DELPHI}/covidcast/?data_source={source}&signals={name}&time_type=day&geo_type=state"
-               "&time_values=20200101-20200630&geo_value=va")
+               "&time_values=20200101-20210416&geo_value=va")
         return pd.DataFrame(read_json(url)["epidata"]).set_index("time_value")["value"]
 
     df = pd.DataFrame({"home": signal("safegraph", "completely_home_prop").round(4),
@@ -118,7 +119,7 @@ def main():
         "measles_tycho_1928-2002.csv": tycho(states),
         "measles_jhu_county.csv": jhu(counties, states),
         "flu_percent_positive.csv": flu(),
-        "virginia_mobility_covid_2020.csv": virginia(),
+        "virginia_mobility_covid.csv": virginia(),
     }.items():
         df.to_csv(DATA / name, index=False, lineterminator="\n")
         print(name, len(df))

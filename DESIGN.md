@@ -52,7 +52,7 @@ This is what separates a soundscape from a string of beeps. It also limits load:
 
 | Channel | Use it for | Why | Limits set here |
 |---|---|---|---|
-| **Time** | The variable the audience scans, usually x | Sound is ordered in time, so this is its strongest axis | 7 to 12 s for a phrase, under 50 s for a scene |
+| **Time** | The variable the audience scans, usually x | Sound is ordered in time, so this is its strongest axis | 7 to 12 s for a phrase, about a minute at most for a scene |
 | **Pitch** | The main quantity | The most used channel across 179 publications [6], and rated the most intuitive by blind and low-vision participants [7] | Linear in semitones, 2 to 3 octaves, higher value is higher |
 | **Loudness** | A second quantity that means *amount* or *force* | Natural for magnitude, but rooms, seats and speakers distort it | Linear in dB. 10 dB per step is heard as roughly twice as loud |
 | **Density** | Counts, above all counts of people | A count is mapped to a count, so there is no scale to learn. Repeated tapping was more accurate than pitch for quantities [7] | One tap is always the same number of cases, within a scene |
@@ -100,12 +100,16 @@ The two measles scenes use different units, 25 per 100,000 and one person. **The
 
 This uses the structure of the Anscombe demo, which worked best on a first listen. The drone is the median season, identical each time. The notes are the actual season, one per week. An early season climbs before the drone does, and 2020-21 stays on the floor while the drone rises without it. The same structure would fit a forecast against what happened.
 
-### 4. Virginia stays home: a rhythm that breaks
+### 4. Virginia stays home: a level that returns and a rhythm that does not
 *What happened to the weekend in Virginia?*
 
-One note per day from January to June 2020, with pitch as the share of phones that stayed home all day. Weekdays are wooden, weekends are glass. In January the share is 5 points higher at weekends, so the week has an audible beat. By May the gap is zero and the beat is gone. The held tone is an ordinary weekday, and soft taps are COVID-19 cases.
+One note per day from January 2020 to April 2021, with pitch as the share of phones that stayed home all day. Weekdays are wooden, weekends are glass. The held tone is an ordinary weekday in early 2020, and soft taps are COVID-19 cases.
+
+Two things change, and the sound keeps them apart. **The level nearly comes back:** by the last 30 days, 87% of the April 2020 rise in weekday staying home is undone, and the notes settle towards the held tone. **The weekend does not:** in January 2020 the share is 5 points higher at weekends, which gives the week a beat. In the last 30 days the gap is 1 point.
 
 The rise in staying home starts in mid-March, before the order of 30 March. The scene lets people hear that order of events and does not claim a cause.
+
+A day lasts 0.13 s, so a week is just under a second and the weekly beat is felt as a pulse.
 
 ### The demos
 Anscombe's quartet and barley yields live in `demos/`. They introduce the method to an audience that knows neither the data nor sonification. Barley now plays at about half its first speed, so that each rise or fall can be heard.
@@ -135,7 +139,7 @@ sound.save("trend.wav")
 | Vaccine taps against reported rates, in four eras | Within one tap per state |
 | Resurgence taps against confirmed cases, every week | Exact |
 | Flu percentages decoded from the finished mix | 130 of 132 weeks within about 1 percentage point, median error 0.03 |
-| Virginia daily values decoded from the finished mix | All 182 days within about 1 percentage point |
+| Virginia daily values decoded from the finished mix | 459 of 472 days within about 1 percentage point, median error 0.03 |
 | Each takeaway about flu and Virginia, and the vaccine-era fall | Computed from the data in the tests |
 | Every revealed mark matches its data, in all scenes | Pass |
 | Clipping | None |
@@ -149,7 +153,7 @@ These show that the data is *in* the sound. They do not show that people hear it
 - **Vaccine.** Reported cases, not infections. Reporting was far from complete before the vaccine, so the early roar is an undercount.
 - **Resurgence.** Dated by report, not by rash onset, and later than onset by an unknown amount. Weekly batches make the rhythm inside a week meaningless. Its total is higher than CDC's 2025 and 2026 counts together (11,499 as of 17 December 2026). About 8% of cases have no exact county and sit at the centre of their state.
 - **Flu.** Share of tests positive, which depends on who gets tested. The typical season includes the four seasons shown.
-- **Virginia.** SafeGraph phones are a sample of people, not all of them.
+- **Virginia.** SafeGraph phones are a sample of people, not all of them. The signal ends on 16 April 2021, so the scene cannot show a full return. The level also drifts between years: January weekdays were at 35% in 2019 and 23% in 2020. Read the return in level with care. The weekend gap is safer, because it compares days within the same week, and it was 3 to 7 points in every month of 2019.
 
 ## Next steps, in order
 
