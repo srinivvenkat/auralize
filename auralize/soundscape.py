@@ -82,6 +82,15 @@ class Soundscape:
         return self._add(name, role, "taps", db, at=np.atleast_1d(at), pan=np.atleast_1d(pan),
                          low=low, high=high)
 
+    def plucks(self, name, at, hertz, hold=1.0, pan=0.0, role="figure", db=0.0):
+        """Plucked strings at exact frequencies in Hz, for hearing small differences.
+
+        Put two layers at the same times and places: strings d Hz apart beat d
+        times a second, and equal strings ring as one.
+        """
+        at, hertz, hold, pan = (np.atleast_1d(c) for c in np.broadcast_arrays(*(np.asarray(a, dtype=float) for a in (at, hertz, hold, pan))))
+        return self._add(name, role, "plucks", db, at=at, hertz=hertz, hold=hold, pan=pan)
+
     def wind(self, name, at, strength, role="bed", db=-12.0):
         """Wind noise whose strength (0..1) follows the data."""
         return self._add(name, role, "wind", db, at=np.asarray(at, dtype=float),
@@ -126,6 +135,8 @@ class Soundscape:
                 out[first : first + size] += synth.drone(size, at - first / SR, pitch, bright)
         elif layer.kind == "taps":
             out = synth.taps(n, p["at"], p["pan"], rng, p["low"], p["high"])
+        elif layer.kind == "plucks":
+            out = synth.plucks(n, **p)
         elif layer.kind == "glide":
             out = np.zeros((n, 2))
             for at, pitch, strength in zip(p["at"], p["pitch"], p["strength"]):

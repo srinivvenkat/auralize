@@ -151,6 +151,25 @@ def taps(n, at, pan, rng, low=500.0, high=1400.0):
     return out
 
 
+# A plucked guitar string: (gain, seconds to fade to a third) of each harmonic. The fundamental outlasts the rest,
+# so when two strings beat against each other, the rate that is heard is the difference of their fundamentals.
+STRING = [(1, 2.6), (0.34, 1.0), (0.3, 0.5), (0.24, 0.3), (0.2, 0.2), (0.14, 0.14), (0.1, 0.1), (0.08, 0.08)]
+
+
+def plucks(n, at, hertz, hold, pan):
+    """Guitar strings at exact frequencies, each stopped after `hold` seconds. All start in phase and equally strong.
+
+    Two strings in the same place that differ by d Hz swell and fade d times a second.
+    """
+    out = np.zeros((n, 2))
+    for when, f, length, side in zip(at, hertz, hold, pan):
+        t = np.arange(int(length * SR)) / SR
+        x = sum(g * np.exp(-t / d) * np.sin(2 * np.pi * f * h * t) for h, (g, d) in enumerate(STRING, start=1))
+        x *= np.clip(t / 0.002, 0, 1) * np.clip((length - t) / 0.05, 0, 1)
+        place(out, x, when, side)
+    return out
+
+
 # Sustained instruments: (gain of each harmonic, vibrato in semitones, breath noise). Vibrato and
 # breath are the same at every value, so they identify the instrument and carry no data.
 INSTRUMENTS = {

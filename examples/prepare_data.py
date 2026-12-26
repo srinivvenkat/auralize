@@ -316,6 +316,17 @@ def measles_clusters():
     return pd.DataFrame(rows, columns=["county", "place", "students", "unvaccinated", "longitude", "latitude"])
 
 
+def measles_kindergarten():
+    """Share of kindergartners with two MMR doses in 2025-26. CDC's "MMR (PAC)" rows, coverage that could be reached, are left out."""
+    query = urlencode({"$where": "vaccine='MMR' and year_season='2025-26'", "$limit": 100})
+    df = pd.DataFrame(read_json(f"https://data.cdc.gov/resource/ijqb-a7ye.json?{query}"))
+    names = {**{name: fips for fips, name in FIPS.items()}, "District of Columbia": 11, "United States": 0}
+    df = df[df.geography.isin(names)]
+    out = pd.DataFrame({"state": df.geography, "fips": df.geography.map(names), "coverage": pd.to_numeric(df.coverage_estimate, errors="coerce"),
+                        "kindergartners": pd.to_numeric(df.population_sample_size), "percent_surveyed": pd.to_numeric(df.percent_surveyed)})
+    return out.sort_values("fips")
+
+
 def county_outlines(codes):
     """The outer ring of each county, in degrees."""
     topo = read_json(ATLAS)
@@ -336,6 +347,7 @@ def main():
     for name, df in {
         "measles_tycho_1928-2002.csv": tycho(states),
         "measles_jhu_county.csv": jhu(counties, states),
+        "measles_kindergarten.csv": measles_kindergarten(),
         "measles_clusters.csv": measles_clusters(),
         "flu_percent_positive.csv": flu(),
         "flu_admissions.csv": flu_admissions(),

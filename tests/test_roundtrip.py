@@ -13,7 +13,7 @@ import auralize as au
 from auralize import synth
 from auralize.synth import SR
 from demos import anscombe, barley
-from examples import clusters, ebola, flu, flu_severity, flu_wave, india, resurgence, vaccine, variants, virginia
+from examples import clusters, ebola, flu, flu_severity, flu_wave, india, kindergarten, resurgence, vaccine, variants, virginia
 
 
 @pytest.fixture(scope="module")
@@ -117,6 +117,30 @@ def test_county_averages_sound_alike_and_taps_do_not():
     assert np.abs(heard - share[list(pitch)]).max() < 0.01
     assert abs(pitch["Spartanburg"] - pitch["Gaines"]) < 1
     assert 8 < energy["Spartanburg"] / energy["Gaines"] < 16  # 12 times as many students
+
+
+def test_guitar_strings_wobble_once_a_second_per_point():
+    from scipy.signal import butter, sosfiltfilt
+
+    df = kindergarten.load().set_index("state")
+    assert (len(df), (df.short == 0).sum(), df.index[-1], kindergarten.national()) == (49, 10, "Idaho", 92.4)
+    assert abs(np.average(df.coverage, weights=df.kindergartners) - 92.4) < 0.05
+    assert df.code[["Idaho", "Iowa", "Wyoming", "District of Columbia"]].tolist() == ["ID", "IA", "WY", "DC"]
+    mix = sum(kindergarten.build().sound.stems().values()).sum(axis=1)
+    slot = kindergarten.ALONE + kindergarten.TOGETHER + kindergarten.REST
+    for i, state in enumerate(kindergarten.EXAMPLES):
+        first = int((kindergarten.LEAD + i * slot + kindergarten.ALONE + 0.15) * SR)
+        x = mix[first : first + int(2.3 * SR)]
+        level = np.sqrt(np.maximum(sosfiltfilt(butter(3, 45, fs=SR, output="sos"), x**2), 1e-12))
+        level *= np.exp(np.arange(len(x)) / SR / synth.STRING[0][1])  # undo the natural fade
+        if df.short[state] == 0:
+            steady = level[SR // 2 : 2 * SR]
+            assert steady.min() > 0.9 * steady.max()  # rings clean
+            continue
+        spectrum = np.abs(np.fft.rfft((level - level.mean()) * np.hanning(len(x)), 1 << 19))
+        f = np.fft.rfftfreq(1 << 19, 1 / SR)
+        spectrum[(f < 1) | (f > 30)] = 0
+        assert abs(f[spectrum.argmax()] - df.short[state]) < 0.15
 
 
 def test_flu_takeaway():
@@ -319,7 +343,7 @@ def test_from_chart_refuses_what_it_cannot_translate():
 
 
 @pytest.mark.parametrize("module", [
-    anscombe, barley, clusters, flu, flu_severity, flu_wave, india, resurgence, vaccine, variants, virginia, ebola.drc, ebola.west_africa, ebola.pace])
+    anscombe, barley, clusters, flu, flu_severity, flu_wave, india, kindergarten, resurgence, vaccine, variants, virginia, ebola.drc, ebola.west_africa, ebola.pace])
 def test_marks_match_onsets_and_mix_is_clean(module):
     """Every mark on the chart has a sound, in the same order, and nothing clips."""
     import re

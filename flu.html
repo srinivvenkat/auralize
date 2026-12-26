@@ -391,6 +391,8 @@ function draw(t, before) {
       const here = moving.getBoundingClientRect().left - stage.getBoundingClientRect().left;
       stage.scrollLeft += here - stage.clientWidth * 0.7;
     } else if (!t) stage.scrollLeft = 0;
+    // Marks that play before any curtain opens, such as the first few states on a map, are in the middle.
+    else if (marks.some(m => m.at <= t) && !curtains.some(c => c.from <= t)) stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2;
   }
 }
 function pulse(m) {
