@@ -43,3 +43,7 @@ sound.save("groups.wav")
 | `demos/` | Anscombe's quartet and barley yields |
 
 Data sources and their limits are listed in [DESIGN.md](DESIGN.md).
+
+## License
+
+[MIT](LICENSE) for the code, the designs and the cover art. The datasets in `examples/data/`, and the copies of them inside the built pages, keep the terms of their sources, which are [listed here](examples/data/README.md). One of them, WHO's West Africa Ebola data, is not for commercial use.
