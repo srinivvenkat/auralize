@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{color-scheme:dark;--surface:#191919;--raised:#242424;--line:#383838;--text:#efefef;--muted:#9c9c9c;--accent:#338ced}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--surface);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(14px,2.4vw,36px);gap:clamp(8px,1.6vh,18px)}
+h1{font-size:clamp(22px,2.7vw,40px);line-height:1.15;font-weight:600;margin:0;text-wrap:balance}
+header p{margin:8px 0 0;font-size:clamp(15px,1.45vw,21px);color:var(--muted);max-width:75ch;min-height:2.9em}
+header p.on{color:var(--text)}
+#stage{position:relative;min-height:0;display:flex;align-items:center;justify-content:center}
+#stage svg{width:100%;height:100%;display:block}
+#stage.listen svg{visibility:hidden}
+#stage.listen::after{content:"Listening without the chart";position:absolute;color:var(--muted);font-size:20px}
+.pending{opacity:0}
+.pulse{fill:none;stroke:var(--text);stroke-width:2;pointer-events:none}
+.head{stroke:var(--text);stroke-width:1.5}
+footer{display:grid;gap:12px}
+.bar{display:flex;align-items:center;gap:14px}
+button{font:inherit;color:var(--text);background:var(--raised);border:1px solid var(--line);border-radius:6px;padding:7px 13px;cursor:pointer;white-space:nowrap}
+button:hover{border-color:var(--muted)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed=false]{color:var(--muted);text-decoration:line-through}
+#play{background:var(--text);color:var(--surface);border-color:var(--text);min-width:88px;font-weight:600}
+#seek{flex:1;min-width:60px;accent-color:var(--accent)}
+#where{min-width:12.5em;font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-size:14px}
+.row>span{color:var(--muted)}
+.row>span:not(:first-child){margin-left:14px}
+.push{margin-left:auto}
+dialog{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:26px 30px;max-width:min(860px,92vw)}
+dialog::backdrop{background:#000a}
+dialog h2{margin:0 0 14px;font-size:21px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 16px 9px 0;border-top:1px solid var(--line)}
+thead th{border:0;color:var(--muted);font-weight:400}
+tbody th{font-weight:600;white-space:nowrap}
+dialog p{color:var(--muted);font-size:14px}
+#tip{position:fixed;pointer-events:none;background:var(--raised);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font-size:14px;max-width:320px;display:none;z-index:2}
+@media(max-width:760px){body{height:auto;min-height:100%}#stage{height:46vh;overflow-x:auto;justify-content:flex-start}#stage svg{min-width:680px}.bar{flex-wrap:wrap}#seek{order:9;flex-basis:100%}dialog{padding:18px}}
+</style>
+</head>
+<body>
+<header><h1 id="title"></h1><p id="takeaway" aria-live="polite"></p></header>
+<main id="stage"></main>
+<footer>
+  <div class="bar">
+    <button id="play">Play</button>
+    <input id="seek" type="range" min="0" step="0.01" value="0" aria-label="Position">
+    <span id="where"></span>
+    <button id="prev" aria-label="Previous scene">←</button><span id="count"></span><button id="next" aria-label="Next scene">→</button>
+  </div>
+  <div class="row"><span>Layers</span><div id="layers" class="row"></div><span>Sound key</span><div id="keys" class="row"></div>
+    <button id="hide" class="push" title="L">Hide chart</button><button id="why" title="W">Why it sounds this way</button></div>
+</footer>
+<dialog id="sheet"><h2>Why it sounds this way</h2><table><thead><tr><th>Layer</th><th>What it says</th><th>Why</th></tr></thead><tbody id="rows"></tbody></table><p id="credit"></p><p>Space plays and pauses. Arrow keys change scene. L hides the chart. F goes full screen.</p><form method="dialog"><button>Close</button></form></dialog>
+<div id="tip" role="tooltip"></div>
+<script>
+const scenes = __SCENES__;
+const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+let ctx, scene, index = 0, playing = false, busy = false, offset = 0, startedAt = 0, sources = [], keySource = null;
+let marks = [], curtains = [], overlay = null, muted = new Set(), token = 0;
+const buffers = new Map();
+
+function audio() {
+  if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+  return ctx.resume().then(() => ctx);
+}
+async function decode(b64) {
+  if (!buffers.has(b64)) {
+    const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    buffers.set(b64, ctx.decodeAudioData(bytes.buffer));
+  }
+  return buffers.get(b64);
+}
+
+// The audio clock drives everything on screen. outputLatency covers Bluetooth and HDMI delay.
+function now() {
+  if (!playing) return offset;
+  return Math.max(0, Math.min(scene.seconds, ctx.currentTime - startedAt - (ctx.outputLatency || 0)));
+}
+async function play() {
+  if (playing || busy) return;
+  busy = true;
+  const mine = token;
+  try {
+    stopKey();
+    await audio();
+    const decoded = await Promise.all(scene.layers.map(l => decode(l.audio)));
+    if (mine !== token) return;
+    if (offset >= scene.seconds - 0.05) { offset = 0; draw(0, 0); }
+    const at = ctx.currentTime + 0.08;
+    startedAt = at - offset;
+    sources = decoded.map((buffer, i) => {
+      const source = ctx.createBufferSource(), gain = ctx.createGain();
+      source.buffer = buffer;
+      gain.gain.value = muted.has(i) ? 0 : 1;
+      source.connect(gain).connect(ctx.destination);
+      source.start(at, offset);
+      return { source, gain };
+    });
+    playing = true;
+    $('play').textContent = 'Pause';
+    requestAnimationFrame(frame);
+  } finally { busy = false; }
+}
+function pause() {
+  token++;
+  if (!playing) return;
+  offset = now();
+  playing = false;
+  sources.forEach(s => s.source.stop());
+  sources = [];
+  $('play').textContent = 'Play';
+}
+function stopKey() { if (keySource) { keySource.stop(); keySource = null; } }
+async function playKey(key) {
+  pause(); stopKey();
+  const mine = token;
+  await audio();
+  const buffer = await decode(key.audio);
+  if (mine !== token) return;
+  stopKey();
+  keySource = ctx.createBufferSource();
+  keySource.buffer = buffer;
+  keySource.connect(ctx.destination);
+  keySource.start();
+}
+let last = 0;
+function frame() {
+  if (!playing) return;
+  const t = now();
+  draw(t, last);
+  last = t;
+  if (t >= scene.seconds) { pause(); offset = scene.seconds; draw(offset, offset); return; }
+  requestAnimationFrame(frame);
+}
+function seek(t) {
+  const resume = playing;
+  pause(); offset = t; last = t; draw(t, t);
+  if (resume) play();
+}
+
+function element(name, attrs) {
+  const e = document.createElementNS(NS, name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  return e;
+}
+function boxIn(svg, node) {
+  const b = node.getBBox(), m = svg.getScreenCTM().inverse().multiply(node.getScreenCTM());
+  return { x: m.a * b.x + m.e, y: m.d * b.y + m.f, width: m.a * b.width, height: m.d * b.height };
+}
+function show(i) {
+  pause(); stopKey();
+  index = (i + scenes.length) % scenes.length;
+  scene = scenes[index]; offset = last = 0; muted = new Set();
+  $('title').textContent = scene.title;
+  $('count').textContent = `${index + 1} / ${scenes.length}`;
+  $('seek').max = scene.seconds;
+  $('credit').textContent = 'Data: ' + scene.credit;
+  $('stage').innerHTML = scene.svg;
+  const svg = $('stage').querySelector('svg');
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+  svg.removeAttribute('width'); svg.removeAttribute('height');
+  svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', scene.title);
+
+  marks = scene.reveals.flatMap(r => {
+    const nodes = [...svg.querySelectorAll('[class*="mark-"]')]
+      .filter(g => g.getAttribute('class').split(' ').some(c => c.startsWith(r.mark) && c.endsWith('_marks')))
+      .flatMap(g => [...g.children]);
+    if (nodes.length !== r.at.length) console.error(scene.id, r.mark, nodes.length, 'marks for', r.at.length, 'onsets');
+    return nodes.map((node, k) => {
+      const b = boxIn(svg, node);
+      return { node, at: r.at[k], x: b.x + b.width / 2, y: b.y + b.height / 2, r: Math.max(b.width, b.height) / 2, pulses: !r.mark.startsWith('links') };
+    });
+  });
+  const panels = [...svg.querySelectorAll('.role-scope > g > .background')];
+  const boxes = (panels.length ? panels : [...svg.querySelectorAll('.background')]).map(p => boxIn(svg, p));
+  overlay = element('g', {});
+  curtains = scene.curtains.map(([panel, from, to]) => {
+    const box = boxes[panel];
+    const cover = element('rect', { y: box.y - 3, height: box.height + 6, fill: '#191919' });
+    const head = element('line', { y1: box.y, y2: box.y + box.height, class: 'head' });
+    overlay.append(cover, head);
+    return { box, from, to, cover, head };
+  });
+  svg.append(overlay);
+
+  $('layers').replaceChildren(...scene.layers.map((l, i) => {
+    const b = document.createElement('button');
+    b.textContent = l.name; b.title = l.meaning; b.setAttribute('aria-pressed', 'true');
+    b.onclick = () => {
+      muted.has(i) ? muted.delete(i) : muted.add(i);
+      b.setAttribute('aria-pressed', String(!muted.has(i)));
+      if (sources[i]) sources[i].gain.gain.setTargetAtTime(muted.has(i) ? 0 : 1, ctx.currentTime, 0.05);
+    };
+    return b;
+  }));
+  $('keys').replaceChildren(...scene.keys.map(k => {
+    const b = document.createElement('button');
+    b.textContent = k.label; b.onclick = () => playKey(k);
+    return b;
+  }));
+  $('rows').replaceChildren(...scene.layers.map(l => {
+    const row = document.createElement('tr');
+    for (const [tag, text] of [['th', l.name], ['td', l.meaning], ['td', l.why]]) {
+      const cell = document.createElement(tag); cell.textContent = text; row.append(cell);
+    }
+    return row;
+  }));
+  draw(0, 0);
+}
+function draw(t, before) {
+  $('seek').value = t;
+  let text = '';
+  for (const [at, label] of scene.readout) { if (at > t) break; text = label; }
+  $('where').textContent = text;
+  const done = t >= scene.seconds - 0.05;
+  const message = done ? scene.takeaway : scene.cue;
+  if ($('takeaway').textContent !== message) $('takeaway').textContent = message;
+  $('takeaway').classList.toggle('on', done);
+  for (const m of marks) {
+    m.node.classList.toggle('pending', m.at > t);
+    if (m.pulses && playing && m.at > before && m.at <= t) pulse(m);
+  }
+  for (const c of curtains) {
+    const p = Math.max(0, Math.min(1, (t - c.from) / (c.to - c.from))), x = c.box.x + p * c.box.width;
+    c.cover.setAttribute('x', x);
+    c.cover.setAttribute('width', p >= 1 ? 0 : c.box.width * (1 - p) + 2);
+    c.head.setAttribute('x1', x); c.head.setAttribute('x2', x);
+    c.head.style.visibility = p > 0 && p < 1 ? 'visible' : 'hidden';
+  }
+}
+function pulse(m) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const ring = element('circle', { cx: m.x, cy: m.y, r: m.r, class: 'pulse' });
+  overlay.append(ring);
+  ring.animate([{ r: m.r + 'px', opacity: 0.9 }, { r: m.r * 2.4 + 8 + 'px', opacity: 0 }], { duration: 700, easing: 'ease-out' })
+    .onfinish = () => ring.remove();
+}
+
+const toggleChart = () => { const off = $('stage').classList.toggle('listen'); $('hide').textContent = off ? 'Show chart' : 'Hide chart'; };
+const toggle = () => playing ? pause() : play();
+$('play').onclick = toggle;
+$('seek').oninput = e => seek(+e.target.value);
+$('prev').onclick = () => show(index - 1);
+$('next').onclick = () => show(index + 1);
+$('hide').onclick = toggleChart;
+$('why').onclick = () => $('sheet').showModal();
+addEventListener('keydown', e => {
+  if ($('sheet').open || e.ctrlKey || e.metaKey || e.altKey) return;
+  const onButton = e.target.tagName === 'BUTTON', onSeek = e.target.tagName === 'INPUT';
+  if (e.key === ' ' && !onButton) { e.preventDefault(); toggle(); }
+  else if ((e.key === 'ArrowRight' && !onSeek) || e.key === 'PageDown') { e.preventDefault(); show(index + 1); }
+  else if ((e.key === 'ArrowLeft' && !onSeek) || e.key === 'PageUp') { e.preventDefault(); show(index - 1); }
+  else if (e.key === 'l') toggleChart();
+  else if (e.key === 'w') $('sheet').showModal();
+  else if (e.key === 'f') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+});
+$('stage').addEventListener('pointermove', e => {
+  const label = e.target.closest('[aria-label][role="graphics-symbol"]');
+  const tip = $('tip');
+  if (!label || label.classList.contains('pending')) { tip.style.display = 'none'; return; }
+  tip.textContent = label.getAttribute('aria-label').replaceAll('; ', '\n');
+  tip.style.cssText = `display:block;white-space:pre-line;left:${Math.min(e.clientX + 14, innerWidth - 330)}px;top:${e.clientY + 14}px`;
+});
+$('stage').addEventListener('pointerleave', () => $('tip').style.display = 'none');
+show(0);
+</script>
+</body>
+</html>

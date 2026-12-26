@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "auralize"
+version = "0.1.0"
+description = "Data-driven soundscapes from Altair charts"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "altair>=5.5",
+  "numpy>=1.26",
+  "pandas>=2.0",
+  "scipy>=1.11",
+  "soundfile>=0.12.1",
+  "vl-convert-python>=1.7",
+]
+
+[project.optional-dependencies]
+examples = ["vega_datasets>=0.9"]
+dev = ["pytest>=8", "vega_datasets>=0.9"]
+
+[tool.setuptools]
+packages = ["auralize"]
+
+[tool.setuptools.package-data]
+auralize = ["player.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
