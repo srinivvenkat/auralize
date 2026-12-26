@@ -6,11 +6,11 @@ from vega_datasets import data
 
 import auralize as au
 
-from .theme import BLUE, MUTED, ORANGE, SURFACE, themed
+from examples.theme import BLUE, MUTED, ORANGE, SURFACE, themed
 
 YIELD = (10, 70)
 PITCH = ("A2", "A5")
-PAIR, SECOND, SITE_GAP, LEAD = 0.52, 0.2, 1.1, 0.8
+PAIR, SECOND, SITE_GAP, LEAD = 0.95, 0.36, 1.0, 0.8
 YEARS = [1931, 1932]
 
 

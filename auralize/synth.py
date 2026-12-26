@@ -138,16 +138,16 @@ def drone(n, at, midi, bright, fade=0.4):
     return out * _fade(at, n, fade)[:, None]
 
 
-def drops(n, at, rng, low=900.0, high=4200.0):
-    """Water drops: one short damped sine per entry in `at`, spread across the stereo field."""
+def taps(n, at, pan, rng, low=500.0, high=1400.0):
+    """One short dry tap per entry in `at`. Every tap has the same level, so density is the data."""
     out = np.zeros((n, 2))
-    t = np.arange(int(0.06 * SR)) / SR
-    for when in np.sort(at):
-        f = low * (high / low) ** rng.random()
-        decay = 0.004 + 6.0 / f * rng.random()
-        x = np.exp(-t / decay) * np.sin(2 * np.pi * f * t * (1 + 1.5 * t))
-        x[:20] *= np.linspace(0, 1, 20)
-        place(out, x, when, rng.uniform(-0.95, 0.95), rng.uniform(0.6, 1.0))
+    t = np.arange(int(0.05 * SR)) / SR
+    attack = np.linspace(0, 1, 24)
+    freqs = low * (high / low) ** rng.random(len(at))
+    for when, side, f in zip(at, pan, freqs):
+        x = np.exp(-t / (0.003 + 5.0 / f)) * np.sin(2 * np.pi * f * t)
+        x[:24] *= attack
+        place(out, x / a_weight(f), when, side)
     return out
 
 

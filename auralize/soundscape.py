@@ -65,9 +65,10 @@ class Soundscape:
         at, pitch, bright = (np.atleast_2d(c) for c in columns)
         return self._add(name, role, "drone", db, at=at, pitch=pitch, bright=bright)
 
-    def drops(self, name, at, role="figure", db=-6.0):
-        """One water drop per entry in `at`."""
-        return self._add(name, role, "drops", db, at=np.asarray(at, dtype=float))
+    def taps(self, name, at, pan=0.0, role="figure", db=-6.0):
+        """One tap per entry in `at`: a unit chart in sound."""
+        at, pan = np.broadcast_arrays(np.asarray(at, dtype=float), pan)
+        return self._add(name, role, "taps", db, at=np.atleast_1d(at), pan=np.atleast_1d(pan))
 
     def wind(self, name, at, strength, role="bed", db=-12.0):
         """Wind noise whose strength (0..1) follows the data."""
@@ -98,8 +99,8 @@ class Soundscape:
                 first = max(0, int(at[0] * SR))
                 size = min(n, int(at[-1] * SR) + 1) - first
                 out[first : first + size] += synth.drone(size, at - first / SR, pitch, bright)
-        elif layer.kind == "drops":
-            out = synth.drops(n, p["at"], rng)
+        elif layer.kind == "taps":
+            out = synth.taps(n, p["at"], p["pan"], rng)
         else:
             out = synth.wind(n, p["at"], p["strength"], rng)
         return out * 10 ** (layer.db / 20)

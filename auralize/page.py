@@ -26,6 +26,7 @@ class Scene:
 
     curtains  [(panel index, start s, end s)] wipes a panel open left to right
     reveals   {mark name: onset per datum in s} shows and pulses marks as they sound
+    growth    {mark name: [[(s, share)] per datum]} grows marks to their full area
     readout   [(s, text)] label for the current position
     layers    [(layer name, what it means, why it sounds that way)]
     keys      [(label, Soundscape)] short clips that act as the legend
@@ -39,6 +40,7 @@ class Scene:
     sound: Soundscape
     curtains: list = field(default_factory=list)
     reveals: dict = field(default_factory=dict)
+    growth: dict = field(default_factory=dict)
     readout: list = field(default_factory=list)
     layers: list = field(default_factory=list)
     keys: list = field(default_factory=list)
@@ -76,6 +78,7 @@ def _payload(scene):
         "curtains": scene.curtains,
         "reveals": [{"mark": k, "at": [round(float(t), 3) for t in v]}
                     for k, v in scene.reveals.items()],
+        "growth": [{"mark": k, "steps": v} for k, v in scene.growth.items()],
         "readout": scene.readout,
         "layers": [{"name": n, "meaning": m, "why": w, "audio": _mp3(stems[n])}
                    for n, m, w in scene.layers],

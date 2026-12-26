@@ -10,7 +10,7 @@
 html,body{height:100%;margin:0}
 body{background:var(--surface);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:clamp(14px,2.4vw,36px);gap:clamp(8px,1.6vh,18px)}
 h1{font-size:clamp(22px,2.7vw,40px);line-height:1.15;font-weight:600;margin:0;text-wrap:balance}
-header p{margin:8px 0 0;font-size:clamp(15px,1.45vw,21px);color:var(--muted);max-width:75ch;min-height:2.9em}
+header p{margin:8px 0 0;font-size:clamp(15px,1.45vw,21px);color:var(--muted);max-width:105ch;min-height:2.9em}
 header p.on{color:var(--text)}
 #stage{position:relative;min-height:0;display:flex;align-items:center;justify-content:center}
 #stage svg{width:100%;height:100%;display:block}
@@ -63,7 +63,7 @@ dialog p{color:var(--muted);font-size:14px}
 const scenes = __SCENES__;
 const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
 let ctx, scene, index = 0, playing = false, busy = false, offset = 0, startedAt = 0, sources = [], keySource = null;
-let marks = [], curtains = [], overlay = null, muted = new Set(), token = 0;
+let marks = [], growing = [], curtains = [], overlay = null, muted = new Set(), token = 0;
 const buffers = new Map();
 
 function audio() {
@@ -168,10 +168,16 @@ function show(i) {
   svg.removeAttribute('width'); svg.removeAttribute('height');
   svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', scene.title);
 
+  const find = mark => [...svg.querySelectorAll('[class*="mark-"]')]
+    .filter(g => g.getAttribute('class').split(' ').some(c => c.startsWith(mark) && c.endsWith('_marks')))
+    .flatMap(g => [...g.children]);
+  growing = scene.growth.flatMap(g => {
+    const nodes = find(g.mark);
+    if (nodes.length !== g.steps.length) console.error(scene.id, g.mark, nodes.length, 'marks for', g.steps.length);
+    return nodes.map((node, k) => ({ node, steps: g.steps[k], base: node.getAttribute('transform') || '' }));
+  });
   marks = scene.reveals.flatMap(r => {
-    const nodes = [...svg.querySelectorAll('[class*="mark-"]')]
-      .filter(g => g.getAttribute('class').split(' ').some(c => c.startsWith(r.mark) && c.endsWith('_marks')))
-      .flatMap(g => [...g.children]);
+    const nodes = find(r.mark);
     if (nodes.length !== r.at.length) console.error(scene.id, r.mark, nodes.length, 'marks for', r.at.length, 'onsets');
     return nodes.map((node, k) => {
       const b = boxIn(svg, node);
@@ -226,6 +232,16 @@ function draw(t, before) {
   for (const m of marks) {
     m.node.classList.toggle('pending', m.at > t);
     if (m.pulses && playing && m.at > before && m.at <= t) pulse(m);
+  }
+  for (const g of growing) {
+    let share = 0;
+    for (const [at, s] of g.steps) { if (at > t) break; share = s; }
+    if (g.shown === share) continue;
+    // scale() multiplies radius, and share is area, hence the square root
+    g.node.setAttribute('transform', `${g.base} scale(${Math.sqrt(share)})`);
+    g.node.classList.toggle('pending', !share);
+    if (playing && t > before && share > (g.shown || 0)) g.node.animate([{ opacity: 1 }, { opacity: 0.55 }], 500);
+    g.shown = share;
   }
   for (const c of curtains) {
     const p = Math.max(0, Math.min(1, (t - c.from) / (c.to - c.from))), x = c.box.x + p * c.box.width;

@@ -7,7 +7,7 @@ from vega_datasets import data
 
 import auralize as au
 
-from .theme import AQUA, MUTED, SURFACE, themed
+from examples.theme import AQUA, MUTED, SURFACE, themed
 
 X, Y = (3, 20), (2, 14)
 PITCH = ("A2", "A5")  # 3 semitones per unit of y

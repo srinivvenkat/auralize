@@ -1,0 +1,2681 @@
+date,place,longitude,latitude,located,cases
+2025-01-16,"Anchorage, Alaska",-149.27,61.11,True,1
+2025-01-18,"Providence, Rhode Island",-71.56,41.87,True,1
+2025-01-21,"Kenai Peninsula, Alaska",-151.66,60.04,True,1
+2025-01-23,"Harris, Texas",-95.44,29.83,True,2
+2025-01-23,"Rutherford, North Carolina",-81.98,35.38,True,1
+2025-01-28,"Fulton, Georgia",-84.47,33.84,True,1
+2025-01-31,"New York City, New York",-73.97,40.79,True,1
+2025-02-05,"Gaines, Texas",-102.63,32.74,True,6
+2025-02-11,"Gaines, Texas",-102.63,32.74,True,18
+2025-02-11,"Lea, New Mexico",-103.43,32.79,True,1
+2025-02-14,"Bergen, New Jersey",-74.09,40.96,True,1
+2025-02-14,"Gaines, Texas",-102.63,32.74,True,18
+2025-02-14,"Lea, New Mexico",-103.43,32.79,True,2
+2025-02-14,"Lynn, Texas",-101.82,33.18,True,1
+2025-02-14,"Terry, Texas",-102.33,33.17,True,3
+2025-02-14,"Yoakum, Texas",-102.83,33.17,True,2
+2025-02-17,"Bergen, New Jersey",-74.09,40.96,True,2
+2025-02-18,"Gaines, Texas",-102.63,32.74,True,3
+2025-02-18,"Lubbock, Texas",-101.82,33.61,True,1
+2025-02-18,"Terry, Texas",-102.33,33.17,True,6
+2025-02-21,"Dawson, Texas",-101.95,32.74,True,6
+2025-02-21,"Ector, Texas",-102.54,31.87,True,1
+2025-02-21,"Gaines, Texas",-102.63,32.74,True,12
+2025-02-21,"Terry, Texas",-102.33,33.17,True,11
+2025-02-21,"Yoakum, Texas",-102.83,33.17,True,2
+2025-02-24,"Ashtabula, Ohio",-80.76,41.74,True,1
+2025-02-25,"Ashtabula, Ohio",-80.76,41.74,True,1
+2025-02-25,"Dallam, Texas",-102.6,36.28,True,4
+2025-02-25,"Dawson, Texas",-101.95,32.74,True,1
+2025-02-25,"Ector, Texas",-102.54,31.87,True,1
+2025-02-25,"Gaines, Texas",-102.63,32.74,True,23
+2025-02-25,"Martin, Texas",-101.95,32.31,True,3
+2025-02-25,"Orange, California",-117.77,33.67,True,1
+2025-02-25,"Terry, Texas",-102.33,33.17,True,1
+2025-02-25,"Yoakum, Texas",-102.83,33.17,True,1
+2025-02-26,"Franklin, Kentucky",-84.88,38.24,True,1
+2025-02-26,"New York City, New York",-73.97,40.79,True,1
+2025-02-27,"King, Washington",-121.79,47.43,True,1
+2025-02-28,"Dawson, Texas",-101.95,32.74,True,1
+2025-02-28,"Gaines, Texas",-102.63,32.74,True,18
+2025-02-28,"Lubbock, Texas",-101.82,33.61,True,1
+2025-02-28,"Lynn, Texas",-101.82,33.18,True,1
+2025-02-28,"Yoakum, Texas",-102.83,33.17,True,1
+2025-03-02,"Montgomery, Pennsylvania",-75.36,40.21,True,1
+2025-03-04,"Gaines, Texas",-102.63,32.74,True,9
+2025-03-06,"Miami-Dade, Florida",-80.5,25.57,True,1
+2025-03-07,"Ashtabula, Ohio",-80.76,41.74,True,1
+2025-03-07,"Lea, New Mexico",-103.43,32.79,True,27
+2025-03-08,"Ashtabula, Ohio",-80.76,41.74,True,1
+2025-03-09,"Ashtabula, Ohio",-80.76,41.74,True,6
+2025-03-09,"Howard, Maryland",-76.94,39.23,True,1
+2025-03-10,"Prince George's, Maryland",-76.87,38.84,True,2
+2025-03-11,"Fresno, California",-119.64,36.75,True,1
+2025-03-11,"Gaines, Texas",-102.63,32.74,True,49
+2025-03-11,"Lamoille, Vermont",-72.65,44.59,True,1
+2025-03-11,"Lea, New Mexico",-103.43,32.79,True,2
+2025-03-11,"Los Angeles, California",-118.3,33.81,True,1
+2025-03-11,"Suffolk, New York",-72.69,40.9,True,1
+2025-03-14,"Allen, Ohio",-84.14,40.78,True,1
+2025-03-14,"Oakland, Michigan",-83.39,42.66,True,1
+2025-03-17,"Mid-Cumberland Region, Tennessee",-86.11,35.88,False,1
+2025-03-18,"Cochran, Texas",-102.83,33.61,True,7
+2025-03-18,"Dallam, Texas",-102.6,36.28,True,2
+2025-03-18,"Dawson, Texas",-101.95,32.74,True,3
+2025-03-18,"Gaines, Texas",-102.63,32.74,True,35
+2025-03-18,"Lubbock, Texas",-101.82,33.61,True,3
+2025-03-18,"Snohomish, Washington",-121.66,48.04,True,1
+2025-03-18,"Terry, Texas",-102.33,33.17,True,15
+2025-03-18,"Yoakum, Texas",-102.83,33.17,True,5
+2025-03-19,"Fresno, California",-119.64,36.75,True,1
+2025-03-19,"Tuolumne, California",-119.93,38.04,True,2
+2025-03-20,"Andrews, Texas",-102.64,32.3,True,1
+2025-03-20,"Cochran, Texas",-102.83,33.61,True,1
+2025-03-20,"Dallam, Texas",-102.6,36.28,True,1
+2025-03-20,"Dawson, Texas",-101.95,32.74,True,3
+2025-03-20,"Ector, Texas",-102.54,31.87,True,2
+2025-03-20,"Erath, Texas",-98.21,32.22,True,1
+2025-03-20,"Gaines, Texas",-102.63,32.74,True,79
+2025-03-20,"Garza, Texas",-101.3,33.18,True,1
+2025-03-20,"Hale, Texas",-101.83,34.07,True,1
+2025-03-20,"Harris, Texas",-95.44,29.83,True,1
+2025-03-20,"Hockley, Texas",-102.35,33.61,True,1
+2025-03-20,"Lamar, Texas",-95.58,33.66,True,10
+2025-03-20,"Lamb, Texas",-102.35,34.07,True,1
+2025-03-20,"Lubbock, Texas",-101.82,33.61,True,18
+2025-03-20,"Midland, Texas",-102.03,31.87,True,1
+2025-03-20,"New York City, New York",-73.97,40.79,True,1
+2025-03-20,"Rockwall, Texas",-96.41,32.9,True,1
+2025-03-20,"Terry, Texas",-102.33,33.17,True,2
+2025-03-20,"Travis, Texas",-97.77,30.33,True,1
+2025-03-20,"Yoakum, Texas",-102.83,33.17,True,4
+2025-03-24,"Hennepin, Minnesota",-93.47,45.02,True,1
+2025-03-25,"Erie, Pennsylvania",-80.06,42.06,True,2
+2025-03-25,"Unknown County, Oklahoma",-97.41,35.55,True,7
+2025-03-27,"Bucks, Pennsylvania",-75.1,40.33,True,1
+2025-03-28,"Mid-Cumberland Region, Tennessee",-86.11,35.88,False,1
+2025-03-30,"Erie, Pennsylvania",-80.06,42.06,True,1
+2025-03-30,"Upper Cumberland Region, Tennessee",-86.11,35.88,False,1
+2025-03-31,"Eddy, New Mexico",-104.29,32.48,True,1
+2025-03-31,"Fulton, Georgia",-84.47,33.84,True,2
+2025-03-31,"Hockley, Texas",-102.35,33.61,True,1
+2025-03-31,"Kiowa, Kansas",-99.29,37.56,True,6
+2025-03-31,"Knox, Ohio",-82.47,40.4,True,6
+2025-03-31,"Philadelphia, Pennsylvania",-75.13,40.0,True,1
+2025-03-31,"Placer, California",-120.75,39.01,True,1
+2025-03-31,"Pueblo, Colorado",-104.55,38.13,True,1
+2025-03-31,"San Mateo, California",-122.32,37.41,True,1
+2025-03-31,"Stevens, Kansas",-101.31,37.19,True,6
+2025-03-31,"Unknown County, Kansas",-98.08,38.49,False,9
+2025-03-31,"Upper Cumberland Region, Tennessee",-86.11,35.88,False,1
+2025-04-01,"Ashtabula, Ohio",-80.76,41.74,True,1
+2025-04-02,"Ector, Texas",-102.54,31.87,True,1
+2025-04-02,"Fort Bend, Texas",-95.76,29.53,True,1
+2025-04-02,"Gaines, Texas",-102.63,32.74,True,10
+2025-04-02,"Garza, Texas",-101.3,33.18,True,1
+2025-04-02,"Holmes, Ohio",-81.93,40.56,True,1
+2025-04-02,"Knox, Ohio",-82.47,40.4,True,1
+2025-04-02,"Lubbock, Texas",-101.82,33.61,True,4
+2025-04-02,"Snohomish, Washington",-121.66,48.04,True,1
+2025-04-02,"Terry, Texas",-102.33,33.17,True,3
+2025-04-02,"Unknown County, Oklahoma",-97.41,35.55,True,1
+2025-04-02,"Yoakum, Texas",-102.83,33.17,True,1
+2025-04-03,"Riverside, California",-116.05,33.76,True,1
+2025-04-04,"Brown, Texas",-98.94,31.77,True,1
+2025-04-04,"Cochran, Texas",-102.83,33.61,True,1
+2025-04-04,"Dawson, Texas",-101.95,32.74,True,6
+2025-04-04,"Ector, Texas",-102.54,31.87,True,3
+2025-04-04,"Eddy, New Mexico",-104.29,32.48,True,1
+2025-04-04,"Gaines, Texas",-102.63,32.74,True,35
+2025-04-04,"Hale, Texas",-101.83,34.07,True,2
+2025-04-04,"Hockley, Texas",-102.35,33.61,True,1
+2025-04-04,"Kent, Michigan",-85.55,43.03,True,1
+2025-04-04,"Lamar, Texas",-95.58,33.66,True,1
+2025-04-04,"Lea, New Mexico",-103.43,32.79,True,20
+2025-04-04,"Lubbock, Texas",-101.82,33.61,True,6
+2025-04-04,"Macomb, Michigan",-82.9,42.67,True,1
+2025-04-04,"Terry, Texas",-102.33,33.17,True,2
+2025-04-04,"Yoakum, Texas",-102.83,33.17,True,1
+2025-04-05,"Unknown County, Kansas",-98.08,38.49,False,1
+2025-04-06,"Knox, Ohio",-82.47,40.4,True,1
+2025-04-07,"Allen, Indiana",-85.07,41.09,True,1
+2025-04-07,"Denver, Colorado",-104.83,39.76,True,1
+2025-04-08,"Borden, Texas",-101.43,32.74,True,1
+2025-04-08,"Chaves, New Mexico",-104.43,33.3,True,1
+2025-04-08,"Cochran, Texas",-102.83,33.61,True,1
+2025-04-08,"Gaines, Texas",-102.63,32.74,True,13
+2025-04-08,"Hale, Texas",-101.83,34.07,True,2
+2025-04-08,"Honolulu, Hawaii",-157.96,21.48,True,1
+2025-04-08,"Lea, New Mexico",-103.43,32.79,True,1
+2025-04-08,"Lubbock, Texas",-101.82,33.61,True,3
+2025-04-08,"Randall, Texas",-101.9,34.97,True,1
+2025-04-08,"Terry, Texas",-102.33,33.17,True,3
+2025-04-09,"Allen, Indiana",-85.07,41.09,True,5
+2025-04-09,"Archuleta, Colorado",-106.98,37.21,True,1
+2025-04-09,"El Paso, Texas",-106.32,31.69,True,2
+2025-04-09,"Haskell, Kansas",-100.87,37.56,True,8
+2025-04-09,"Knox, Ohio",-82.47,40.4,True,6
+2025-04-09,"Stevens, Kansas",-101.31,37.19,True,1
+2025-04-09,"Unknown County, Kansas",-98.08,38.49,False,2
+2025-04-10,"El Paso, Texas",-106.32,31.69,True,1
+2025-04-10,"Faulkner, Arkansas",-92.36,35.15,True,1
+2025-04-10,"Montcalm, Michigan",-85.2,43.29,True,1
+2025-04-10,"Saline, Arkansas",-92.66,34.64,True,1
+2025-04-11,"Ashtabula, Ohio",-80.76,41.74,True,3
+2025-04-11,"Cochran, Texas",-102.83,33.61,True,1
+2025-04-11,"Dawson, Texas",-101.95,32.74,True,1
+2025-04-11,"Gaines, Texas",-102.63,32.74,True,27
+2025-04-11,"King, Washington",-121.79,47.43,True,1
+2025-04-11,"Lea, New Mexico",-103.43,32.79,True,2
+2025-04-11,"Lubbock, Texas",-101.82,33.61,True,2
+2025-04-11,"Philadelphia, Pennsylvania",-75.13,40.0,True,1
+2025-04-11,"Terry, Texas",-102.33,33.17,True,1
+2025-04-11,"Yoakum, Texas",-102.83,33.17,True,1
+2025-04-12,"Ashtabula, Ohio",-80.76,41.74,True,2
+2025-04-13,"Defiance, Ohio",-84.52,41.3,True,1
+2025-04-13,"Lancaster, Pennsylvania",-76.3,40.02,True,1
+2025-04-14,"Upper Cumberland Region, Tennessee",-86.11,35.88,False,1
+2025-04-15,"Andrews, Texas",-102.64,32.3,True,1
+2025-04-15,"Cochran, Texas",-102.83,33.61,True,1
+2025-04-15,"Dona Ana, New Mexico",-106.82,32.42,True,1
+2025-04-15,"El Paso, Texas",-106.32,31.69,True,4
+2025-04-15,"Erie, Pennsylvania",-80.06,42.06,True,2
+2025-04-15,"Gaines, Texas",-102.63,32.74,True,9
+2025-04-15,"Ingham, Michigan",-84.37,42.6,True,1
+2025-04-15,"Lea, New Mexico",-103.43,32.79,True,4
+2025-04-15,"Lubbock, Texas",-101.82,33.61,True,3
+2025-04-15,"Midland, Texas",-102.03,31.87,True,1
+2025-04-15,"Northwest Region, Virginia",-78.52,37.55,False,1
+2025-04-15,"Reeves, Texas",-103.56,31.38,True,1
+2025-04-15,"Unknown County, Oklahoma",-97.41,35.55,True,1
+2025-04-16,"Unknown County, Kansas",-98.08,38.49,False,3
+2025-04-16,"Upper Cumberland Region, Tennessee",-86.11,35.88,False,1
+2025-04-17,"Gallatin, Montana",-111.3,45.33,True,5
+2025-04-17,"Honolulu, Hawaii",-157.96,21.48,True,1
+2025-04-17,"Montcalm, Michigan",-85.2,43.29,True,2
+2025-04-18,"Brazoria, Texas",-95.47,29.21,True,1
+2025-04-18,"Dawson, Texas",-101.95,32.74,True,3
+2025-04-18,"Ector, Texas",-102.54,31.87,True,1
+2025-04-18,"El Paso, Texas",-106.32,31.69,True,11
+2025-04-18,"Gaines, Texas",-102.63,32.74,True,7
+2025-04-18,"Hockley, Texas",-102.35,33.61,True,2
+2025-04-18,"Lubbock, Texas",-101.82,33.61,True,1
+2025-04-18,"Parmer, Texas",-102.79,34.53,True,4
+2025-04-18,"Potter, Texas",-101.9,35.4,True,1
+2025-04-18,"Taney, Missouri",-93.04,36.66,True,1
+2025-04-18,"Terry, Texas",-102.33,33.17,True,5
+2025-04-18,"Upshur, Texas",-94.93,32.72,True,1
+2025-04-18,"Yoakum, Texas",-102.83,33.17,True,1
+2025-04-19,"Region 1, Louisiana",-89.88,30.03,True,1
+2025-04-22,"Broward, Florida",-80.48,26.15,True,1
+2025-04-22,"Region 1, Louisiana",-89.88,30.03,True,1
+2025-04-23,"Allen, Indiana",-85.07,41.09,True,2
+2025-04-23,"Bailey, Texas",-102.83,34.07,True,2
+2025-04-23,"Denver, Colorado",-104.83,39.76,True,1
+2025-04-23,"Ector, Texas",-102.54,31.87,True,1
+2025-04-23,"El Paso, Texas",-106.32,31.69,True,2
+2025-04-23,"Gaines, Texas",-102.63,32.74,True,15
+2025-04-23,"Hennepin, Minnesota",-93.47,45.02,True,1
+2025-04-23,"Lea, New Mexico",-103.43,32.79,True,2
+2025-04-23,"Lubbock, Texas",-101.82,33.61,True,5
+2025-04-23,"Midland, Texas",-102.03,31.87,True,1
+2025-04-23,"Montcalm, Michigan",-85.2,43.29,True,1
+2025-04-23,"Rockwall, Texas",-96.41,32.9,True,1
+2025-04-23,"Terry, Texas",-102.33,33.17,True,2
+2025-04-23,"Unknown County, Oklahoma",-97.41,35.55,True,1
+2025-04-23,"Williamson, Illinois",-88.93,37.73,True,1
+2025-04-24,"King, Washington",-121.79,47.43,True,1
+2025-04-25,"Andrews, Texas",-102.64,32.3,True,1
+2025-04-25,"Atascosa, Texas",-98.45,28.93,True,1
+2025-04-25,"Cochran, Texas",-102.83,33.61,True,2
+2025-04-25,"Collin, Texas",-96.57,33.19,True,1
+2025-04-25,"Cook, Illinois",-87.89,41.81,True,1
+2025-04-25,"Dawson, Texas",-101.95,32.74,True,1
+2025-04-25,"Denver, Colorado",-104.83,39.76,True,1
+2025-04-25,"Eddy, New Mexico",-104.29,32.48,True,1
+2025-04-25,"El Paso, Texas",-106.32,31.69,True,2
+2025-04-25,"Gaines, Texas",-102.63,32.74,True,7
+2025-04-25,"Lamar, Texas",-95.58,33.66,True,3
+2025-04-25,"Los Angeles, California",-118.3,33.81,True,1
+2025-04-25,"Terry, Texas",-102.33,33.17,True,5
+2025-04-25,"Unknown County, Oklahoma",-97.41,35.55,True,2
+2025-04-25,"Upshur, Texas",-94.93,32.72,True,1
+2025-04-28,"Cook, Illinois",-87.89,41.81,True,1
+2025-04-28,"Cuyahoga, Ohio",-81.68,41.45,True,1
+2025-04-29,"El Paso, Texas",-106.32,31.69,True,10
+2025-04-29,"Faulkner, Arkansas",-92.36,35.15,True,1
+2025-04-29,"Gaines, Texas",-102.63,32.74,True,3
+2025-04-29,"Gallatin, Montana",-111.3,45.33,True,2
+2025-04-29,"Lamar, Texas",-95.58,33.66,True,3
+2025-04-29,"Lubbock, Texas",-101.82,33.61,True,1
+2025-04-29,"Shackelford, Texas",-99.35,32.74,True,1
+2025-04-29,"Williams, North Dakota",-103.44,48.3,True,1
+2025-04-30,"Gray, Kansas",-100.44,37.74,True,15
+2025-05-01,"Cass, North Dakota",-97.23,46.93,True,1
+2025-05-02,"Cook, Illinois",-87.89,41.81,True,4
+2025-05-02,"Dawson, Texas",-101.95,32.74,True,1
+2025-05-02,"Denton, Texas",-97.12,33.21,True,1
+2025-05-02,"Dona Ana, New Mexico",-106.82,32.42,True,1
+2025-05-02,"Eastland, Texas",-98.8,32.3,True,2
+2025-05-02,"Ector, Texas",-102.54,31.87,True,1
+2025-05-02,"El Paso, Texas",-106.32,31.69,True,6
+2025-05-02,"Hardeman, Texas",-99.74,34.33,True,1
+2025-05-02,"Hockley, Texas",-102.35,33.61,True,1
+2025-05-02,"Lubbock, Texas",-101.82,33.61,True,2
+2025-05-02,"Travis, Texas",-97.77,30.33,True,1
+2025-05-02,"Unknown County, Oklahoma",-97.41,35.55,True,1
+2025-05-02,"Upshur, Texas",-94.93,32.72,True,3
+2025-05-02,"Williams, North Dakota",-103.44,48.3,True,2
+2025-05-03,"Williams, North Dakota",-103.44,48.3,True,2
+2025-05-04,"Williams, North Dakota",-103.44,48.3,True,3
+2025-05-05,"Gallatin, Montana",-111.3,45.33,True,1
+2025-05-05,"Williamson, Illinois",-88.93,37.73,True,3
+2025-05-06,"Cass, North Dakota",-97.23,46.93,True,2
+2025-05-06,"El Paso, Texas",-106.32,31.69,True,6
+2025-05-06,"Gaines, Texas",-102.63,32.74,True,7
+2025-05-06,"Lamar, Texas",-95.58,33.66,True,1
+2025-05-06,"Lubbock, Texas",-101.82,33.61,True,1
+2025-05-06,"New Madrid, Missouri",-89.64,36.6,True,1
+2025-05-06,"Parmer, Texas",-102.79,34.53,True,1
+2025-05-06,"Tarrant, Texas",-97.29,32.77,True,2
+2025-05-06,"Terry, Texas",-102.33,33.17,True,1
+2025-05-06,"Unknown County, Oklahoma",-97.41,35.55,True,1
+2025-05-06,"Williams, North Dakota",-103.44,48.3,True,2
+2025-05-06,"Yoakum, Texas",-102.83,33.17,True,1
+2025-05-07,"Los Angeles, California",-118.3,33.81,True,1
+2025-05-07,"Williams, North Dakota",-103.44,48.3,True,1
+2025-05-09,"Curry, New Mexico",-103.39,34.63,True,1
+2025-05-09,"El Paso, Texas",-106.32,31.69,True,6
+2025-05-09,"Erie, Pennsylvania",-80.06,42.06,True,3
+2025-05-09,"Faulkner, Arkansas",-92.36,35.15,True,2
+2025-05-09,"Lamar, Texas",-95.58,33.66,True,1
+2025-05-09,"Lea, New Mexico",-103.43,32.79,True,3
+2025-05-10,"Orange, New York",-74.35,41.39,True,3
+2025-05-10,"Williams, North Dakota",-103.44,48.3,True,1
+2025-05-11,"Williams, North Dakota",-103.44,48.3,True,1
+2025-05-12,"Cass, North Dakota",-97.23,46.93,True,1
+2025-05-13,"Arapahoe, Colorado",-104.38,39.65,True,1
+2025-05-13,"Carson, Texas",-101.35,35.4,True,1
+2025-05-13,"El Paso, Texas",-106.32,31.69,True,2
+2025-05-13,"Gaines, Texas",-102.63,32.74,True,2
+2025-05-13,"Lubbock, Texas",-101.82,33.61,True,1
+2025-05-14,"Cass, North Dakota",-97.23,46.93,True,1
+2025-05-14,"Gray, Kansas",-100.44,37.74,True,6
+2025-05-15,"Cass, North Dakota",-97.23,46.93,True,1
+2025-05-16,"Collin, Texas",-96.57,33.19,True,1
+2025-05-16,"Gaines, Texas",-102.63,32.74,True,1
+2025-05-16,"Grand Forks, North Dakota",-97.4,47.93,True,1
+2025-05-16,"Lea, New Mexico",-103.43,32.79,True,1
+2025-05-16,"New York City, New York",-73.97,40.79,True,3
+2025-05-16,"Sandoval, New Mexico",-106.94,35.72,True,2
+2025-05-16,"Williams, North Dakota",-103.44,48.3,True,1
+2025-05-17,"Cass, North Dakota",-97.23,46.93,True,1
+2025-05-17,"Grand Forks, North Dakota",-97.4,47.93,True,1
+2025-05-18,"Williams, North Dakota",-103.44,48.3,True,1
+2025-05-19,"Fulton, Georgia",-84.47,33.84,True,1
+2025-05-20,"El Paso, Texas",-106.32,31.69,True,2
+2025-05-20,"Faulkner, Arkansas",-92.36,35.15,True,1
+2025-05-20,"Franklin, Ohio",-83.01,39.97,True,1
+2025-05-20,"Grand Forks, North Dakota",-97.4,47.93,True,1
+2025-05-20,"Harrison, Texas",-94.37,32.56,True,1
+2025-05-20,"King, Washington",-121.79,47.43,True,1
+2025-05-20,"Randall, Texas",-101.9,34.97,True,1
+2025-05-21,"Flathead, Montana",-113.95,48.3,True,1
+2025-05-21,"Haskell, Kansas",-100.87,37.56,True,2
+2025-05-22,"Anchorage, Alaska",-149.27,61.11,True,1
+2025-05-22,"Grand Forks, North Dakota",-97.4,47.93,True,1
+2025-05-22,"Hill, Montana",-110.11,48.57,True,1
+2025-05-23,"Brewster, Texas",-103.06,29.82,True,1
+2025-05-23,"Central, Iowa",-93.46,42.03,False,1
+2025-05-23,"Denton, Texas",-97.12,33.21,True,1
+2025-05-23,"El Paso, Texas",-106.32,31.69,True,2
+2025-05-23,"Gaines, Texas",-102.63,32.74,True,2
+2025-05-23,"Gallatin, Montana",-111.3,45.33,True,1
+2025-05-23,"Hays, Texas",-98.0,30.05,True,1
+2025-05-23,"Lamar, Texas",-95.58,33.66,True,1
+2025-05-23,"McLennan, Texas",-97.2,31.55,True,1
+2025-05-23,"Midland, Texas",-102.03,31.87,True,2
+2025-05-23,"Northwest Region, Virginia",-78.52,37.55,False,1
+2025-05-23,"Randall, Texas",-101.9,34.97,True,1
+2025-05-23,"Sandoval, New Mexico",-106.94,35.72,True,4
+2025-05-23,"Scurry, Texas",-100.92,32.75,True,1
+2025-05-25,"Grand Forks, North Dakota",-97.4,47.93,True,2
+2025-05-25,"Santa Clara, California",-121.7,37.19,True,1
+2025-05-26,"Grand Forks, North Dakota",-97.4,47.93,True,1
+2025-05-27,"Burke, North Dakota",-102.48,48.77,True,1
+2025-05-27,"El Paso, Texas",-106.32,31.69,True,1
+2025-05-27,"Faulkner, Arkansas",-92.36,35.15,True,1
+2025-05-27,"Lea, New Mexico",-103.43,32.79,True,1
+2025-05-27,"Ontario, New York",-77.28,42.81,True,1
+2025-05-27,"Orange, New York",-74.35,41.39,True,1
+2025-05-27,"Tarrant, Texas",-97.29,32.77,True,2
+2025-05-28,"Arapahoe, Colorado",-104.38,39.65,True,1
+2025-05-28,"Gallatin, Montana",-111.3,45.33,True,1
+2025-05-28,"Grand Forks, North Dakota",-97.4,47.93,True,2
+2025-05-28,"Gray, Kansas",-100.44,37.74,True,3
+2025-05-28,"Sheridan, Nebraska",-102.4,42.5,True,1
+2025-05-28,"Williams, North Dakota",-103.44,48.3,True,1
+2025-05-29,"Flathead, Montana",-113.95,48.3,True,1
+2025-05-30,"Arapahoe, Colorado",-104.38,39.65,True,1
+2025-05-30,"Ector, Texas",-102.54,31.87,True,1
+2025-05-30,"El Paso, Texas",-106.32,31.69,True,2
+2025-05-30,"Gaines, Texas",-102.63,32.74,True,1
+2025-05-30,"Grand Forks, North Dakota",-97.4,47.93,True,1
+2025-05-30,"Marquette, Michigan",-87.62,46.45,True,1
+2025-05-30,"McLennan, Texas",-97.2,31.55,True,7
+2025-05-30,"Reeves, Texas",-103.56,31.38,True,1
+2025-05-30,"Williamson, Texas",-97.6,30.65,True,6
+2025-05-31,"Pennington, South Dakota",-103.03,44.1,True,1
+2025-06-01,"Yellowstone, Montana",-108.19,45.98,True,2
+2025-06-02,"Arapahoe, Colorado",-104.38,39.65,True,1
+2025-06-02,"Collin, Texas",-96.57,33.19,True,1
+2025-06-02,"Dakota, Minnesota",-93.03,44.68,True,1
+2025-06-02,"El Paso, Colorado",-104.56,38.82,True,3
+2025-06-02,"Gray, Kansas",-100.44,37.74,True,1
+2025-06-02,"Haskell, Kansas",-100.87,37.56,True,1
+2025-06-02,"Hill, Montana",-110.11,48.57,True,2
+2025-06-02,"Marquette, Michigan",-87.62,46.45,True,1
+2025-06-02,"Meade, South Dakota",-102.79,44.59,True,1
+2025-06-02,"Pawnee, Kansas",-99.25,38.17,True,7
+2025-06-02,"Washington, Minnesota",-92.88,45.02,True,1
+2025-06-03,"Collin, Texas",-96.57,33.19,True,1
+2025-06-03,"Gaines, Texas",-102.63,32.74,True,2
+2025-06-03,"Lamar, Texas",-95.58,33.66,True,1
+2025-06-03,"Lea, New Mexico",-103.43,32.79,True,1
+2025-06-03,"Putnam, New York",-73.76,41.42,True,1
+2025-06-03,"San Juan, New Mexico",-108.23,36.5,True,1
+2025-06-03,"Unknown County, Oklahoma",-97.41,35.55,True,1
+2025-06-04,"Denver, Colorado",-104.83,39.76,True,1
+2025-06-05,"Gallatin, Montana",-111.3,45.33,True,1
+2025-06-05,"Northwest Region, Virginia",-78.52,37.55,False,1
+2025-06-06,"Allegan, Michigan",-85.91,42.59,True,1
+2025-06-06,"Fulton, Georgia",-84.47,33.84,True,1
+2025-06-06,"Hill, Montana",-110.11,48.57,True,1
+2025-06-06,"Los Angeles, California",-118.3,33.81,True,1
+2025-06-06,"Unknown County, Oklahoma",-97.41,35.55,True,1
+2025-06-06,"Yolo, California",-121.96,38.62,True,1
+2025-06-07,"Leon, Florida",-84.35,30.48,True,1
+2025-06-07,"Pennington, South Dakota",-103.03,44.1,True,1
+2025-06-09,"Arapahoe, Colorado",-104.38,39.65,True,1
+2025-06-09,"Eastern, Iowa",-93.46,42.03,False,1
+2025-06-09,"El Paso, Colorado",-104.56,38.82,True,1
+2025-06-09,"Gallatin, Montana",-111.3,45.33,True,1
+2025-06-09,"Haskell, Kansas",-100.87,37.56,True,1
+2025-06-09,"Navajo, Arizona",-110.29,35.29,True,4
+2025-06-10,"El Paso, Texas",-106.32,31.69,True,1
+2025-06-10,"Gallatin, Montana",-111.3,45.33,True,1
+2025-06-10,"Midland, Texas",-102.03,31.87,True,1
+2025-06-11,"Eastern, Iowa",-93.46,42.03,False,1
+2025-06-11,"Gray, Kansas",-100.44,37.74,True,1
+2025-06-11,"Haskell, Kansas",-100.87,37.56,True,3
+2025-06-11,"Macomb, Michigan",-82.9,42.67,True,1
+2025-06-11,"Unknown County, Minnesota",-94.39,45.57,False,1
+2025-06-12,"Eastern, Iowa",-93.46,42.03,False,3
+2025-06-12,"Los Angeles, California",-118.3,33.81,True,1
+2025-06-13,"Boulder, Colorado",-105.36,40.09,True,1
+2025-06-13,"Unknown County, Oklahoma",-97.41,35.55,True,1
+2025-06-14,"Meade, South Dakota",-102.79,44.59,True,1
+2025-06-14,"Washington, District of Columbia",-77.01,38.89,True,1
+2025-06-15,"Gallatin, Montana",-111.3,45.33,True,3
+2025-06-16,"Benton, Arkansas",-94.22,36.3,True,1
+2025-06-16,"Haskell, Kansas",-100.87,37.56,True,1
+2025-06-16,"Sacramento, California",-121.35,38.41,True,1
+2025-06-16,"Unknown County, California",-120.72,37.83,False,1
+2025-06-16,"Unknown County, Kansas",-98.08,38.49,False,1
+2025-06-17,"Bell, Texas",-97.49,31.04,True,1
+2025-06-17,"Gaines, Texas",-102.63,32.74,True,2
+2025-06-17,"Lamar, Texas",-95.58,33.66,True,2
+2025-06-17,"McLennan, Texas",-97.2,31.55,True,1
+2025-06-17,"Unknown County, Kansas",-98.08,38.49,False,1
+2025-06-18,"Fulton, Georgia",-84.47,33.84,True,1
+2025-06-18,"Grand Traverse, Michigan",-85.58,44.75,True,1
+2025-06-18,"Haskell, Kansas",-100.87,37.56,True,1
+2025-06-20,"Grand Traverse, Michigan",-85.58,44.75,True,1
+2025-06-20,"Utah, Utah",-111.53,40.18,True,1
+2025-06-20,"Whatcom, Washington",-121.72,48.82,True,1
+2025-06-21,"Lincoln, South Dakota",-96.69,43.29,True,2
+2025-06-22,"Gallatin, Montana",-111.3,45.33,True,1
+2025-06-23,"Cedar, Missouri",-93.85,37.74,True,1
+2025-06-23,"Grand Traverse, Michigan",-85.58,44.75,True,1
+2025-06-23,"Whatcom, Washington",-121.72,48.82,True,1
+2025-06-24,"Dallas, Texas",-96.78,32.77,True,1
+2025-06-24,"Guilford, North Carolina",-79.79,36.08,True,1
+2025-06-24,"King, Washington",-121.79,47.43,True,2
+2025-06-24,"Multnomah, Oregon",-122.38,45.58,True,1
+2025-06-24,"Southwest Health District, Utah",-111.6,39.64,False,1
+2025-06-24,"Utah, Utah",-111.53,40.18,True,1
+2025-06-26,"Muskegon, Michigan",-86.13,43.3,True,1
+2025-06-26,"Southwest Health District, Utah",-111.6,39.64,False,1
+2025-06-26,"Utah, Utah",-111.53,40.18,True,1
+2025-06-27,"Luna, New Mexico",-107.76,32.19,True,5
+2025-06-27,"Utah, Utah",-111.53,40.18,True,2
+2025-06-28,"Leon, Florida",-84.35,30.48,True,1
+2025-06-28,"Lincoln, South Dakota",-96.69,43.29,True,6
+2025-06-30,"Fayette, Kentucky",-84.47,38.03,True,1
+2025-06-30,"Todd, Kentucky",-87.2,36.86,True,1
+2025-06-30,"Unknown County, Kentucky",-85.2,37.63,False,1
+2025-06-30,"Woodford, Kentucky",-84.74,38.02,True,3
+2025-07-01,"Bexar, Texas",-98.47,29.43,True,1
+2025-07-01,"Cedar, Missouri",-93.85,37.74,True,1
+2025-07-01,"El Paso, Texas",-106.32,31.69,True,1
+2025-07-01,"Gaines, Texas",-102.63,32.74,True,1
+2025-07-01,"Lamar, Texas",-95.58,33.66,True,3
+2025-07-01,"Luna, New Mexico",-107.76,32.19,True,8
+2025-07-01,"Natrona, Wyoming",-106.81,42.97,True,1
+2025-07-01,"Utah, Utah",-111.53,40.18,True,2
+2025-07-01,"Williams, North Dakota",-103.44,48.3,True,1
+2025-07-02,"Grand Traverse, Michigan",-85.58,44.75,True,1
+2025-07-02,"Gray, Kansas",-100.44,37.74,True,2
+2025-07-02,"Haskell, Kansas",-100.87,37.56,True,1
+2025-07-02,"Kent, Michigan",-85.55,43.03,True,1
+2025-07-03,"Cedar, Missouri",-93.85,37.74,True,3
+2025-07-03,"Hudson, New Jersey",-74.07,40.73,True,1
+2025-07-03,"Luna, New Mexico",-107.76,32.19,True,1
+2025-07-07,"Fayette, Kentucky",-84.47,38.03,True,4
+2025-07-07,"Haskell, Kansas",-100.87,37.56,True,1
+2025-07-07,"Stevens, Kansas",-101.31,37.19,True,2
+2025-07-08,"Lamar, Texas",-95.58,33.66,True,2
+2025-07-08,"Putnam, Indiana",-86.84,39.67,True,1
+2025-07-10,"Fayette, Kentucky",-84.47,38.03,True,1
+2025-07-10,"Ocean, New Jersey",-74.32,39.87,True,1
+2025-07-11,"New York City, New York",-73.97,40.79,True,1
+2025-07-11,"Niobrara, Wyoming",-104.48,43.06,True,1
+2025-07-13,"Oconto, Wisconsin",-88.22,45.03,True,1
+2025-07-13,"Yellowstone, Montana",-108.19,45.98,True,1
+2025-07-14,"Eastern, Iowa",-93.46,42.03,False,1
+2025-07-14,"Gray, Kansas",-100.44,37.74,True,1
+2025-07-14,"Jefferson, Kentucky",-85.68,38.19,True,1
+2025-07-14,"Williams, North Dakota",-103.44,48.3,True,1
+2025-07-15,"Fannin, Texas",-96.12,33.6,True,4
+2025-07-15,"Harris, Texas",-95.44,29.83,True,1
+2025-07-16,"Cascade, Montana",-111.34,47.26,True,1
+2025-07-16,"Southwest Health District, Utah",-111.6,39.64,False,1
+2025-07-16,"Stevens, Kansas",-101.31,37.19,True,1
+2025-07-20,"Gallatin, Montana",-111.3,45.33,True,2
+2025-07-20,"Oconto, Wisconsin",-88.22,45.03,True,4
+2025-07-20,"Yellowstone, Montana",-108.19,45.98,True,1
+2025-07-22,"Carbon, Wyoming",-107.0,41.72,True,1
+2025-07-22,"Santa Fe, New Mexico",-105.98,35.52,True,1
+2025-07-22,"Southwest Health District, Utah",-111.6,39.64,False,1
+2025-07-22,"Tulare, California",-118.78,36.27,True,1
+2025-07-22,"Western, Iowa",-93.46,42.03,False,1
+2025-07-24,"Kent, Michigan",-85.55,43.03,True,2
+2025-07-24,"Osceola, Michigan",-85.32,43.99,True,2
+2025-07-24,"Tulare, California",-118.78,36.27,True,1
+2025-07-27,"Oconto, Wisconsin",-88.22,45.03,True,4
+2025-07-28,"Jefferson, Kentucky",-85.68,38.19,True,1
+2025-07-28,"Santa Fe, New Mexico",-105.98,35.52,True,1
+2025-07-31,"Osceola, Michigan",-85.32,43.99,True,5
+2025-08-01,"New York City, New York",-73.97,40.79,True,1
+2025-08-02,"Carbon, Wyoming",-107.0,41.72,True,4
+2025-08-02,"Passaic, New Jersey",-74.32,41.01,True,1
+2025-08-07,"Bonneville, Idaho",-111.78,43.32,True,2
+2025-08-07,"Harris, Texas",-95.44,29.83,True,1
+2025-08-07,"Hockley, Texas",-102.35,33.61,True,1
+2025-08-07,"Midland, Texas",-102.03,31.87,True,1
+2025-08-07,"Williamson, Texas",-97.6,30.65,True,2
+2025-08-10,"Oconto, Wisconsin",-88.22,45.03,True,2
+2025-08-10,"Santa Fe, New Mexico",-105.98,35.52,True,3
+2025-08-11,"San Diego, California",-116.84,33.02,True,1
+2025-08-12,"Bexar, Texas",-98.47,29.43,True,1
+2025-08-12,"Kootenai, Idaho",-116.68,47.68,True,1
+2025-08-12,"Lewis and Clark, Montana",-112.33,47.19,True,1
+2025-08-12,"Mohave, Arizona",-113.64,35.62,True,1
+2025-08-13,"Adams, Colorado",-104.38,39.87,True,1
+2025-08-15,"Adams, Colorado",-104.38,39.87,True,2
+2025-08-15,"Carbon, Wyoming",-107.0,41.72,True,1
+2025-08-15,"Mesa, Colorado",-108.23,38.93,True,1
+2025-08-16,"Broward, Florida",-80.48,26.15,True,1
+2025-08-16,"Duval, Florida",-81.71,30.34,True,1
+2025-08-17,"Oconto, Wisconsin",-88.22,45.03,True,13
+2025-08-18,"Mesa, Colorado",-108.23,38.93,True,1
+2025-08-18,"New York City, New York",-73.97,40.79,True,1
+2025-08-19,"Mohave, Arizona",-113.64,35.62,True,8
+2025-08-20,"Bonner, Idaho",-116.54,48.37,True,1
+2025-08-21,"Unknown County, Pennsylvania",-77.65,40.84,False,1
+2025-08-22,"Hudson, New Jersey",-74.07,40.73,True,1
+2025-08-22,"Southwest Health District, Utah",-111.6,39.64,False,2
+2025-08-24,"Lewis and Clark, Montana",-112.33,47.19,True,1
+2025-08-24,"Oconto, Wisconsin",-88.22,45.03,True,3
+2025-08-25,"North, Alabama",-86.71,32.89,False,1
+2025-08-25,"Rockland, New York",-74.07,41.16,True,1
+2025-08-25,"Spokane, Washington",-117.43,47.65,True,1
+2025-08-26,"Carbon, Wyoming",-107.0,41.72,True,1
+2025-08-26,"Mohave, Arizona",-113.64,35.62,True,3
+2025-08-28,"Adams, Colorado",-104.38,39.87,True,1
+2025-08-28,"Southwest Health District, Utah",-111.6,39.64,False,1
+2025-08-28,"Unknown County, Vermont",-72.68,44.14,False,1
+2025-08-29,"Muskingum, Ohio",-81.96,39.96,True,3
+2025-08-29,"Unknown County, New Jersey",-74.63,40.28,False,2
+2025-08-30,"Mesa, Colorado",-108.23,38.93,True,5
+2025-08-31,"Oconto, Wisconsin",-88.22,45.03,True,8
+2025-09-02,"Mohave, Arizona",-113.64,35.62,True,12
+2025-09-03,"Bergen, New Jersey",-74.09,40.96,True,1
+2025-09-03,"Eastern Region, Virginia",-78.52,37.55,False,1
+2025-09-04,"Rains, Texas",-95.81,32.85,True,1
+2025-09-04,"Southwest Health District, Utah",-111.6,39.64,False,3
+2025-09-07,"Oconto, Wisconsin",-88.22,45.03,True,1
+2025-09-08,"Mid-Cumberland Region, Tennessee",-86.11,35.88,False,1
+2025-09-08,"New York City, New York",-73.97,40.79,True,3
+2025-09-08,"Southeast Health District, Utah",-111.6,39.64,False,1
+2025-09-08,"Southwest Health District, Utah",-111.6,39.64,False,4
+2025-09-08,"Spartanburg, South Carolina",-81.97,34.9,True,1
+2025-09-09,"Mohave, Arizona",-113.64,35.62,True,6
+2025-09-11,"Southeast Health District, Utah",-111.6,39.64,False,2
+2025-09-11,"Southwest Health District, Utah",-111.6,39.64,False,1
+2025-09-12,"Fulton, Georgia",-84.47,33.84,True,1
+2025-09-12,"New York City, New York",-73.97,40.79,True,1
+2025-09-12,"Southwest Health District, Utah",-111.6,39.64,False,5
+2025-09-13,"Bonneville, Idaho",-111.78,43.32,True,3
+2025-09-15,"Franklin, Ohio",-83.01,39.97,True,1
+2025-09-16,"Cook, Illinois",-87.89,41.81,True,1
+2025-09-16,"Mohave, Arizona",-113.64,35.62,True,12
+2025-09-16,"Southwest Health District, Utah",-111.6,39.64,False,1
+2025-09-19,"New York City, New York",-73.97,40.79,True,2
+2025-09-22,"Bear River, Utah",-111.6,39.64,False,1
+2025-09-22,"Southwest Health District, Utah",-111.6,39.64,False,4
+2025-09-23,"Fulton, Georgia",-84.47,33.84,True,3
+2025-09-23,"Mohave, Arizona",-113.64,35.62,True,6
+2025-09-24,"Franklin, Ohio",-83.01,39.97,True,1
+2025-09-25,"Bear River, Utah",-111.6,39.64,False,3
+2025-09-25,"Southwest Health District, Utah",-111.6,39.64,False,5
+2025-09-25,"Unknown County, Minnesota",-94.39,45.57,False,3
+2025-09-26,"New York City, New York",-73.97,40.79,True,1
+2025-09-26,"Spartanburg, South Carolina",-81.97,34.9,True,1
+2025-09-29,"Franklin, Ohio",-83.01,39.97,True,2
+2025-09-29,"Orange, California",-117.77,33.67,True,1
+2025-09-30,"Cook, Illinois",-87.89,41.81,True,1
+2025-09-30,"Mohave, Arizona",-113.64,35.62,True,7
+2025-10-01,"Twin Cities Metro Area, Minnesota",-94.39,45.57,False,10
+2025-10-02,"Spartanburg, South Carolina",-81.97,34.9,True,4
+2025-10-03,"Southwest Health District, Utah",-111.6,39.64,False,3
+2025-10-07,"Mohave, Arizona",-113.64,35.62,True,4
+2025-10-07,"Spartanburg, South Carolina",-81.97,34.9,True,2
+2025-10-08,"Franklin, Ohio",-83.01,39.97,True,1
+2025-10-09,"Muskegon, Michigan",-86.13,43.3,True,1
+2025-10-09,"Southwest Health District, Utah",-111.6,39.64,False,7
+2025-10-09,"Unknown County, Minnesota",-94.39,45.57,False,2
+2025-10-13,"Unknown County, California",-120.72,37.83,False,1
+2025-10-14,"Mohave, Arizona",-113.64,35.62,True,14
+2025-10-14,"Spartanburg, South Carolina",-81.97,34.9,True,6
+2025-10-15,"Mesa, Colorado",-108.23,38.93,True,4
+2025-10-16,"Anchorage, Alaska",-149.27,61.11,True,1
+2025-10-16,"Southwest Health District, Utah",-111.6,39.64,False,3
+2025-10-17,"Lake, Indiana",-87.37,41.43,True,1
+2025-10-17,"New York City, New York",-73.97,40.79,True,2
+2025-10-17,"Olmsted, Minnesota",-92.38,44.01,True,1
+2025-10-17,"Spartanburg, South Carolina",-81.97,34.9,True,1
+2025-10-21,"Boundary, Idaho",-116.54,48.75,True,1
+2025-10-21,"Mohave, Arizona",-113.64,35.62,True,7
+2025-10-21,"Spartanburg, South Carolina",-81.97,34.9,True,4
+2025-10-22,"Franklin, Ohio",-83.01,39.97,True,1
+2025-10-22,"Unknown County, Illinois",-89.17,39.86,False,2
+2025-10-23,"Boundary, Idaho",-116.54,48.75,True,1
+2025-10-23,"Muskegon, Michigan",-86.13,43.3,True,1
+2025-10-23,"Southwest Health District, Utah",-111.6,39.64,False,1
+2025-10-24,"Rockland, New York",-74.07,41.16,True,1
+2025-10-24,"Spartanburg, South Carolina",-81.97,34.9,True,2
+2025-10-28,"King, Washington",-121.79,47.43,True,1
+2025-10-28,"Mohave, Arizona",-113.64,35.62,True,13
+2025-10-28,"Spartanburg, South Carolina",-81.97,34.9,True,8
+2025-10-29,"Unknown County, New Jersey",-74.63,40.28,False,1
+2025-10-30,"Unknown County, Texas",-98.65,31.66,False,1
+2025-10-31,"Lake, Indiana",-87.37,41.43,True,1
+2025-10-31,"Southwest Health District, Utah",-111.6,39.64,False,5
+2025-10-31,"Spartanburg, South Carolina",-81.97,34.9,True,4
+2025-10-31,"Unknown County, Minnesota",-94.39,45.57,False,2
+2025-10-31,"Utah, Utah",-111.53,40.18,True,1
+2025-11-01,"Boundary, Idaho",-116.54,48.75,True,1
+2025-11-02,"Boundary, Idaho",-116.54,48.75,True,1
+2025-11-02,"Nashville-Davidson County Region, Tennessee",-86.11,35.88,False,1
+2025-11-02,"Unknown County, Kansas",-98.08,38.49,False,3
+2025-11-04,"Mohave, Arizona",-113.64,35.62,True,14
+2025-11-04,"Southwest Health District, Utah",-111.6,39.64,False,2
+2025-11-04,"Utah, Utah",-111.53,40.18,True,1
+2025-11-07,"Boundary, Idaho",-116.54,48.75,True,2
+2025-11-07,"Clark, Nevada",-114.97,35.93,True,1
+2025-11-07,"Rockland, New York",-74.07,41.16,True,1
+2025-11-07,"Spartanburg, South Carolina",-81.97,34.9,True,1
+2025-11-10,"Region 9, Louisiana",-91.82,31.09,False,1
+2025-11-11,"Mohave, Arizona",-113.64,35.62,True,17
+2025-11-11,"Okaloosa, Florida",-86.59,30.7,True,1
+2025-11-12,"Rockland, New York",-74.07,41.16,True,2
+2025-11-13,"Montezuma, Colorado",-108.51,37.32,True,1
+2025-11-13,"Unknown County, Minnesota",-94.39,45.57,False,1
+2025-11-14,"Southwest Health District, Utah",-111.6,39.64,False,7
+2025-11-14,"Spartanburg, South Carolina",-81.97,34.9,True,10
+2025-11-18,"Central, Utah",-111.6,39.64,False,2
+2025-11-18,"Mohave, Arizona",-113.64,35.62,True,9
+2025-11-18,"Salt Lake, Utah",-111.91,40.67,True,1
+2025-11-18,"Southwest Health District, Utah",-111.6,39.64,False,10
+2025-11-21,"Rockland, New York",-74.07,41.16,True,3
+2025-11-21,"Spartanburg, South Carolina",-81.97,34.9,True,8
+2025-11-23,"Gallatin, Montana",-111.3,45.33,True,1
+2025-11-25,"Mohave, Arizona",-113.64,35.62,True,16
+2025-11-25,"Salt Lake, Utah",-111.91,40.67,True,1
+2025-11-25,"Southwest Health District, Utah",-111.6,39.64,False,6
+2025-11-25,"Spartanburg, South Carolina",-81.97,34.9,True,3
+2025-11-25,"Sumter, South Carolina",-80.26,33.91,True,3
+2025-11-25,"Wasatch, Utah",-111.26,40.29,True,8
+2025-11-28,"New York City, New York",-73.97,40.79,True,1
+2025-11-28,"Rockland, New York",-74.07,41.16,True,1
+2025-11-28,"Spartanburg, South Carolina",-81.97,34.9,True,7
+2025-11-29,"Butte, South Dakota",-103.51,44.89,True,1
+2025-11-30,"Gallatin, Montana",-111.3,45.33,True,2
+2025-12-02,"Davis, Utah",-112.12,40.96,True,1
+2025-12-02,"Mohave, Arizona",-113.64,35.62,True,2
+2025-12-02,"Southwest Health District, Utah",-111.6,39.64,False,2
+2025-12-03,"Spartanburg, South Carolina",-81.97,34.9,True,14
+2025-12-05,"Montezuma, Colorado",-108.51,37.32,True,1
+2025-12-05,"New York City, New York",-73.97,40.79,True,1
+2025-12-05,"Rockland, New York",-74.07,41.16,True,4
+2025-12-05,"Spartanburg, South Carolina",-81.97,34.9,True,8
+2025-12-05,"Unknown County, Minnesota",-94.39,45.57,False,2
+2025-12-07,"Gallatin, Montana",-111.3,45.33,True,1
+2025-12-08,"Unknown County, California",-120.72,37.83,False,1
+2025-12-09,"Davis, Utah",-112.12,40.96,True,1
+2025-12-09,"Mohave, Arizona",-113.64,35.62,True,21
+2025-12-09,"Salt Lake, Utah",-111.91,40.67,True,1
+2025-12-09,"Southwest Health District, Utah",-111.6,39.64,False,6
+2025-12-09,"Spartanburg, South Carolina",-81.97,34.9,True,27
+2025-12-09,"Utah, Utah",-111.53,40.18,True,1
+2025-12-09,"Wasatch, Utah",-111.26,40.29,True,1
+2025-12-11,"South Central Connecticut, Connecticut",-72.65,41.61,False,1
+2025-12-12,"Rockland, New York",-74.07,41.16,True,4
+2025-12-12,"Spartanburg, South Carolina",-81.97,34.9,True,15
+2025-12-15,"Montezuma, Colorado",-108.51,37.32,True,2
+2025-12-15,"Weld, Colorado",-104.32,40.5,True,1
+2025-12-16,"Central, Iowa",-93.46,42.03,False,1
+2025-12-16,"Central, Utah",-111.6,39.64,False,1
+2025-12-16,"Mohave, Arizona",-113.64,35.62,True,14
+2025-12-16,"Oakland, Michigan",-83.39,42.66,True,1
+2025-12-16,"Rockland, New York",-74.07,41.16,True,1
+2025-12-16,"Southwest Health District, Utah",-111.6,39.64,False,9
+2025-12-16,"Spartanburg, South Carolina",-81.97,34.9,True,9
+2025-12-17,"Butte, South Dakota",-103.51,44.89,True,2
+2025-12-17,"San Luis Obispo, California",-120.41,35.35,True,1
+2025-12-18,"Cumberland, Pennsylvania",-77.23,40.14,True,2
+2025-12-18,"Fremont, Wyoming",-108.78,43.13,True,5
+2025-12-19,"Park, Wyoming",-109.8,44.4,True,1
+2025-12-19,"Rockland, New York",-74.07,41.16,True,3
+2025-12-19,"Spartanburg, South Carolina",-81.97,34.9,True,9
+2025-12-22,"Utah, Utah",-111.53,40.18,True,6
+2025-12-23,"Mohave, Arizona",-113.64,35.62,True,5
+2025-12-23,"Salt Lake, Utah",-111.91,40.67,True,1
+2025-12-23,"Southwest Health District, Utah",-111.6,39.64,False,10
+2025-12-23,"Spartanburg, South Carolina",-81.97,34.9,True,9
+2025-12-24,"Butte, South Dakota",-103.51,44.89,True,1
+2025-12-24,"Central Region, Virginia",-78.52,37.55,False,1
+2025-12-24,"Contra Costa, California",-121.98,37.91,True,1
+2025-12-26,"Spartanburg, South Carolina",-81.97,34.9,True,3
+2025-12-27,"Washoe, Nevada",-119.59,40.58,True,1
+2025-12-29,"Cuyahoga, Ohio",-81.68,41.45,True,1
+2025-12-30,"Coconino, Arizona",-112.05,35.63,True,1
+2025-12-30,"Mohave, Arizona",-113.64,35.62,True,9
+2025-12-30,"Platte, Nebraska",-97.54,41.54,True,1
+2025-12-30,"Salt Lake, Utah",-111.91,40.67,True,1
+2025-12-30,"Southwest Health District, Utah",-111.6,39.64,False,13
+2025-12-30,"Spartanburg, South Carolina",-81.97,34.9,True,20
+2025-12-31,"Madison, Idaho",-111.69,43.77,True,1
+2025-12-31,"Mohave, Arizona",-113.64,35.62,True,16
+2025-12-31,"Pima, Arizona",-111.89,31.97,True,1
+2025-12-31,"Polk, North Carolina",-82.16,35.3,True,1
+2025-12-31,"Southwest Health District, Utah",-111.6,39.64,False,41
+2025-12-31,"Spartanburg, South Carolina",-81.97,34.9,True,154
+2025-12-31,"Unknown County, Nebraska",-99.04,41.32,False,1
+2026-01-04,"Cuyahoga, Ohio",-81.68,41.45,True,2
+2026-01-06,"Buncombe, North Carolina",-82.53,35.62,True,3
+2026-01-06,"Central Region, Virginia",-78.52,37.55,False,1
+2026-01-06,"Central, Utah",-111.6,39.64,False,2
+2026-01-06,"Cuyahoga, Ohio",-81.68,41.45,True,1
+2026-01-06,"Manatee, Florida",-82.37,27.43,True,1
+2026-01-06,"Utah, Utah",-111.53,40.18,True,3
+2026-01-08,"Hillsborough, Florida",-82.35,27.91,True,1
+2026-01-08,"Unknown County, Nebraska",-99.04,41.32,False,2
+2026-01-09,"Spartanburg, South Carolina",-81.97,34.9,True,63
+2026-01-10,"Northern Region, Virginia",-78.52,37.55,False,1
+2026-01-10,"St. Johns, Florida",-81.44,29.94,True,1
+2026-01-11,"Madison, Idaho",-111.69,43.77,True,2
+2026-01-12,"Coastal Health District, Georgia",-83.58,32.81,False,1
+2026-01-12,"Linn, Oregon",-122.53,44.5,True,2
+2026-01-13,"Mohave, Arizona",-113.64,35.62,True,1
+2026-01-13,"Salt Lake, Utah",-111.91,40.67,True,1
+2026-01-13,"Snohomish, Washington",-121.66,48.04,True,3
+2026-01-13,"Spartanburg, South Carolina",-81.97,34.9,True,41
+2026-01-13,"Summit, Utah",-110.82,40.9,True,1
+2026-01-13,"Utah, Utah",-111.53,40.18,True,5
+2026-01-15,"Buncombe, North Carolina",-82.53,35.62,True,2
+2026-01-15,"Snohomish, Washington",-121.66,48.04,True,1
+2026-01-16,"Clackamas, Oregon",-122.26,45.17,True,1
+2026-01-16,"Jessamine, Kentucky",-84.58,37.87,True,1
+2026-01-16,"Kittitas, Washington",-120.7,47.17,True,1
+2026-01-16,"Spartanburg, South Carolina",-81.97,34.9,True,124
+2026-01-17,"Grant, South Dakota",-96.84,45.15,True,5
+2026-01-18,"Waukesha, Wisconsin",-88.3,43.02,True,1
+2026-01-20,"Maricopa, Arizona",-112.19,33.28,True,1
+2026-01-20,"Mohave, Arizona",-113.64,35.62,True,5
+2026-01-20,"Northern Region, Virginia",-78.52,37.55,False,2
+2026-01-20,"Pima, Arizona",-111.89,31.97,True,1
+2026-01-20,"Pinal, Arizona",-111.33,32.98,True,2
+2026-01-20,"Salt Lake, Utah",-111.91,40.67,True,2
+2026-01-20,"Snohomish, Washington",-121.66,48.04,True,1
+2026-01-20,"Spartanburg, South Carolina",-81.97,34.9,True,88
+2026-01-20,"Utah, Utah",-111.53,40.18,True,4
+2026-01-20,"Weber-Morgan, Utah",-111.96,41.25,True,2
+2026-01-21,"Duval, Florida",-81.71,30.34,True,4
+2026-01-21,"Napa, California",-122.35,38.51,True,1
+2026-01-21,"San Mateo, California",-122.32,37.41,True,1
+2026-01-22,"Northern Region, Virginia",-78.52,37.55,False,2
+2026-01-22,"Todd, Minnesota",-94.9,46.07,True,12
+2026-01-23,"Buncombe, North Carolina",-82.53,35.62,True,1
+2026-01-23,"Cabarrus, North Carolina",-80.54,35.35,True,2
+2026-01-23,"Clark, Washington",-122.52,45.8,True,1
+2026-01-23,"Mecklenburg, North Carolina",-80.8,35.25,True,2
+2026-01-23,"Polk, North Carolina",-82.16,35.3,True,1
+2026-01-23,"Snohomish, Washington",-121.66,48.04,True,1
+2026-01-23,"Spartanburg, South Carolina",-81.97,34.9,True,54
+2026-01-25,"Alachua, Florida",-82.36,29.68,True,1
+2026-01-25,"Broward, Florida",-80.48,26.15,True,1
+2026-01-25,"Dane, Wisconsin",-89.42,43.07,True,1
+2026-01-27,"Miami-Dade, Florida",-80.5,25.57,True,1
+2026-01-27,"Mohave, Arizona",-113.64,35.62,True,9
+2026-01-27,"Pinal, Arizona",-111.33,32.98,True,1
+2026-01-27,"Salt Lake, Utah",-111.91,40.67,True,10
+2026-01-27,"Snohomish, Washington",-121.66,48.04,True,1
+2026-01-27,"Southwest Health District, Utah",-111.6,39.64,False,3
+2026-01-27,"Spartanburg, South Carolina",-81.97,34.9,True,89
+2026-01-27,"Utah, Utah",-111.53,40.18,True,7
+2026-01-28,"Orange, California",-117.77,33.67,True,1
+2026-01-28,"San Mateo, California",-122.32,37.41,True,1
+2026-01-29,"Collier, Florida",-81.36,26.16,True,1
+2026-01-29,"Unknown County, Oregon",-121.46,44.5,False,2
+2026-01-30,"Jessamine, Kentucky",-84.58,37.87,True,3
+2026-01-30,"Lancaster, Nebraska",-96.69,40.78,True,1
+2026-01-30,"Lee, Florida",-81.87,26.54,True,1
+2026-01-30,"Los Angeles, California",-118.3,33.81,True,1
+2026-01-30,"Mecklenburg, North Carolina",-80.8,35.25,True,1
+2026-01-30,"Nash, North Carolina",-77.98,35.97,True,1
+2026-01-30,"Orange, California",-117.77,33.67,True,1
+2026-01-30,"Spartanburg, South Carolina",-81.97,34.9,True,58
+2026-01-30,"Unknown County, Oklahoma",-97.41,35.55,True,1
+2026-01-31,"Collier, Florida",-81.36,26.16,True,3
+2026-01-31,"Los Angeles, California",-118.3,33.81,True,1
+2026-01-31,"Shasta, California",-122.19,40.74,True,1
+2026-02-01,"Franklin, Ohio",-83.01,39.97,True,1
+2026-02-02,"Los Angeles, California",-118.3,33.81,True,1
+2026-02-03,"Clark, Washington",-122.52,45.8,True,6
+2026-02-03,"Lancaster, Pennsylvania",-76.3,40.02,True,5
+2026-02-03,"Maricopa, Arizona",-112.19,33.28,True,2
+2026-02-03,"Mohave, Arizona",-113.64,35.62,True,8
+2026-02-03,"Salt Lake, Utah",-111.91,40.67,True,6
+2026-02-03,"San Juan, Utah",-110.23,37.75,True,3
+2026-02-03,"Southwest Health District, Utah",-111.6,39.64,False,5
+2026-02-03,"Spartanburg, South Carolina",-81.97,34.9,True,29
+2026-02-03,"Williams, North Dakota",-103.44,48.3,True,1
+2026-02-04,"Franklin, Ohio",-83.01,39.97,True,1
+2026-02-04,"Grant, South Dakota",-96.84,45.15,True,1
+2026-02-04,"Snohomish, Washington",-121.66,48.04,True,2
+2026-02-06,"Clark, Washington",-122.52,45.8,True,1
+2026-02-06,"Lincoln, North Carolina",-81.24,35.48,True,1
+2026-02-06,"Penobscot, Maine",-68.65,45.52,True,1
+2026-02-06,"Polk, North Carolina",-82.16,35.3,True,1
+2026-02-06,"Snohomish, Washington",-121.66,48.04,True,2
+2026-02-06,"Spartanburg, South Carolina",-81.97,34.9,True,44
+2026-02-06,"Stevens, Washington",-117.91,48.4,True,1
+2026-02-07,"Alachua, Florida",-82.36,29.68,True,1
+2026-02-07,"Collier, Florida",-81.36,26.16,True,42
+2026-02-07,"Duval, Florida",-81.71,30.34,True,2
+2026-02-07,"Escambia, Florida",-87.4,30.65,True,3
+2026-02-07,"Hillsborough, Florida",-82.35,27.91,True,1
+2026-02-07,"Manatee, Florida",-82.37,27.43,True,2
+2026-02-07,"Pinellas, Florida",-82.72,27.94,True,1
+2026-02-07,"St. Johns, Florida",-81.44,29.94,True,1
+2026-02-09,"Arapahoe, Colorado",-104.38,39.65,True,1
+2026-02-09,"Franklin, Ohio",-83.01,39.97,True,1
+2026-02-09,"Pembina, North Dakota",-97.52,48.77,True,1
+2026-02-09,"Riverside, California",-116.05,33.76,True,1
+2026-02-09,"Snohomish, Washington",-121.66,48.04,True,1
+2026-02-10,"Davis, Utah",-112.12,40.96,True,1
+2026-02-10,"Mohave, Arizona",-113.64,35.62,True,10
+2026-02-10,"Pembina, North Dakota",-97.52,48.77,True,1
+2026-02-10,"Pima, Arizona",-111.89,31.97,True,1
+2026-02-10,"Salt Lake, Utah",-111.91,40.67,True,2
+2026-02-10,"Shasta, California",-122.19,40.74,True,7
+2026-02-10,"Southwest Health District, Utah",-111.6,39.64,False,15
+2026-02-10,"Spartanburg, South Carolina",-81.97,34.9,True,13
+2026-02-10,"Utah, Utah",-111.53,40.18,True,3
+2026-02-11,"Pembina, North Dakota",-97.52,48.77,True,7
+2026-02-12,"Buncombe, North Carolina",-82.53,35.62,True,1
+2026-02-12,"Johnston, North Carolina",-78.39,35.54,True,1
+2026-02-12,"Lancaster, Pennsylvania",-76.3,40.02,True,1
+2026-02-12,"Polk, North Carolina",-82.16,35.3,True,1
+2026-02-12,"Union, North Carolina",-80.56,35.01,True,1
+2026-02-12,"Washington, Vermont",-72.58,44.26,True,1
+2026-02-13,"Franklin, Ohio",-83.01,39.97,True,1
+2026-02-13,"New York City, New York",-73.97,40.79,True,1
+2026-02-13,"Northern Region, Virginia",-78.52,37.55,False,1
+2026-02-13,"Pembina, North Dakota",-97.52,48.77,True,3
+2026-02-13,"Riverside, California",-116.05,33.76,True,2
+2026-02-13,"Stevens, Washington",-117.91,48.4,True,2
+2026-02-13,"Todd, Minnesota",-94.9,46.07,True,1
+2026-02-14,"Collier, Florida",-81.36,26.16,True,20
+2026-02-14,"Escambia, Florida",-87.4,30.65,True,2
+2026-02-14,"Pinellas, Florida",-82.72,27.94,True,2
+2026-02-15,"Franklin, Ohio",-83.01,39.97,True,1
+2026-02-15,"Pembina, North Dakota",-97.52,48.77,True,1
+2026-02-17,"Central, Utah",-111.6,39.64,False,1
+2026-02-17,"Chester, Pennsylvania",-75.75,39.98,True,1
+2026-02-17,"Maricopa, Arizona",-112.19,33.28,True,1
+2026-02-17,"Mohave, Arizona",-113.64,35.62,True,5
+2026-02-17,"Penobscot, Maine",-68.65,45.52,True,4
+2026-02-17,"Salt Lake, Utah",-111.91,40.67,True,6
+2026-02-17,"Southwest Health District, Utah",-111.6,39.64,False,16
+2026-02-17,"Tooele, Utah",-113.1,40.49,True,2
+2026-02-17,"Utah, Utah",-111.53,40.18,True,3
+2026-02-18,"Franklin, Ohio",-83.01,39.97,True,1
+2026-02-18,"Todd, Minnesota",-94.9,46.07,True,3
+2026-02-19,"Los Angeles, California",-118.3,33.81,True,1
+2026-02-19,"Northern Region, Virginia",-78.52,37.55,False,3
+2026-02-19,"Pembina, North Dakota",-97.52,48.77,True,2
+2026-02-19,"Shasta, California",-122.19,40.74,True,1
+2026-02-19,"Walsh, North Dakota",-97.72,48.37,True,1
+2026-02-20,"Lancaster, Pennsylvania",-76.3,40.02,True,1
+2026-02-20,"Pembina, North Dakota",-97.52,48.77,True,1
+2026-02-20,"Polk, North Carolina",-82.16,35.3,True,1
+2026-02-21,"Brookings, South Dakota",-96.79,44.37,True,1
+2026-02-21,"Broward, Florida",-80.48,26.15,True,1
+2026-02-21,"Collier, Florida",-81.36,26.16,True,17
+2026-02-21,"Lee, Florida",-81.87,26.54,True,1
+2026-02-21,"Pinellas, Florida",-82.72,27.94,True,2
+2026-02-22,"Bryan, Georgia",-81.46,31.98,True,1
+2026-02-23,"Rockwall, Texas",-96.41,32.9,True,6
+2026-02-24,"Bear River, Utah",-111.6,39.64,False,1
+2026-02-24,"Central, Utah",-111.6,39.64,False,3
+2026-02-24,"Davis, Utah",-112.12,40.96,True,1
+2026-02-24,"Hidalgo, New Mexico",-108.63,32.05,True,2
+2026-02-24,"Luna, New Mexico",-107.76,32.19,True,2
+2026-02-24,"Mohave, Arizona",-113.64,35.62,True,6
+2026-02-24,"Pembina, North Dakota",-97.52,48.77,True,3
+2026-02-24,"Salt Lake, Utah",-111.91,40.67,True,2
+2026-02-24,"Southwest Health District, Utah",-111.6,39.64,False,3
+2026-02-24,"Tooele, Utah",-113.1,40.49,True,4
+2026-02-24,"Utah, Utah",-111.53,40.18,True,5
+2026-02-25,"El Paso, Texas",-106.32,31.69,True,21
+2026-02-25,"Lancaster, Pennsylvania",-76.3,40.02,True,1
+2026-02-25,"Pembina, North Dakota",-97.52,48.77,True,2
+2026-02-25,"Santa Clara, California",-121.7,37.19,True,1
+2026-02-26,"Clackamas, Oregon",-122.26,45.17,True,1
+2026-02-26,"Dona Ana, New Mexico",-106.82,32.42,True,2
+2026-02-26,"Snohomish, Washington",-121.66,48.04,True,2
+2026-02-27,"Greater Boston, Massachusetts",-71.12,42.3,True,1
+2026-02-27,"Unknown County, Massachusetts",-71.47,42.11,False,1
+2026-02-28,"Collier, Florida",-81.36,26.16,True,10
+2026-02-28,"St. Johns, Florida",-81.44,29.94,True,1
+2026-03-02,"Placer, California",-120.75,39.01,True,3
+2026-03-02,"Rockland, New York",-74.07,41.16,True,3
+2026-03-03,"Bear River, Utah",-111.6,39.64,False,2
+2026-03-03,"Central, Utah",-111.6,39.64,False,14
+2026-03-03,"Davis, Utah",-112.12,40.96,True,1
+2026-03-03,"Jackson, Missouri",-94.36,39.03,True,1
+2026-03-03,"Mohave, Arizona",-113.64,35.62,True,1
+2026-03-03,"Salt Lake, Utah",-111.91,40.67,True,10
+2026-03-03,"Southwest Health District, Utah",-111.6,39.64,False,6
+2026-03-03,"Tricounty, Utah",-111.6,39.64,False,2
+2026-03-03,"Utah, Utah",-111.53,40.18,True,4
+2026-03-04,"Sacramento, California",-121.35,38.41,True,2
+2026-03-05,"Pembina, North Dakota",-97.52,48.77,True,2
+2026-03-05,"Placer, California",-120.75,39.01,True,1
+2026-03-05,"Traill, North Dakota",-97.15,47.46,True,1
+2026-03-06,"Adams, Colorado",-104.38,39.87,True,5
+2026-03-06,"Broomfield, Colorado",-105.05,39.97,True,1
+2026-03-06,"Burke, North Carolina",-81.67,35.76,True,1
+2026-03-06,"Southwest Region, Virginia",-78.52,37.55,False,3
+2026-03-06,"Weld, Colorado",-104.32,40.5,True,1
+2026-03-07,"Honolulu, Hawaii",-157.96,21.48,True,1
+2026-03-07,"Pasco, Florida",-82.42,28.33,True,1
+2026-03-07,"Pinellas, Florida",-82.72,27.94,True,1
+2026-03-09,"Kootenai, Idaho",-116.68,47.68,True,1
+2026-03-09,"Luna, New Mexico",-107.76,32.19,True,3
+2026-03-09,"Ottawa, Ohio",-83.07,41.54,True,1
+2026-03-10,"Bear River, Utah",-111.6,39.64,False,3
+2026-03-10,"Central, Utah",-111.6,39.64,False,5
+2026-03-10,"Davis, Utah",-112.12,40.96,True,4
+2026-03-10,"Salt Lake, Utah",-111.91,40.67,True,4
+2026-03-10,"Southeast Health District, Utah",-111.6,39.64,False,1
+2026-03-10,"Southwest Health District, Utah",-111.6,39.64,False,5
+2026-03-10,"Tooele, Utah",-113.1,40.49,True,5
+2026-03-10,"Tricounty, Utah",-111.6,39.64,False,3
+2026-03-10,"Utah, Utah",-111.53,40.18,True,17
+2026-03-11,"Bandera, Texas",-99.19,29.74,True,5
+2026-03-11,"Franklin, Ohio",-83.01,39.97,True,1
+2026-03-11,"Luna, New Mexico",-107.76,32.19,True,3
+2026-03-11,"Washtenaw, Michigan",-83.84,42.25,True,1
+2026-03-12,"Broomfield, Colorado",-105.05,39.97,True,2
+2026-03-12,"Dona Ana, New Mexico",-106.82,32.42,True,1
+2026-03-12,"New York City, New York",-73.97,40.79,True,2
+2026-03-12,"Washtenaw, Michigan",-83.84,42.25,True,1
+2026-03-13,"Bexar, Texas",-98.47,29.43,True,1
+2026-03-13,"Frio, Texas",-99.11,28.87,True,2
+2026-03-13,"Hudspeth, Texas",-105.45,31.32,True,99
+2026-03-13,"Kendall, Texas",-98.67,29.93,True,1
+2026-03-13,"Lubbock, Texas",-101.82,33.61,True,1
+2026-03-13,"Rockland, New York",-74.07,41.16,True,1
+2026-03-13,"Southwest Region, Virginia",-78.52,37.55,False,1
+2026-03-13,"Union, North Carolina",-80.56,35.01,True,1
+2026-03-14,"Broward, Florida",-80.48,26.15,True,1
+2026-03-14,"Brown, South Dakota",-98.35,45.59,True,1
+2026-03-14,"Lee, Florida",-81.87,26.54,True,1
+2026-03-14,"Osceola, Florida",-81.26,27.99,True,1
+2026-03-15,"Lewis and Clark, Montana",-112.33,47.19,True,3
+2026-03-17,"Bear River, Utah",-111.6,39.64,False,1
+2026-03-17,"Central, Utah",-111.6,39.64,False,1
+2026-03-17,"Davis, Utah",-112.12,40.96,True,3
+2026-03-17,"Mohave, Arizona",-113.64,35.62,True,2
+2026-03-17,"Salt Lake, Utah",-111.91,40.67,True,4
+2026-03-17,"Southwest Health District, Utah",-111.6,39.64,False,11
+2026-03-17,"Summit, Utah",-110.82,40.9,True,2
+2026-03-17,"Tricounty, Utah",-111.6,39.64,False,8
+2026-03-17,"Utah, Utah",-111.53,40.18,True,8
+2026-03-18,"Broomfield, Colorado",-105.05,39.97,True,1
+2026-03-18,"El Paso, Texas",-106.32,31.69,True,2
+2026-03-18,"Grant, Washington",-119.51,47.3,True,2
+2026-03-18,"Hudspeth, Texas",-105.45,31.32,True,9
+2026-03-18,"Weld, Colorado",-104.32,40.5,True,1
+2026-03-19,"Cherokee, South Carolina",-81.62,35.01,True,36
+2026-03-19,"Greenville, South Carolina",-82.46,34.84,True,8
+2026-03-19,"Pickens, South Carolina",-82.7,34.85,True,6
+2026-03-19,"Spartanburg, South Carolina",-81.97,34.9,True,7
+2026-03-19,"Unknown County, Oregon",-121.46,44.5,False,4
+2026-03-19,"Unknown County, South Carolina",-80.98,33.95,False,7
+2026-03-19,"Washtenaw, Michigan",-83.84,42.25,True,1
+2026-03-21,"Pasco, Florida",-82.42,28.33,True,2
+2026-03-22,"Lewis and Clark, Montana",-112.33,47.19,True,2
+2026-03-22,"Luna, New Mexico",-107.76,32.19,True,3
+2026-03-23,"Ransom, North Dakota",-97.66,46.46,True,1
+2026-03-24,"Bear River, Utah",-111.6,39.64,False,1
+2026-03-24,"Central, Utah",-111.6,39.64,False,7
+2026-03-24,"Coconino, Arizona",-112.05,35.63,True,1
+2026-03-24,"Davis, Utah",-112.12,40.96,True,1
+2026-03-24,"Mohave, Arizona",-113.64,35.62,True,1
+2026-03-24,"Salt Lake, Utah",-111.91,40.67,True,1
+2026-03-24,"Southeast Health District, Utah",-111.6,39.64,False,1
+2026-03-24,"Southwest Health District, Utah",-111.6,39.64,False,14
+2026-03-24,"Tooele, Utah",-113.1,40.49,True,5
+2026-03-24,"Tricounty, Utah",-111.6,39.64,False,10
+2026-03-24,"Utah, Utah",-111.53,40.18,True,3
+2026-03-25,"Eastern Region, Virginia",-78.52,37.55,False,1
+2026-03-25,"El Paso, Texas",-106.32,31.69,True,1
+2026-03-25,"Hudspeth, Texas",-105.45,31.32,True,22
+2026-03-25,"Placer, California",-120.75,39.01,True,4
+2026-03-25,"Shasta, California",-122.19,40.74,True,1
+2026-03-25,"Southwest Region, Virginia",-78.52,37.55,False,2
+2026-03-26,"Unknown County, Oregon",-121.46,44.5,False,1
+2026-03-26,"Washtenaw, Michigan",-83.84,42.25,True,4
+2026-03-27,"New York City, New York",-73.97,40.79,True,1
+2026-03-27,"Spokane, Washington",-117.43,47.65,True,1
+2026-03-30,"Ransom, North Dakota",-97.66,46.46,True,1
+2026-03-30,"Saguache, Colorado",-106.23,38.1,True,1
+2026-03-31,"Bear River, Utah",-111.6,39.64,False,1
+2026-03-31,"Central, Utah",-111.6,39.64,False,10
+2026-03-31,"Coconino, Arizona",-112.05,35.63,True,1
+2026-03-31,"Davis, Utah",-112.12,40.96,True,2
+2026-03-31,"Mohave, Arizona",-113.64,35.62,True,10
+2026-03-31,"Ransom, North Dakota",-97.66,46.46,True,2
+2026-03-31,"Salt Lake, Utah",-111.91,40.67,True,7
+2026-03-31,"Southwest Health District, Utah",-111.6,39.64,False,9
+2026-03-31,"Summit, Utah",-110.82,40.9,True,2
+2026-03-31,"Tricounty, Utah",-111.6,39.64,False,33
+2026-03-31,"Utah, Utah",-111.53,40.18,True,9
+2026-04-01,"Hudspeth, Texas",-105.45,31.32,True,5
+2026-04-01,"King, Washington",-121.79,47.43,True,2
+2026-04-01,"Ransom, North Dakota",-97.66,46.46,True,2
+2026-04-02,"Monroe, Michigan",-83.49,41.91,True,1
+2026-04-02,"Unknown County, Oregon",-121.46,44.5,False,2
+2026-04-03,"Kittitas, Washington",-120.7,47.17,True,1
+2026-04-06,"Sacramento, California",-121.35,38.41,True,2
+2026-04-07,"Central, Utah",-111.6,39.64,False,4
+2026-04-07,"Mohave, Arizona",-113.64,35.62,True,1
+2026-04-07,"Salt Lake, Utah",-111.91,40.67,True,2
+2026-04-07,"Southwest Health District, Utah",-111.6,39.64,False,7
+2026-04-07,"Tooele, Utah",-113.1,40.49,True,2
+2026-04-07,"Tricounty, Utah",-111.6,39.64,False,3
+2026-04-07,"Utah, Utah",-111.53,40.18,True,6
+2026-04-08,"Hudspeth, Texas",-105.45,31.32,True,1
+2026-04-08,"Weld, Colorado",-104.32,40.5,True,2
+2026-04-09,"Unknown County, Oregon",-121.46,44.5,False,1
+2026-04-09,"Walla Walla, Washington",-118.52,46.3,True,1
+2026-04-10,"King, Washington",-121.79,47.43,True,1
+2026-04-12,"Grand Forks, North Dakota",-97.4,47.93,True,1
+2026-04-13,"Kittitas, Washington",-120.7,47.17,True,2
+2026-04-13,"Sacramento, California",-121.35,38.41,True,4
+2026-04-14,"Kittitas, Washington",-120.7,47.17,True,1
+2026-04-14,"Maricopa, Arizona",-112.19,33.28,True,1
+2026-04-14,"Mohave, Arizona",-113.64,35.62,True,6
+2026-04-14,"Southwest Health District, Utah",-111.6,39.64,False,7
+2026-04-14,"Tricounty, Utah",-111.6,39.64,False,10
+2026-04-14,"Utah, Utah",-111.53,40.18,True,2
+2026-04-14,"Weld, Colorado",-104.32,40.5,True,1
+2026-04-15,"Grand Forks, North Dakota",-97.4,47.93,True,2
+2026-04-15,"Harris, Texas",-95.44,29.83,True,4
+2026-04-15,"San Francisco, California",-122.45,37.76,True,1
+2026-04-16,"Unknown County, Oregon",-121.46,44.5,False,6
+2026-04-17,"Saluda, South Carolina",-81.74,34.0,True,1
+2026-04-18,"Providence, Rhode Island",-71.56,41.87,True,1
+2026-04-19,"Baltimore, Maryland",-76.63,39.47,True,1
+2026-04-20,"Sacramento, California",-121.35,38.41,True,3
+2026-04-21,"Central, Utah",-111.6,39.64,False,2
+2026-04-21,"Coconino, Arizona",-112.05,35.63,True,2
+2026-04-21,"Maricopa, Arizona",-112.19,33.28,True,4
+2026-04-21,"Mohave, Arizona",-113.64,35.62,True,1
+2026-04-21,"Northwest Region, Virginia",-78.52,37.55,False,2
+2026-04-21,"Southwest Health District, Utah",-111.6,39.64,False,2
+2026-04-21,"Tricounty, Utah",-111.6,39.64,False,1
+2026-04-22,"Hudson, New Jersey",-74.07,40.73,True,1
+2026-04-22,"Lake, Colorado",-106.36,39.22,True,1
+2026-04-22,"Region 1, Louisiana",-89.88,30.03,True,1
+2026-04-23,"Lake, Colorado",-106.36,39.22,True,3
+2026-04-23,"Macomb, Michigan",-82.9,42.67,True,1
+2026-04-23,"Ottawa, Michigan",-86.03,42.99,True,1
+2026-04-24,"Anne Arundel, Maryland",-76.62,38.97,True,2
+2026-04-25,"Broward, Florida",-80.48,26.15,True,2
+2026-04-25,"Hillsborough, Florida",-82.35,27.91,True,1
+2026-04-25,"Palm Beach, Florida",-80.46,26.65,True,1
+2026-04-25,"Providence, Rhode Island",-71.56,41.87,True,1
+2026-04-27,"Riverside, California",-116.05,33.76,True,2
+2026-04-27,"Sacramento, California",-121.35,38.41,True,1
+2026-04-28,"Central, Utah",-111.6,39.64,False,13
+2026-04-28,"Maricopa, Arizona",-112.19,33.28,True,1
+2026-04-28,"Pinal, Arizona",-111.33,32.98,True,1
+2026-04-28,"Southwest Health District, Utah",-111.6,39.64,False,2
+2026-04-28,"Tricounty, Utah",-111.6,39.64,False,1
+2026-04-28,"Utah, Utah",-111.53,40.18,True,2
+2026-04-29,"Harris, Texas",-95.44,29.83,True,1
+2026-04-29,"Kittitas, Washington",-120.7,47.17,True,2
+2026-04-29,"Northwest Region, Virginia",-78.52,37.55,False,2
+2026-04-29,"Walla Walla, Washington",-118.52,46.3,True,1
+2026-04-30,"Dunn, North Dakota",-102.62,47.4,True,1
+2026-04-30,"Orange, California",-117.77,33.67,True,1
+2026-04-30,"Unknown County, Oregon",-121.46,44.5,False,2
+2026-05-01,"Fremont, Wyoming",-108.78,43.13,True,1
+2026-05-02,"Palm Beach, Florida",-80.46,26.65,True,1
+2026-05-04,"Saluda, South Carolina",-81.74,34.0,True,1
+2026-05-04,"Unknown County, California",-120.72,37.83,False,1
+2026-05-05,"Central, Utah",-111.6,39.64,False,5
+2026-05-05,"Northwest Region, Virginia",-78.52,37.55,False,2
+2026-05-05,"Southwest Health District, Utah",-111.6,39.64,False,2
+2026-05-05,"Tooele, Utah",-113.1,40.49,True,1
+2026-05-05,"Tricounty, Utah",-111.6,39.64,False,2
+2026-05-05,"Utah, Utah",-111.53,40.18,True,2
+2026-05-06,"Lebanon, Pennsylvania",-76.41,40.38,True,11
+2026-05-06,"Mohave, Arizona",-113.64,35.62,True,3
+2026-05-07,"Macomb, Michigan",-82.9,42.67,True,1
+2026-05-07,"Ottawa, Michigan",-86.03,42.99,True,2
+2026-05-08,"New York City, New York",-73.97,40.79,True,2
+2026-05-08,"Walla Walla, Washington",-118.52,46.3,True,3
+2026-05-09,"Palm Beach, Florida",-80.46,26.65,True,1
+2026-05-11,"Grand Forks, North Dakota",-97.4,47.93,True,1
+2026-05-12,"Central, Utah",-111.6,39.64,False,13
+2026-05-12,"Maricopa, Arizona",-112.19,33.28,True,4
+2026-05-12,"Southwest Health District, Utah",-111.6,39.64,False,1
+2026-05-12,"Utah, Utah",-111.53,40.18,True,10
+2026-05-12,"Wasatch, Utah",-111.26,40.29,True,1
+2026-05-13,"Central Region, Virginia",-78.52,37.55,False,12
+2026-05-13,"Walla Walla, Washington",-118.52,46.3,True,1
+2026-05-14,"Cass, North Dakota",-97.23,46.93,True,1
+2026-05-16,"Orange, Florida",-81.26,28.57,True,2
+2026-05-18,"Los Angeles, California",-118.3,33.81,True,1
+2026-05-19,"Bear River, Utah",-111.6,39.64,False,1
+2026-05-19,"Central, Utah",-111.6,39.64,False,4
+2026-05-19,"Fulton, Georgia",-84.47,33.84,True,3
+2026-05-19,"Lake, Colorado",-106.36,39.22,True,2
+2026-05-19,"Maricopa, Arizona",-112.19,33.28,True,1
+2026-05-19,"Southwest Health District, Utah",-111.6,39.64,False,1
+2026-05-19,"Utah, Utah",-111.53,40.18,True,1
+2026-05-19,"Wasatch, Utah",-111.26,40.29,True,1
+2026-05-20,"Central Region, Virginia",-78.52,37.55,False,5
+2026-05-20,"Travis, Texas",-97.77,30.33,True,1
+2026-05-20,"Walla Walla, Washington",-118.52,46.3,True,1
+2026-05-21,"Ottawa, Michigan",-86.03,42.99,True,1
+2026-05-21,"Unknown County, Oregon",-121.46,44.5,False,1
+2026-05-23,"Orange, Florida",-81.26,28.57,True,1
+2026-05-26,"Luna, New Mexico",-107.76,32.19,True,1
+2026-05-26,"Pinal, Arizona",-111.33,32.98,True,1
+2026-05-26,"Southwest Health District, Utah",-111.6,39.64,False,1
+2026-05-26,"Utah, Utah",-111.53,40.18,True,1
+2026-05-26,"Wasatch, Utah",-111.26,40.29,True,1
+2026-05-27,"Dauphin, Pennsylvania",-76.77,40.39,True,1
+2026-05-27,"Lancaster, Pennsylvania",-76.3,40.02,True,10
+2026-05-27,"Lebanon, Pennsylvania",-76.41,40.38,True,3
+2026-05-28,"Central Region, Virginia",-78.52,37.55,False,24
+2026-05-30,"Brookings, South Dakota",-96.79,44.37,True,2
+2026-05-30,"Delta, Colorado",-107.94,38.94,True,1
+2026-05-31,"Osage, Kansas",-95.73,38.65,True,1
+2026-06-02,"Central Region, Virginia",-78.52,37.55,False,27
+2026-06-02,"Central, Utah",-111.6,39.64,False,1
+2026-06-02,"Tricounty, Utah",-111.6,39.64,False,1
+2026-06-03,"Hampton, South Carolina",-81.11,32.79,True,1
+2026-06-04,"Erie, New York",-78.8,42.77,True,1
+2026-06-05,"Berks, Pennsylvania",-75.98,40.41,True,1
+2026-06-05,"Dauphin, Pennsylvania",-76.77,40.39,True,1
+2026-06-05,"Lancaster, Pennsylvania",-76.3,40.02,True,16
+2026-06-05,"Lebanon, Pennsylvania",-76.41,40.38,True,5
+2026-06-06,"Polk, Florida",-81.62,27.99,True,1
+2026-06-08,"Santa Clara, California",-121.7,37.19,True,1
+2026-06-09,"Central, Utah",-111.6,39.64,False,1
+2026-06-09,"Utah, Utah",-111.53,40.18,True,3
+2026-06-10,"Erie, New York",-78.8,42.77,True,1
+2026-06-11,"Beaufort, South Carolina",-80.74,32.41,True,1
+2026-06-11,"Central Region, Virginia",-78.52,37.55,False,20
+2026-06-12,"Lancaster, Pennsylvania",-76.3,40.02,True,4
+2026-06-15,"Hartford, Connecticut",-72.72,41.8,True,1
+2026-06-16,"Central, Utah",-111.6,39.64,False,8
+2026-06-18,"Central Region, Virginia",-78.52,37.55,False,18
+2026-06-18,"Lancaster, Pennsylvania",-76.3,40.02,True,2
+2026-06-18,"Lebanon, Pennsylvania",-76.41,40.38,True,1
+2026-06-20,"Prince George's, Maryland",-76.87,38.84,True,1
+2026-06-20,"Washington, District of Columbia",-77.01,38.89,True,1
+2026-06-23,"Central, Utah",-111.6,39.64,False,8
+2026-06-23,"Maricopa, Arizona",-112.19,33.28,True,1
+2026-06-23,"Pinal, Arizona",-111.33,32.98,True,1
+2026-06-23,"Southwest Health District, Utah",-111.6,39.64,False,1
+2026-06-24,"Los Angeles, California",-118.3,33.81,True,1
+2026-06-25,"Unknown County, Oregon",-121.46,44.5,False,1
+2026-06-26,"Berks, Pennsylvania",-75.98,40.41,True,1
+2026-06-26,"Lancaster, Pennsylvania",-76.3,40.02,True,9
+2026-06-26,"Northumberland, Pennsylvania",-76.66,40.9,True,6
+2026-06-26,"York, Pennsylvania",-76.69,39.97,True,1
+2026-06-27,"Edmunds, South Dakota",-99.22,45.42,True,1
+2026-06-28,"Teton, Wyoming",-110.55,43.95,True,1
+2026-06-29,"Hartford, Connecticut",-72.72,41.8,True,1
+2026-06-30,"Central, Utah",-111.6,39.64,False,1
+2026-06-30,"Pinal, Arizona",-111.33,32.98,True,3
+2026-06-30,"Salt Lake, Utah",-111.91,40.67,True,1
+2026-07-01,"Chester, Pennsylvania",-75.75,39.98,True,2
+2026-07-01,"Lancaster, Pennsylvania",-76.3,40.02,True,2
+2026-07-01,"York, Pennsylvania",-76.69,39.97,True,1
+2026-07-02,"Central Region, Virginia",-78.52,37.55,False,16
+2026-07-03,"Larimer, Colorado",-105.57,40.63,True,1
+2026-07-05,"Memphis-Shelby County Region, Tennessee",-86.11,35.88,False,1
+2026-07-07,"Maricopa, Arizona",-112.19,33.28,True,1
+2026-07-07,"Pinal, Arizona",-111.33,32.98,True,7
+2026-07-07,"Salt Lake, Utah",-111.91,40.67,True,1
+2026-07-07,"Tricounty, Utah",-111.6,39.64,False,4
+2026-07-08,"Los Angeles, California",-118.3,33.81,True,1
+2026-07-09,"Central Region, Virginia",-78.52,37.55,False,32
+2026-07-10,"Berks, Pennsylvania",-75.98,40.41,True,1
+2026-07-10,"Chester, Pennsylvania",-75.75,39.98,True,2
+2026-07-10,"Lancaster, Pennsylvania",-76.3,40.02,True,12
+2026-07-10,"Mid-Cumberland Region, Tennessee",-86.11,35.88,False,1
+2026-07-10,"Nashville-Davidson County Region, Tennessee",-86.11,35.88,False,1
+2026-07-10,"Teton, Idaho",-111.22,43.74,True,1
+2026-07-13,"Ashtabula, Ohio",-80.76,41.74,True,1
+2026-07-14,"Maricopa, Arizona",-112.19,33.28,True,1
+2026-07-14,"Pinal, Arizona",-111.33,32.98,True,1
+2026-07-14,"Salt Lake, Utah",-111.91,40.67,True,1
+2026-07-14,"Utah, Utah",-111.53,40.18,True,2
+2026-07-15,"Ashtabula, Ohio",-80.76,41.74,True,1
+2026-07-15,"Carroll, Maryland",-77.05,39.53,True,5
+2026-07-15,"Unknown County, Oregon",-121.46,44.5,False,6
+2026-07-15,"Yavapai, Arizona",-112.41,34.71,True,1
+2026-07-16,"Randall, Texas",-101.9,34.97,True,1
+2026-07-16,"Unknown County, Oregon",-121.46,44.5,False,1
+2026-07-17,"Chester, Pennsylvania",-75.75,39.98,True,2
+2026-07-17,"Lancaster, Pennsylvania",-76.3,40.02,True,5
+2026-07-17,"Maricopa, Arizona",-112.19,33.28,True,3
+2026-07-19,"Tuscarawas, Ohio",-81.49,40.43,True,1
+2026-07-20,"Indiana, Pennsylvania",-79.13,40.65,True,1
+2026-07-20,"Kent, Delaware",-75.54,39.1,True,1
+2026-07-20,"Lancaster, Pennsylvania",-76.3,40.02,True,1
+2026-07-20,"Snyder, Pennsylvania",-77.08,40.76,True,1
+2026-07-21,"Central, Utah",-111.6,39.64,False,2
+2026-07-21,"Kent, Delaware",-75.54,39.1,True,1
+2026-07-21,"Montgomery, Texas",-95.46,30.33,True,3
+2026-07-21,"Salt Lake, Utah",-111.91,40.67,True,1
+2026-07-21,"Tricounty, Utah",-111.6,39.64,False,2
+2026-07-22,"Berks, Pennsylvania",-75.98,40.41,True,1
+2026-07-22,"Chester, Pennsylvania",-75.75,39.98,True,4
+2026-07-22,"Clark, Washington",-122.52,45.8,True,1
+2026-07-22,"Harris, Texas",-95.44,29.83,True,2
+2026-07-22,"Kent, Delaware",-75.54,39.1,True,2
+2026-07-22,"Lancaster, Pennsylvania",-76.3,40.02,True,10
+2026-07-22,"Maricopa, Arizona",-112.19,33.28,True,4
+2026-07-22,"Mifflin, Pennsylvania",-77.6,40.61,True,1
+2026-07-22,"Pima, Arizona",-111.89,31.97,True,1
+2026-07-22,"St. Mary's, Maryland",-76.6,38.28,True,2
+2026-07-22,"York, Pennsylvania",-76.69,39.97,True,1
+2026-07-23,"Carroll, Maryland",-77.05,39.53,True,1
+2026-07-23,"Orange, California",-117.77,33.67,True,1
+2026-07-25,"Knox, Ohio",-82.47,40.4,True,1
+2026-07-26,"Ashtabula, Ohio",-80.76,41.74,True,2
+2026-07-27,"Ashtabula, Ohio",-80.76,41.74,True,2
+2026-07-27,"Tuscarawas, Ohio",-81.49,40.43,True,2
+2026-07-28,"Ashtabula, Ohio",-80.76,41.74,True,1
+2026-07-28,"Barbour, West Virginia",-80.02,39.12,True,1
+2026-07-28,"Holmes, Ohio",-81.93,40.56,True,1
+2026-07-28,"Pinal, Arizona",-111.33,32.98,True,1
+2026-07-28,"Wayne, Ohio",-81.89,40.83,True,2
+2026-07-29,"Geauga, Ohio",-81.2,41.53,True,2
+2026-07-29,"Tuscarawas, Ohio",-81.49,40.43,True,1
+2026-07-30,"Clark, Washington",-122.52,45.8,True,7
+2026-07-30,"Tuscarawas, Ohio",-81.49,40.43,True,2
+2026-07-31,"Bedford, Pennsylvania",-78.47,40.02,True,1
+2026-07-31,"Chester, Pennsylvania",-75.75,39.98,True,8
+2026-07-31,"Geauga, Ohio",-81.2,41.53,True,8
+2026-07-31,"Indiana, Pennsylvania",-79.13,40.65,True,2
+2026-07-31,"Kent, Delaware",-75.54,39.1,True,4
+2026-07-31,"Lancaster, Pennsylvania",-76.3,40.02,True,19
+2026-07-31,"Northumberland, Pennsylvania",-76.66,40.9,True,1
+2026-07-31,"Perry, Pennsylvania",-77.29,40.41,True,1
+2026-07-31,"Trumbull, Ohio",-80.76,41.32,True,1
+2026-07-31,"York, Pennsylvania",-76.69,39.97,True,4
+2026-08-01,"Geauga, Ohio",-81.2,41.53,True,1
+2026-08-01,"Tuscarawas, Ohio",-81.49,40.43,True,1
+2026-08-02,"Trumbull, Ohio",-80.76,41.32,True,1
+2026-08-03,"Tuscarawas, Ohio",-81.49,40.43,True,1
+2026-08-04,"Central, Utah",-111.6,39.64,False,2
+2026-08-04,"Geauga, Ohio",-81.2,41.53,True,2
+2026-08-04,"Maricopa, Arizona",-112.19,33.28,True,1
+2026-08-04,"Orange, California",-117.77,33.67,True,1
+2026-08-04,"Parke, Indiana",-87.21,39.78,True,2
+2026-08-05,"Unknown County, Oregon",-121.46,44.5,False,8
+2026-08-05,"Ventura, California",-119.05,34.47,True,1
+2026-08-06,"Allegany, New York",-78.02,42.26,True,1
+2026-08-06,"Kern, California",-118.92,35.29,True,2
+2026-08-06,"Osceola, Michigan",-85.32,43.99,True,1
+2026-08-07,"Cecil, Maryland",-76.0,39.55,True,4
+2026-08-07,"Centre, Pennsylvania",-77.75,40.97,True,2
+2026-08-07,"Chester, Pennsylvania",-75.75,39.98,True,3
+2026-08-07,"Clarion, Pennsylvania",-79.45,41.2,True,1
+2026-08-07,"Jefferson, Pennsylvania",-78.96,41.13,True,3
+2026-08-07,"Lancaster, Pennsylvania",-76.3,40.02,True,34
+2026-08-07,"Lehigh, Pennsylvania",-75.61,40.6,True,2
+2026-08-07,"Mifflin, Pennsylvania",-77.6,40.61,True,5
+2026-08-07,"Montgomery, Texas",-95.46,30.33,True,1
+2026-08-07,"Perry, Pennsylvania",-77.29,40.41,True,3
+2026-08-07,"Potter, Texas",-101.9,35.4,True,1
+2026-08-07,"Snyder, Pennsylvania",-77.08,40.76,True,1
+2026-08-07,"Upshur, Texas",-94.93,32.72,True,1
+2026-08-07,"York, Pennsylvania",-76.69,39.97,True,5
+2026-08-11,"Central, Utah",-111.6,39.64,False,1
+2026-08-11,"Eddy, New Mexico",-104.29,32.48,True,1
+2026-08-11,"Maricopa, Arizona",-112.19,33.28,True,1
+2026-08-11,"Southwest Health District, Utah",-111.6,39.64,False,1
+2026-08-12,"Allegany, New York",-78.02,42.26,True,1
+2026-08-12,"Unknown County, Oregon",-121.46,44.5,False,6
+2026-08-13,"Clark, Washington",-122.52,45.8,True,2
+2026-08-13,"Geauga, Ohio",-81.2,41.53,True,3
+2026-08-13,"Iowa, Wisconsin",-90.13,43.01,True,20
+2026-08-13,"Lafayette, Wisconsin",-90.13,42.66,True,1
+2026-08-13,"Missaukee, Michigan",-85.09,44.34,True,1
+2026-08-14,"Ashtabula, Ohio",-80.76,41.74,True,10
+2026-08-14,"Centre, Pennsylvania",-77.75,40.97,True,4
+2026-08-14,"Chester, Pennsylvania",-75.75,39.98,True,15
+2026-08-14,"Christian, Kentucky",-87.5,36.9,True,1
+2026-08-14,"Clarion, Pennsylvania",-79.45,41.2,True,1
+2026-08-14,"Clearfield, Pennsylvania",-78.42,40.99,True,4
+2026-08-14,"Dauphin, Pennsylvania",-76.77,40.39,True,1
+2026-08-14,"Harrison, Ohio",-81.1,40.3,True,3
+2026-08-14,"Holmes, Ohio",-81.93,40.56,True,1
+2026-08-14,"Huntingdon, Pennsylvania",-77.97,40.4,True,1
+2026-08-14,"Indiana, Pennsylvania",-79.13,40.65,True,1
+2026-08-14,"Jefferson, Pennsylvania",-78.96,41.13,True,1
+2026-08-14,"Kent, Delaware",-75.54,39.1,True,14
+2026-08-14,"Lancaster, Pennsylvania",-76.3,40.02,True,28
+2026-08-14,"Mifflin, Pennsylvania",-77.6,40.61,True,8
+2026-08-14,"Snyder, Pennsylvania",-77.08,40.76,True,2
+2026-08-14,"York, Pennsylvania",-76.69,39.97,True,3
+2026-08-18,"Allegany, New York",-78.02,42.26,True,1
+2026-08-18,"Steuben, New York",-77.36,42.29,True,1
+2026-08-19,"Fulton, Georgia",-84.47,33.84,True,2
+2026-08-19,"Orange, California",-117.77,33.67,True,1
+2026-08-19,"Otsego, New York",-75.02,42.61,True,1
+2026-08-19,"Unknown County, Oregon",-121.46,44.5,False,1
+2026-08-20,"HHS District 4, Iowa",-93.46,42.03,False,9
+2026-08-20,"HHS District 5, Iowa",-93.46,42.03,False,3
+2026-08-20,"HHS District 6, Iowa",-93.46,42.03,False,3
+2026-08-20,"Iowa, Wisconsin",-90.13,43.01,True,11
+2026-08-20,"Lafayette, Wisconsin",-90.13,42.66,True,9
+2026-08-21,"Ashtabula, Ohio",-80.76,41.74,True,7
+2026-08-21,"Bedford, Pennsylvania",-78.47,40.02,True,1
+2026-08-21,"Caldwell, Kentucky",-87.89,37.17,True,1
+2026-08-21,"Centre, Pennsylvania",-77.75,40.97,True,7
+2026-08-21,"Chester, Pennsylvania",-75.75,39.98,True,4
+2026-08-21,"Christian, Kentucky",-87.5,36.9,True,9
+2026-08-21,"Clearfield, Pennsylvania",-78.42,40.99,True,4
+2026-08-21,"Clinton, Pennsylvania",-77.62,41.22,True,1
+2026-08-21,"Columbia, Pennsylvania",-76.42,41.04,True,1
+2026-08-21,"Elk, Pennsylvania",-78.67,41.42,True,4
+2026-08-21,"Geauga, Ohio",-81.2,41.53,True,8
+2026-08-21,"Harrison, Ohio",-81.1,40.3,True,7
+2026-08-21,"Holmes, Ohio",-81.93,40.56,True,2
+2026-08-21,"Indiana, Pennsylvania",-79.13,40.65,True,4
+2026-08-21,"Jefferson, Pennsylvania",-78.96,41.13,True,7
+2026-08-21,"Knox, Ohio",-82.47,40.4,True,1
+2026-08-21,"Lancaster, Pennsylvania",-76.3,40.02,True,20
+2026-08-21,"Lebanon, Pennsylvania",-76.41,40.38,True,1
+2026-08-21,"Lycoming, Pennsylvania",-77.02,41.33,True,1
+2026-08-21,"Meigs, Ohio",-82.04,39.04,True,4
+2026-08-21,"Mercer, Pennsylvania",-80.26,41.28,True,1
+2026-08-21,"Mifflin, Pennsylvania",-77.6,40.61,True,11
+2026-08-21,"Owen, Kentucky",-84.83,38.54,True,1
+2026-08-21,"Santa Barbara, California",-120.05,34.5,True,1
+2026-08-21,"Snyder, Pennsylvania",-77.08,40.76,True,9
+2026-08-21,"Somerset, Pennsylvania",-79.03,40.0,True,3
+2026-08-21,"Steuben, New York",-77.36,42.29,True,1
+2026-08-21,"Tioga, New York",-76.32,42.2,True,1
+2026-08-21,"Todd, Kentucky",-87.2,36.86,True,1
+2026-08-21,"Trigg, Kentucky",-87.91,36.82,True,2
+2026-08-21,"Trumbull, Ohio",-80.76,41.32,True,1
+2026-08-21,"Tuscarawas, Ohio",-81.49,40.43,True,4
+2026-08-21,"Union, Pennsylvania",-77.08,40.97,True,1
+2026-08-21,"Venango, Pennsylvania",-79.74,41.4,True,1
+2026-08-21,"Warren, Pennsylvania",-79.27,41.81,True,2
+2026-08-21,"Washington, Kentucky",-85.21,37.76,True,5
+2026-08-21,"Wayne, Ohio",-81.89,40.83,True,3
+2026-08-22,"Collier, Florida",-81.36,26.16,True,1
+2026-08-23,"East Tennessee Region, Tennessee",-86.11,35.88,False,1
+2026-08-24,"Carroll, Maryland",-77.05,39.53,True,2
+2026-08-24,"Cecil, Maryland",-76.0,39.55,True,1
+2026-08-24,"Charles, Maryland",-76.99,38.48,True,1
+2026-08-24,"Hartford, Connecticut",-72.72,41.8,True,1
+2026-08-24,"St. Mary's, Maryland",-76.6,38.28,True,11
+2026-08-25,"Kane, Illinois",-88.42,41.94,True,1
+2026-08-25,"Parke, Indiana",-87.21,39.78,True,1
+2026-08-25,"Switzerland, Indiana",-85.0,38.81,True,1
+2026-08-26,"Clark, Washington",-122.52,45.8,True,1
+2026-08-26,"Unknown County, Oregon",-121.46,44.5,False,4
+2026-08-27,"HHS District 3, Iowa",-93.46,42.03,False,1
+2026-08-27,"HHS District 6, Iowa",-93.46,42.03,False,1
+2026-08-27,"Southwest Region, Virginia",-78.52,37.55,False,2
+2026-08-28,"Centre, Pennsylvania",-77.75,40.97,True,2
+2026-08-28,"Chester, Pennsylvania",-75.75,39.98,True,2
+2026-08-28,"Christian, Kentucky",-87.5,36.9,True,4
+2026-08-28,"Clearfield, Pennsylvania",-78.42,40.99,True,1
+2026-08-28,"Clinton, Pennsylvania",-77.62,41.22,True,1
+2026-08-28,"Dallas, Texas",-96.78,32.77,True,1
+2026-08-28,"Franklin, Pennsylvania",-77.78,40.0,True,1
+2026-08-28,"Fulton, Georgia",-84.47,33.84,True,4
+2026-08-28,"Geauga, Ohio",-81.2,41.53,True,4
+2026-08-28,"Grant, Wisconsin",-90.79,42.85,True,3
+2026-08-28,"Holmes, Ohio",-81.93,40.56,True,1
+2026-08-28,"Iowa, Wisconsin",-90.13,43.01,True,18
+2026-08-28,"Jefferson, Pennsylvania",-78.96,41.13,True,5
+2026-08-28,"Knox, Ohio",-82.47,40.4,True,2
+2026-08-28,"Lafayette, Wisconsin",-90.13,42.66,True,30
+2026-08-28,"Lancaster, Pennsylvania",-76.3,40.02,True,30
+2026-08-28,"Lycoming, Pennsylvania",-77.02,41.33,True,2
+2026-08-28,"Mercer, Pennsylvania",-80.26,41.28,True,2
+2026-08-28,"Mifflin, Pennsylvania",-77.6,40.61,True,18
+2026-08-28,"Potter, Pennsylvania",-77.9,41.74,True,4
+2026-08-28,"Snyder, Pennsylvania",-77.08,40.76,True,8
+2026-08-28,"Somerset, Pennsylvania",-79.03,40.0,True,1
+2026-08-28,"Steuben, New York",-77.36,42.29,True,2
+2026-08-28,"Trigg, Kentucky",-87.91,36.82,True,1
+2026-08-28,"Union, Pennsylvania",-77.08,40.97,True,1
+2026-08-28,"Warren, Pennsylvania",-79.27,41.81,True,1
+2026-08-28,"Wayne, Ohio",-81.89,40.83,True,1
+2026-08-28,"Westmoreland, Pennsylvania",-79.43,40.35,True,1
+2026-08-28,"York, Pennsylvania",-76.69,39.97,True,2
+2026-08-29,"Collier, Florida",-81.36,26.16,True,2
+2026-08-30,"Hampshire, West Virginia",-78.66,39.31,True,1
+2026-08-30,"Wayne, Indiana",-85.02,39.86,True,1
+2026-08-31,"Adams, Pennsylvania",-77.21,39.89,True,1
+2026-08-31,"Chautauqua, New York",-79.41,42.28,True,1
+2026-08-31,"Chester, Pennsylvania",-75.75,39.98,True,7
+2026-08-31,"Clearfield, Pennsylvania",-78.42,40.99,True,1
+2026-08-31,"Cumberland, Pennsylvania",-77.23,40.14,True,1
+2026-08-31,"Jefferson, Pennsylvania",-78.96,41.13,True,2
+2026-08-31,"Lancaster, Pennsylvania",-76.3,40.02,True,17
+2026-08-31,"Montour, Pennsylvania",-76.65,41.03,True,1
+2026-08-31,"Snyder, Pennsylvania",-77.08,40.76,True,1
+2026-08-31,"Somerset, Pennsylvania",-79.03,40.0,True,1
+2026-08-31,"Steuben, New York",-77.36,42.29,True,2
+2026-08-31,"Union, Pennsylvania",-77.08,40.97,True,2
+2026-08-31,"York, Pennsylvania",-76.69,39.97,True,2
+2026-09-01,"Allegany, New York",-78.02,42.26,True,2
+2026-09-01,"Trigg, Kentucky",-87.91,36.82,True,3
+2026-09-02,"Douglas, Illinois",-88.21,39.77,True,4
+2026-09-02,"Steuben, New York",-77.36,42.29,True,2
+2026-09-02,"Switzerland, Indiana",-85.0,38.81,True,2
+2026-09-02,"Unknown County, Oregon",-121.46,44.5,False,4
+2026-09-02,"Wayne, Indiana",-85.02,39.86,True,1
+2026-09-03,"HHS District 4, Iowa",-93.46,42.03,False,1
+2026-09-03,"HHS District 5, Iowa",-93.46,42.03,False,2
+2026-09-03,"Unknown County, Maryland",-76.68,39.0,False,9
+2026-09-04,"Armstrong, Pennsylvania",-79.45,40.85,True,1
+2026-09-04,"Ashtabula, Ohio",-80.76,41.74,True,3
+2026-09-04,"Barren, Kentucky",-85.95,36.95,True,5
+2026-09-04,"Caldwell, Kentucky",-87.89,37.17,True,1
+2026-09-04,"Cambria, Pennsylvania",-78.7,40.48,True,1
+2026-09-04,"Centre, Pennsylvania",-77.75,40.97,True,2
+2026-09-04,"Chester, Pennsylvania",-75.75,39.98,True,6
+2026-09-04,"Clarion, Pennsylvania",-79.45,41.2,True,3
+2026-09-04,"Clearfield, Pennsylvania",-78.42,40.99,True,2
+2026-09-04,"Clinton, Pennsylvania",-77.62,41.22,True,2
+2026-09-04,"Dauphin, Pennsylvania",-76.77,40.39,True,1
+2026-09-04,"East Tennessee Region, Tennessee",-86.11,35.88,False,2
+2026-09-04,"Franklin, Pennsylvania",-77.78,40.0,True,1
+2026-09-04,"Fulton, Georgia",-84.47,33.84,True,3
+2026-09-04,"Gallia, Ohio",-82.34,38.81,True,1
+2026-09-04,"Geauga, Ohio",-81.2,41.53,True,4
+2026-09-04,"Grant, Wisconsin",-90.79,42.85,True,12
+2026-09-04,"Holmes, Ohio",-81.93,40.56,True,1
+2026-09-04,"Indiana, Pennsylvania",-79.13,40.65,True,2
+2026-09-04,"Iowa, Wisconsin",-90.13,43.01,True,10
+2026-09-04,"Jefferson, Pennsylvania",-78.96,41.13,True,6
+2026-09-04,"Kent, Delaware",-75.54,39.1,True,1
+2026-09-04,"Lafayette, Wisconsin",-90.13,42.66,True,22
+2026-09-04,"Lancaster, Pennsylvania",-76.3,40.02,True,19
+2026-09-04,"McKean, Pennsylvania",-78.58,41.8,True,3
+2026-09-04,"Mercer, Pennsylvania",-80.26,41.28,True,1
+2026-09-04,"Mifflin, Pennsylvania",-77.6,40.61,True,14
+2026-09-04,"Morgan, Ohio",-81.83,39.61,True,1
+2026-09-04,"Owen, Kentucky",-84.83,38.54,True,1
+2026-09-04,"Potter, Pennsylvania",-77.9,41.74,True,2
+2026-09-04,"Snyder, Pennsylvania",-77.08,40.76,True,2
+2026-09-04,"Somerset, Pennsylvania",-79.03,40.0,True,7
+2026-09-04,"Steuben, New York",-77.36,42.29,True,1
+2026-09-04,"Trumbull, Ohio",-80.76,41.32,True,2
+2026-09-04,"Warren, Pennsylvania",-79.27,41.81,True,3
+2026-09-04,"Wayne, Ohio",-81.89,40.83,True,3
+2026-09-04,"York, Pennsylvania",-76.69,39.97,True,3
+2026-09-08,"Ashtabula, Ohio",-80.76,41.74,True,3
+2026-09-08,"Cayuga, New York",-76.5,43.02,True,1
+2026-09-08,"Gallia, Ohio",-82.34,38.81,True,2
+2026-09-08,"Geauga, Ohio",-81.2,41.53,True,1
+2026-09-08,"Harrison, Ohio",-81.1,40.3,True,1
+2026-09-08,"Holmes, Ohio",-81.93,40.56,True,1
+2026-09-08,"Knox, Ohio",-82.47,40.4,True,1
+2026-09-08,"McKean, Pennsylvania",-78.58,41.8,True,5
+2026-09-08,"Portage, Ohio",-81.2,41.17,True,1
+2026-09-08,"Steuben, New York",-77.36,42.29,True,1
+2026-09-08,"Trumbull, Ohio",-80.76,41.32,True,1
+2026-09-09,"Kane, Illinois",-88.42,41.94,True,1
+2026-09-09,"Travis, Texas",-97.77,30.33,True,1
+2026-09-09,"Unknown County, Oregon",-121.46,44.5,False,3
+2026-09-11,"Centre, Pennsylvania",-77.75,40.97,True,1
+2026-09-11,"Chester, Pennsylvania",-75.75,39.98,True,9
+2026-09-11,"Christian, Kentucky",-87.5,36.9,True,4
+2026-09-11,"Clearfield, Pennsylvania",-78.42,40.99,True,4
+2026-09-11,"East Tennessee Region, Tennessee",-86.11,35.88,False,3
+2026-09-11,"Fulton, Georgia",-84.47,33.84,True,2
+2026-09-11,"Grant, Wisconsin",-90.79,42.85,True,5
+2026-09-11,"HHS District 3, Iowa",-93.46,42.03,False,2
+2026-09-11,"Indiana, Pennsylvania",-79.13,40.65,True,1
+2026-09-11,"Jefferson, Pennsylvania",-78.96,41.13,True,2
+2026-09-11,"Lafayette, Wisconsin",-90.13,42.66,True,14
+2026-09-11,"Lancaster, Pennsylvania",-76.3,40.02,True,49
+2026-09-11,"Mifflin, Pennsylvania",-77.6,40.61,True,17
+2026-09-11,"Northumberland, Pennsylvania",-76.66,40.9,True,1
+2026-09-11,"Snyder, Pennsylvania",-77.08,40.76,True,3
+2026-09-11,"Somerset, Pennsylvania",-79.03,40.0,True,1
+2026-09-11,"Switzerland, Indiana",-85.0,38.81,True,1
+2026-09-11,"Trigg, Kentucky",-87.91,36.82,True,2
+2026-09-11,"Union, Pennsylvania",-77.08,40.97,True,3
+2026-09-11,"Warren, Pennsylvania",-79.27,41.81,True,1
+2026-09-11,"Wayne, Indiana",-85.02,39.86,True,2
+2026-09-11,"York, Pennsylvania",-76.69,39.97,True,2
+2026-09-12,"Collier, Florida",-81.36,26.16,True,3
+2026-09-15,"Ashtabula, Ohio",-80.76,41.74,True,2
+2026-09-15,"Broomfield, Colorado",-105.05,39.97,True,1
+2026-09-15,"Geauga, Ohio",-81.2,41.53,True,5
+2026-09-15,"Holmes, Ohio",-81.93,40.56,True,2
+2026-09-15,"Marathon, Wisconsin",-89.77,44.9,True,1
+2026-09-15,"Maricopa, Arizona",-112.19,33.28,True,1
+2026-09-15,"Morgan, Ohio",-81.83,39.61,True,2
+2026-09-15,"Trumbull, Ohio",-80.76,41.32,True,1
+2026-09-15,"Tuscarawas, Ohio",-81.49,40.43,True,1
+2026-09-15,"Wayne, Indiana",-85.02,39.86,True,2
+2026-09-15,"Wayne, Ohio",-81.89,40.83,True,34
+2026-09-16,"Bradford, Pennsylvania",-76.52,41.77,True,1
+2026-09-16,"Osage, Kansas",-95.73,38.65,True,1
+2026-09-16,"Somerset, Maine",-69.91,45.58,True,1
+2026-09-16,"Unknown County, Oregon",-121.46,44.5,False,1
+2026-09-17,"Fillmore, Minnesota",-92.09,43.67,True,1
+2026-09-17,"HHS District 3, Iowa",-93.46,42.03,False,6
+2026-09-17,"HHS District 4, Iowa",-93.46,42.03,False,7
+2026-09-17,"HHS District 5, Iowa",-93.46,42.03,False,3
+2026-09-17,"St. Louis, Missouri",-90.43,38.64,True,1
+2026-09-17,"Unknown County, Maryland",-76.68,39.0,False,1
+2026-09-18,"Centre, Pennsylvania",-77.75,40.97,True,1
+2026-09-18,"Chester, Pennsylvania",-75.75,39.98,True,7
+2026-09-18,"Christian, Kentucky",-87.5,36.9,True,2
+2026-09-18,"Clarion, Pennsylvania",-79.45,41.2,True,1
+2026-09-18,"Clearfield, Pennsylvania",-78.42,40.99,True,3
+2026-09-18,"Clinton, Pennsylvania",-77.62,41.22,True,1
+2026-09-18,"Columbia, Pennsylvania",-76.42,41.04,True,1
+2026-09-18,"Dauphin, Pennsylvania",-76.77,40.39,True,3
+2026-09-18,"Duval, Florida",-81.71,30.34,True,1
+2026-09-18,"Franklin, Pennsylvania",-77.78,40.0,True,1
+2026-09-18,"Huntingdon, Pennsylvania",-77.97,40.4,True,1
+2026-09-18,"Indiana, Pennsylvania",-79.13,40.65,True,3
+2026-09-18,"Jefferson, Pennsylvania",-78.96,41.13,True,6
+2026-09-18,"Lancaster, Pennsylvania",-76.3,40.02,True,29
+2026-09-18,"Lewis, Kentucky",-83.34,38.52,True,2
+2026-09-18,"McKean, Pennsylvania",-78.58,41.8,True,1
+2026-09-18,"Mercer, Pennsylvania",-80.26,41.28,True,3
+2026-09-18,"Mifflin, Pennsylvania",-77.6,40.61,True,19
+2026-09-18,"Montgomery, Pennsylvania",-75.36,40.21,True,3
+2026-09-18,"Montour, Pennsylvania",-76.65,41.03,True,1
+2026-09-18,"Snyder, Pennsylvania",-77.08,40.76,True,8
+2026-09-18,"Switzerland, Indiana",-85.0,38.81,True,2
+2026-09-18,"Trigg, Kentucky",-87.91,36.82,True,1
+2026-09-18,"Trimble, Kentucky",-85.3,38.61,True,1
+2026-09-18,"York, Pennsylvania",-76.69,39.97,True,1
+2026-09-19,"Allegany, New York",-78.02,42.26,True,1
+2026-09-19,"Chautauqua, New York",-79.41,42.28,True,1
+2026-09-19,"Chemung, New York",-76.75,42.14,True,1
+2026-09-19,"Chenango, New York",-75.59,42.47,True,1
+2026-09-19,"Cortland, New York",-76.07,42.6,True,2
+2026-09-19,"Essex, New York",-73.81,44.15,True,1
+2026-09-19,"Madison, New York",-75.62,42.95,True,1
+2026-09-19,"Montgomery, New York",-74.42,42.91,True,2
+2026-09-19,"Nassau, New York",-73.6,40.76,True,1
+2026-09-19,"Ontario, New York",-77.28,42.81,True,3
+2026-09-19,"Otsego, New York",-75.02,42.61,True,7
+2026-09-19,"Seneca, New York",-76.78,42.78,True,10
+2026-09-19,"Wayne, New York",-77.04,43.18,True,5
+2026-09-19,"Yates, New York",-77.13,42.61,True,1
+2026-09-20,"Fergus, Montana",-109.26,47.24,True,1
+2026-09-22,"Central, Utah",-111.6,39.64,False,9
+2026-09-22,"Chippewa, Wisconsin",-91.29,45.07,True,1
+2026-09-22,"Geauga, Ohio",-81.2,41.53,True,7
+2026-09-22,"Grant, Wisconsin",-90.79,42.85,True,1
+2026-09-22,"Lafayette, Wisconsin",-90.13,42.66,True,3
+2026-09-22,"Morrow, Ohio",-82.82,40.53,True,8
+2026-09-22,"Trumbull, Ohio",-80.76,41.32,True,1
+2026-09-22,"Vernon, Wisconsin",-90.79,43.58,True,2
+2026-09-22,"Wayne, Ohio",-81.89,40.83,True,1
+2026-09-23,"Armstrong, Pennsylvania",-79.45,40.85,True,1
+2026-09-23,"Osage, Kansas",-95.73,38.65,True,1
+2026-09-24,"Clark, Washington",-122.52,45.8,True,2
+2026-09-24,"Cook, Illinois",-87.89,41.81,True,1
+2026-09-24,"DeKalb, Illinois",-88.77,41.89,True,1
+2026-09-24,"Douglas, Illinois",-88.21,39.77,True,7
+2026-09-24,"Madison, Illinois",-89.94,38.83,True,3
+2026-09-24,"Moultrie, Illinois",-88.64,39.62,True,5
+2026-09-24,"Tuscola, Michigan",-83.41,43.48,True,1
+2026-09-24,"Unknown County, Maryland",-76.68,39.0,False,10
+2026-09-25,"Adams, Indiana",-84.94,40.75,True,2
+2026-09-25,"Allen, Indiana",-85.07,41.09,True,1
+2026-09-25,"Berks, Pennsylvania",-75.98,40.41,True,1
+2026-09-25,"Carroll, Kentucky",-85.13,38.67,True,5
+2026-09-25,"Chester, Pennsylvania",-75.75,39.98,True,10
+2026-09-25,"Christian, Kentucky",-87.5,36.9,True,7
+2026-09-25,"Clarion, Pennsylvania",-79.45,41.2,True,2
+2026-09-25,"Clearfield, Pennsylvania",-78.42,40.99,True,7
+2026-09-25,"Clinton, Pennsylvania",-77.62,41.22,True,1
+2026-09-25,"Columbia, Pennsylvania",-76.42,41.04,True,2
+2026-09-25,"Elk, Pennsylvania",-78.67,41.42,True,2
+2026-09-25,"Franklin, Pennsylvania",-77.78,40.0,True,1
+2026-09-25,"Huntingdon, Pennsylvania",-77.97,40.4,True,1
+2026-09-25,"Jefferson, Pennsylvania",-78.96,41.13,True,9
+2026-09-25,"Lancaster, Pennsylvania",-76.3,40.02,True,35
+2026-09-25,"Lycoming, Pennsylvania",-77.02,41.33,True,1
+2026-09-25,"Mercer, Pennsylvania",-80.26,41.28,True,13
+2026-09-25,"Mifflin, Pennsylvania",-77.6,40.61,True,9
+2026-09-25,"Montour, Pennsylvania",-76.65,41.03,True,1
+2026-09-25,"New York City, New York",-73.97,40.79,True,1
+2026-09-25,"Northumberland, Pennsylvania",-76.66,40.9,True,1
+2026-09-25,"Randolph, Indiana",-85.01,40.16,True,1
+2026-09-25,"Schuylkill, Pennsylvania",-76.23,40.72,True,1
+2026-09-25,"Snyder, Pennsylvania",-77.08,40.76,True,6
+2026-09-25,"Somerset, Pennsylvania",-79.03,40.0,True,1
+2026-09-25,"Trigg, Kentucky",-87.91,36.82,True,4
+2026-09-25,"Union, Pennsylvania",-77.08,40.97,True,10
+2026-09-25,"Warren, Pennsylvania",-79.27,41.81,True,1
+2026-09-25,"Westmoreland, Pennsylvania",-79.43,40.35,True,1
+2026-09-25,"York, Pennsylvania",-76.69,39.97,True,7
+2026-09-26,"Chautauqua, New York",-79.41,42.28,True,1
+2026-09-26,"Herkimer, New York",-74.96,43.46,True,1
+2026-09-26,"Otsego, New York",-75.02,42.61,True,9
+2026-09-26,"Seneca, New York",-76.78,42.78,True,6
+2026-09-26,"Steuben, New York",-77.36,42.29,True,2
+2026-09-26,"Wayne, New York",-77.04,43.18,True,1
+2026-09-26,"Yates, New York",-77.13,42.61,True,2
+2026-09-29,"Ashland, Ohio",-82.28,40.81,True,1
+2026-09-29,"Geauga, Ohio",-81.2,41.53,True,5
+2026-09-29,"Morrow, Ohio",-82.82,40.53,True,1
+2026-09-29,"Stark, Ohio",-81.37,40.81,True,1
+2026-09-29,"Vinton, Ohio",-82.52,39.21,True,1
+2026-09-29,"Wood, Ohio",-83.65,41.39,True,1
+2026-09-30,"Jasper, Georgia",-83.7,33.33,True,5
+2026-09-30,"Osage, Kansas",-95.73,38.65,True,1
+2026-09-30,"Unknown County, Oregon",-121.46,44.5,False,2
+2026-10-01,"Fillmore, Minnesota",-92.09,43.67,True,2
+2026-10-01,"Unknown County, Maryland",-76.68,39.0,False,4
+2026-10-02,"Adams, Indiana",-84.94,40.75,True,1
+2026-10-02,"Berks, Pennsylvania",-75.98,40.41,True,1
+2026-10-02,"Centre, Pennsylvania",-77.75,40.97,True,2
+2026-10-02,"Chester, Pennsylvania",-75.75,39.98,True,1
+2026-10-02,"Chippewa, Wisconsin",-91.29,45.07,True,9
+2026-10-02,"Christian, Kentucky",-87.5,36.9,True,17
+2026-10-02,"Clarion, Pennsylvania",-79.45,41.2,True,1
+2026-10-02,"Clearfield, Pennsylvania",-78.42,40.99,True,7
+2026-10-02,"Clinton, Pennsylvania",-77.62,41.22,True,10
+2026-10-02,"Columbia, Pennsylvania",-76.42,41.04,True,1
+2026-10-02,"DeKalb, Indiana",-85.0,41.4,True,1
+2026-10-02,"Franklin, Pennsylvania",-77.78,40.0,True,1
+2026-10-02,"Grant, Wisconsin",-90.79,42.85,True,35
+2026-10-02,"HHS District 4, Iowa",-93.46,42.03,False,1
+2026-10-02,"Huntingdon, Pennsylvania",-77.97,40.4,True,2
+2026-10-02,"Indiana, Pennsylvania",-79.13,40.65,True,4
+2026-10-02,"Iowa, Wisconsin",-90.13,43.01,True,12
+2026-10-02,"Jefferson, Pennsylvania",-78.96,41.13,True,3
+2026-10-02,"LaGrange, Indiana",-85.43,41.64,True,2
+2026-10-02,"Lafayette, Wisconsin",-90.13,42.66,True,1
+2026-10-02,"Lancaster, Pennsylvania",-76.3,40.02,True,32
+2026-10-02,"Marathon, Wisconsin",-89.77,44.9,True,4
+2026-10-02,"McKean, Pennsylvania",-78.58,41.8,True,2
+2026-10-02,"Mifflin, Pennsylvania",-77.6,40.61,True,15
+2026-10-02,"Ohio, Indiana",-85.01,38.97,True,1
+2026-10-02,"Parke, Indiana",-87.21,39.78,True,1
+2026-10-02,"Trigg, Kentucky",-87.91,36.82,True,10
+2026-10-02,"Union, Pennsylvania",-77.08,40.97,True,1
+2026-10-02,"Vernon, Wisconsin",-90.79,43.58,True,8
+2026-10-02,"Warren, Pennsylvania",-79.27,41.81,True,2
+2026-10-02,"York, Pennsylvania",-76.69,39.97,True,1
+2026-10-06,"Chenango, New York",-75.59,42.47,True,2
+2026-10-06,"Cortland, New York",-76.07,42.6,True,2
+2026-10-06,"Lewis, New York",-75.48,43.82,True,2
+2026-10-06,"Madison, New York",-75.62,42.95,True,2
+2026-10-06,"Oswego, New York",-76.19,43.43,True,1
+2026-10-06,"Otsego, New York",-75.02,42.61,True,3
+2026-10-06,"Seneca, New York",-76.78,42.78,True,2
+2026-10-06,"Steuben, New York",-77.36,42.29,True,2
+2026-10-06,"Unknown County, New Jersey",-74.63,40.28,False,1
+2026-10-06,"Wayne, New York",-77.04,43.18,True,2
+2026-10-07,"Ashtabula, Ohio",-80.76,41.74,True,9
+2026-10-07,"Geauga, Ohio",-81.2,41.53,True,1
+2026-10-07,"Hancock, Ohio",-83.65,40.99,True,1
+2026-10-07,"Harrison, Ohio",-81.1,40.3,True,2
+2026-10-07,"Montour, Pennsylvania",-76.65,41.03,True,1
+2026-10-07,"Morrow, Ohio",-82.82,40.53,True,3
+2026-10-07,"Osage, Kansas",-95.73,38.65,True,1
+2026-10-07,"Wayne, Ohio",-81.89,40.83,True,1
+2026-10-08,"San Luis Obispo, California",-120.41,35.35,True,1
+2026-10-08,"Todd, Minnesota",-94.9,46.07,True,4
+2026-10-08,"Unknown County, Maryland",-76.68,39.0,False,1
+2026-10-09,"Adams, Indiana",-84.94,40.75,True,1
+2026-10-09,"Allegheny, Pennsylvania",-80.03,40.44,True,2
+2026-10-09,"Caldwell, Kentucky",-87.89,37.17,True,1
+2026-10-09,"Centre, Pennsylvania",-77.75,40.97,True,7
+2026-10-09,"Chester, Pennsylvania",-75.75,39.98,True,4
+2026-10-09,"Chippewa, Wisconsin",-91.29,45.07,True,1
+2026-10-09,"Clarion, Pennsylvania",-79.45,41.2,True,1
+2026-10-09,"Clearfield, Pennsylvania",-78.42,40.99,True,13
+2026-10-09,"Clinton, Pennsylvania",-77.62,41.22,True,16
+2026-10-09,"Franklin, Pennsylvania",-77.78,40.0,True,2
+2026-10-09,"Grant, Wisconsin",-90.79,42.85,True,2
+2026-10-09,"Huntingdon, Pennsylvania",-77.97,40.4,True,2
+2026-10-09,"Indiana, Pennsylvania",-79.13,40.65,True,6
+2026-10-09,"Jefferson, Pennsylvania",-78.96,41.13,True,19
+2026-10-09,"Juniata, Pennsylvania",-77.35,40.48,True,1
+2026-10-09,"Kent, Delaware",-75.54,39.1,True,2
+2026-10-09,"LaGrange, Indiana",-85.43,41.64,True,1
+2026-10-09,"Lafayette, Wisconsin",-90.13,42.66,True,19
+2026-10-09,"Lancaster, Pennsylvania",-76.3,40.02,True,24
+2026-10-09,"Laurel, Kentucky",-84.11,37.13,True,7
+2026-10-09,"Marathon, Wisconsin",-89.77,44.9,True,1
+2026-10-09,"McKean, Pennsylvania",-78.58,41.8,True,1
+2026-10-09,"Mercer, Pennsylvania",-80.26,41.28,True,5
+2026-10-09,"Miami, Indiana",-86.02,40.78,True,1
+2026-10-09,"Mifflin, Pennsylvania",-77.6,40.61,True,50
+2026-10-09,"Schuylkill, Pennsylvania",-76.23,40.72,True,1
+2026-10-09,"Snyder, Pennsylvania",-77.08,40.76,True,6
+2026-10-09,"Trigg, Kentucky",-87.91,36.82,True,2
+2026-10-09,"Wayne, Indiana",-85.02,39.86,True,2
+2026-10-10,"Lewis, New York",-75.48,43.82,True,11
+2026-10-10,"Oneida, New York",-75.48,43.24,True,2
+2026-10-10,"Ontario, New York",-77.28,42.81,True,1
+2026-10-10,"Oswego, New York",-76.19,43.43,True,1
+2026-10-10,"Otsego, New York",-75.02,42.61,True,1
+2026-10-10,"Seneca, New York",-76.78,42.78,True,4
+2026-10-10,"Steuben, New York",-77.36,42.29,True,4
+2026-10-13,"Ashtabula, Ohio",-80.76,41.74,True,3
+2026-10-13,"Franklin, Ohio",-83.01,39.97,True,1
+2026-10-13,"Geauga, Ohio",-81.2,41.53,True,1
+2026-10-13,"Harrison, Ohio",-81.1,40.3,True,5
+2026-10-13,"Macon, Georgia",-84.05,32.34,True,1
+2026-10-13,"Medina, Ohio",-81.93,41.13,True,15
+2026-10-13,"Morrow, Ohio",-82.82,40.53,True,1
+2026-10-13,"North, Alabama",-86.71,32.89,False,1
+2026-10-13,"Pike, Ohio",-83.09,39.07,True,1
+2026-10-13,"Trumbull, Ohio",-80.76,41.32,True,1
+2026-10-15,"Anoka, Minnesota",-93.27,45.22,True,6
+2026-10-15,"Dakota, Minnesota",-93.03,44.68,True,1
+2026-10-15,"Fillmore, Minnesota",-92.09,43.67,True,3
+2026-10-15,"HHS District 3, Iowa",-93.46,42.03,False,1
+2026-10-15,"Hennepin, Minnesota",-93.47,45.02,True,4
+2026-10-15,"Jefferson, Colorado",-105.22,39.52,True,1
+2026-10-15,"Polk, Minnesota",-96.35,47.84,True,2
+2026-10-15,"Unknown County, Maryland",-76.68,39.0,False,6
+2026-10-15,"Wright, Minnesota",-93.89,45.2,True,3
+2026-10-16,"Adams, Indiana",-84.94,40.75,True,4
+2026-10-16,"Allen, Indiana",-85.07,41.09,True,1
+2026-10-16,"Armstrong, Pennsylvania",-79.45,40.85,True,1
+2026-10-16,"Bath, Kentucky",-83.74,38.15,True,1
+2026-10-16,"Benton, Missouri",-93.3,38.3,True,3
+2026-10-16,"Berks, Pennsylvania",-75.98,40.41,True,1
+2026-10-16,"Blair, Pennsylvania",-78.37,40.49,True,1
+2026-10-16,"Boone, Missouri",-92.33,38.95,True,1
+2026-10-16,"Caldwell, Kentucky",-87.89,37.17,True,3
+2026-10-16,"Cambria, Pennsylvania",-78.7,40.48,True,1
+2026-10-16,"Centre, Pennsylvania",-77.75,40.97,True,4
+2026-10-16,"Chester, Pennsylvania",-75.75,39.98,True,4
+2026-10-16,"Christian, Kentucky",-87.5,36.9,True,7
+2026-10-16,"Clarion, Pennsylvania",-79.45,41.2,True,2
+2026-10-16,"Clearfield, Pennsylvania",-78.42,40.99,True,1
+2026-10-16,"Clinton, Pennsylvania",-77.62,41.22,True,3
+2026-10-16,"Dauphin, Pennsylvania",-76.77,40.39,True,3
+2026-10-16,"DeKalb, Indiana",-85.0,41.4,True,1
+2026-10-16,"Elk, Pennsylvania",-78.67,41.42,True,1
+2026-10-16,"Franklin, Missouri",-91.05,38.45,True,1
+2026-10-16,"Franklin, Pennsylvania",-77.78,40.0,True,2
+2026-10-16,"Greene, Missouri",-93.35,37.26,True,3
+2026-10-16,"Indiana, Pennsylvania",-79.13,40.65,True,14
+2026-10-16,"Jefferson, Pennsylvania",-78.96,41.13,True,2
+2026-10-16,"Juniata, Pennsylvania",-77.35,40.48,True,11
+2026-10-16,"Kansas City, Missouri",-92.48,38.45,False,1
+2026-10-16,"LaGrange, Indiana",-85.43,41.64,True,2
+2026-10-16,"Lancaster, Pennsylvania",-76.3,40.02,True,37
+2026-10-16,"Laurel, Kentucky",-84.11,37.13,True,49
+2026-10-16,"Lycoming, Pennsylvania",-77.02,41.33,True,1
+2026-10-16,"Mercer, Pennsylvania",-80.26,41.28,True,1
+2026-10-16,"Mifflin, Pennsylvania",-77.6,40.61,True,26
+2026-10-16,"Parke, Indiana",-87.21,39.78,True,1
+2026-10-16,"Schuylkill, Pennsylvania",-76.23,40.72,True,1
+2026-10-16,"Snyder, Pennsylvania",-77.08,40.76,True,3
+2026-10-16,"Trigg, Kentucky",-87.91,36.82,True,5
+2026-10-16,"Warren, Pennsylvania",-79.27,41.81,True,2
+2026-10-16,"Wayne, Indiana",-85.02,39.86,True,6
+2026-10-16,"Wright, Missouri",-92.47,37.27,True,3
+2026-10-17,"Cayuga, New York",-76.5,43.02,True,1
+2026-10-17,"Chautauqua, New York",-79.41,42.28,True,1
+2026-10-17,"Jefferson, New York",-75.92,44.04,True,1
+2026-10-17,"Lewis, New York",-75.48,43.82,True,2
+2026-10-17,"Madison, New York",-75.62,42.95,True,7
+2026-10-17,"Nassau, New York",-73.6,40.76,True,1
+2026-10-17,"Ontario, New York",-77.28,42.81,True,3
+2026-10-17,"Oswego, New York",-76.19,43.43,True,9
+2026-10-17,"Seneca, New York",-76.78,42.78,True,8
+2026-10-17,"St. Lawrence, New York",-75.19,44.52,True,1
+2026-10-17,"Steuben, New York",-77.36,42.29,True,1
+2026-10-17,"Wayne, New York",-77.04,43.18,True,1
+2026-10-20,"Benton, Missouri",-93.3,38.3,True,4
+2026-10-20,"Geauga, Ohio",-81.2,41.53,True,2
+2026-10-20,"Grant, Wisconsin",-90.79,42.85,True,13
+2026-10-20,"Medina, Ohio",-81.93,41.13,True,3
+2026-10-20,"Pike, Ohio",-83.09,39.07,True,1
+2026-10-20,"Richland, Wisconsin",-90.43,43.36,True,1
+2026-10-20,"Rock, Wisconsin",-89.07,42.67,True,5
+2026-10-20,"Trumbull, Ohio",-80.76,41.32,True,1
+2026-10-20,"Van Wert, Ohio",-84.57,40.84,True,1
+2026-10-20,"Vernon, Wisconsin",-90.79,43.58,True,2
+2026-10-21,"Centre, Pennsylvania",-77.75,40.97,True,5
+2026-10-21,"Chester, Pennsylvania",-75.75,39.98,True,1
+2026-10-21,"Clarion, Pennsylvania",-79.45,41.2,True,4
+2026-10-21,"Clearfield, Pennsylvania",-78.42,40.99,True,1
+2026-10-21,"Clinton, Pennsylvania",-77.62,41.22,True,1
+2026-10-21,"Crawford, Pennsylvania",-80.07,41.67,True,1
+2026-10-21,"DuPage, Illinois",-88.09,41.84,True,1
+2026-10-21,"Elk, Pennsylvania",-78.67,41.42,True,1
+2026-10-21,"Indiana, Pennsylvania",-79.13,40.65,True,4
+2026-10-21,"Jefferson, Pennsylvania",-78.96,41.13,True,13
+2026-10-21,"Lancaster, Pennsylvania",-76.3,40.02,True,15
+2026-10-21,"McKean, Pennsylvania",-78.58,41.8,True,5
+2026-10-21,"Northumberland, Pennsylvania",-76.66,40.9,True,1
+2026-10-21,"Schuylkill, Pennsylvania",-76.23,40.72,True,4
+2026-10-21,"Warren, Pennsylvania",-79.27,41.81,True,1
+2026-10-21,"York, Pennsylvania",-76.69,39.97,True,1
+2026-10-22,"Adams, Indiana",-84.94,40.75,True,2
+2026-10-22,"DeKalb, Indiana",-85.0,41.4,True,1
+2026-10-22,"Delta, Michigan",-86.92,45.85,True,3
+2026-10-22,"LaGrange, Indiana",-85.43,41.64,True,3
+2026-10-22,"Miami, Indiana",-86.02,40.78,True,9
+2026-10-22,"Northwest Region, Virginia",-78.52,37.55,False,1
+2026-10-22,"Randolph, Indiana",-85.01,40.16,True,1
+2026-10-22,"Scott, Minnesota",-93.6,44.67,True,1
+2026-10-22,"Unknown County, Maryland",-76.68,39.0,False,1
+2026-10-23,"Bath, Kentucky",-83.74,38.15,True,13
+2026-10-23,"Caldwell, Kentucky",-87.89,37.17,True,1
+2026-10-23,"Christian, Kentucky",-87.5,36.9,True,14
+2026-10-23,"Trigg, Kentucky",-87.91,36.82,True,1
+2026-10-24,"Cayuga, New York",-76.5,43.02,True,1
+2026-10-24,"Chautauqua, New York",-79.41,42.28,True,2
+2026-10-24,"Montgomery, New York",-74.42,42.91,True,4
+2026-10-24,"Oswego, New York",-76.19,43.43,True,1
+2026-10-27,"Macon, Georgia",-84.05,32.34,True,3
+2026-10-28,"Ashtabula, Ohio",-80.76,41.74,True,3
+2026-10-28,"Blair, Pennsylvania",-78.37,40.49,True,1
+2026-10-28,"Cambria, Pennsylvania",-78.7,40.48,True,4
+2026-10-28,"Centre, Pennsylvania",-77.75,40.97,True,4
+2026-10-28,"Chester, Pennsylvania",-75.75,39.98,True,1
+2026-10-28,"Clarion, Pennsylvania",-79.45,41.2,True,6
+2026-10-28,"Clearfield, Pennsylvania",-78.42,40.99,True,1
+2026-10-28,"Clinton, Pennsylvania",-77.62,41.22,True,5
+2026-10-28,"Cumberland, Pennsylvania",-77.23,40.14,True,1
+2026-10-28,"Dauphin, Pennsylvania",-76.77,40.39,True,1
+2026-10-28,"Elk, Pennsylvania",-78.67,41.42,True,1
+2026-10-28,"Franklin, Pennsylvania",-77.78,40.0,True,3
+2026-10-28,"Holmes, Ohio",-81.93,40.56,True,1
+2026-10-28,"Huntingdon, Pennsylvania",-77.97,40.4,True,1
+2026-10-28,"Indiana, Pennsylvania",-79.13,40.65,True,6
+2026-10-28,"Jefferson, Pennsylvania",-78.96,41.13,True,9
+2026-10-28,"Lancaster, Pennsylvania",-76.3,40.02,True,20
+2026-10-28,"Lebanon, Pennsylvania",-76.41,40.38,True,1
+2026-10-28,"Lycoming, Pennsylvania",-77.02,41.33,True,1
+2026-10-28,"Medina, Ohio",-81.93,41.13,True,9
+2026-10-28,"Mercer, Pennsylvania",-80.26,41.28,True,3
+2026-10-28,"Mifflin, Pennsylvania",-77.6,40.61,True,5
+2026-10-28,"Northumberland, Pennsylvania",-76.66,40.9,True,3
+2026-10-28,"Pike, Ohio",-83.09,39.07,True,20
+2026-10-28,"Snyder, Pennsylvania",-77.08,40.76,True,2
+2026-10-28,"Trumbull, Ohio",-80.76,41.32,True,1
+2026-10-28,"Union, Pennsylvania",-77.08,40.97,True,1
+2026-10-28,"Van Wert, Ohio",-84.57,40.84,True,2
+2026-10-28,"Washington, Pennsylvania",-80.2,40.22,True,1
+2026-10-28,"York, Pennsylvania",-76.69,39.97,True,1
+2026-10-29,"HHS District 3, Iowa",-93.46,42.03,False,1
+2026-10-29,"HHS District 7, Iowa",-93.46,42.03,False,1
+2026-10-29,"Hillsdale, Michigan",-84.59,41.88,True,2
+2026-10-29,"Sanilac, Michigan",-82.81,43.42,True,1
+2026-10-29,"Todd, Minnesota",-94.9,46.07,True,37
+2026-10-29,"Unknown County, Maryland",-76.68,39.0,False,3
+2026-10-30,"Adams, Indiana",-84.94,40.75,True,7
+2026-10-30,"Allen, Indiana",-85.07,41.09,True,3
+2026-10-30,"Bath, Kentucky",-83.74,38.15,True,1
+2026-10-30,"Chippewa, Wisconsin",-91.29,45.07,True,22
+2026-10-30,"DeKalb, Indiana",-85.0,41.4,True,2
+2026-10-30,"Elkhart, Indiana",-85.86,41.6,True,3
+2026-10-30,"Grant, Wisconsin",-90.79,42.85,True,63
+2026-10-30,"Hampshire, West Virginia",-78.66,39.31,True,3
+2026-10-30,"Jackson, Wisconsin",-90.74,44.33,True,2
+2026-10-30,"Jay, Indiana",-85.01,40.44,True,1
+2026-10-30,"Jennings, Indiana",-85.62,39.0,True,1
+2026-10-30,"Kosciusko, Indiana",-85.87,41.24,True,1
+2026-10-30,"LaGrange, Indiana",-85.43,41.64,True,14
+2026-10-30,"Lafayette, Wisconsin",-90.13,42.66,True,13
+2026-10-30,"Marquette, Wisconsin",-89.38,43.81,True,1
+2026-10-30,"New York City, New York",-73.97,40.79,True,1
+2026-10-30,"Noble, Indiana",-85.42,41.4,True,1
+2026-10-30,"Parke, Indiana",-87.21,39.78,True,1
+2026-10-30,"Todd, Kentucky",-87.2,36.86,True,2
+2026-10-30,"Vernon, Wisconsin",-90.79,43.58,True,2
+2026-10-30,"Wayne, Indiana",-85.02,39.86,True,2
+2026-10-31,"Cattaraugus, New York",-78.68,42.27,True,2
+2026-10-31,"Chautauqua, New York",-79.41,42.28,True,1
+2026-10-31,"Montgomery, New York",-74.42,42.91,True,1
+2026-10-31,"Oswego, New York",-76.19,43.43,True,10
+2026-10-31,"Otsego, New York",-75.02,42.61,True,7
+2026-10-31,"Seneca, New York",-76.78,42.78,True,18
+2026-10-31,"Steuben, New York",-77.36,42.29,True,1
+2026-11-03,"Central, Utah",-111.6,39.64,False,1
+2026-11-04,"Ashland, Ohio",-82.28,40.81,True,7
+2026-11-04,"Mercer, Ohio",-84.62,40.54,True,4
+2026-11-04,"Osage, Kansas",-95.73,38.65,True,4
+2026-11-04,"Pike, Ohio",-83.09,39.07,True,1
+2026-11-04,"Trumbull, Ohio",-80.76,41.32,True,2
+2026-11-04,"Weld, Colorado",-104.32,40.5,True,1
+2026-11-05,"Central Region, Virginia",-78.52,37.55,False,3
+2026-11-05,"Christian, Missouri",-93.26,36.95,True,1
+2026-11-05,"Delta, Michigan",-86.92,45.85,True,1
+2026-11-05,"HHS District 3, Iowa",-93.46,42.03,False,8
+2026-11-05,"Todd, Minnesota",-94.9,46.07,True,58
+2026-11-05,"Unknown County, Maryland",-76.68,39.0,False,1
+2026-11-05,"Wright, Missouri",-92.47,37.27,True,2
+2026-11-06,"Adams, Indiana",-84.94,40.75,True,1
+2026-11-06,"Allen, Indiana",-85.07,41.09,True,3
+2026-11-06,"Allen, Kentucky",-86.19,36.78,True,1
+2026-11-06,"Armstrong, Pennsylvania",-79.45,40.85,True,1
+2026-11-06,"Blair, Pennsylvania",-78.37,40.49,True,1
+2026-11-06,"Buffalo, Wisconsin",-91.81,44.31,True,1
+2026-11-06,"Butler, Pennsylvania",-79.93,40.92,True,5
+2026-11-06,"Chester, Pennsylvania",-75.75,39.98,True,1
+2026-11-06,"Chippewa, Wisconsin",-91.29,45.07,True,11
+2026-11-06,"Christian, Kentucky",-87.5,36.9,True,3
+2026-11-06,"Clarion, Pennsylvania",-79.45,41.2,True,3
+2026-11-06,"Clark, Indiana",-85.71,38.44,True,1
+2026-11-06,"Clearfield, Pennsylvania",-78.42,40.99,True,2
+2026-11-06,"Clinton, Pennsylvania",-77.62,41.22,True,5
+2026-11-06,"Columbia, Wisconsin",-89.4,43.46,True,33
+2026-11-06,"Cumberland, Pennsylvania",-77.23,40.14,True,1
+2026-11-06,"Dauphin, Pennsylvania",-76.77,40.39,True,5
+2026-11-06,"East Tennessee Region, Tennessee",-86.11,35.88,False,1
+2026-11-06,"Elk, Pennsylvania",-78.67,41.42,True,1
+2026-11-06,"Franklin, Pennsylvania",-77.78,40.0,True,1
+2026-11-06,"Grant, Wisconsin",-90.79,42.85,True,9
+2026-11-06,"Green Lake, Wisconsin",-89.07,43.81,True,5
+2026-11-06,"Henry, Indiana",-85.4,39.93,True,1
+2026-11-06,"Huntingdon, Pennsylvania",-77.97,40.4,True,1
+2026-11-06,"Indiana, Pennsylvania",-79.13,40.65,True,13
+2026-11-06,"Iowa, Wisconsin",-90.13,43.01,True,26
+2026-11-06,"Jay, Indiana",-85.01,40.44,True,2
+2026-11-06,"Jefferson, Pennsylvania",-78.96,41.13,True,7
+2026-11-06,"Jennings, Indiana",-85.62,39.0,True,7
+2026-11-06,"LaGrange, Indiana",-85.43,41.64,True,9
+2026-11-06,"Lafayette, Wisconsin",-90.13,42.66,True,10
+2026-11-06,"Lancaster, Pennsylvania",-76.3,40.02,True,21
+2026-11-06,"Lycoming, Pennsylvania",-77.02,41.33,True,2
+2026-11-06,"Marquette, Wisconsin",-89.38,43.81,True,1
+2026-11-06,"McKean, Pennsylvania",-78.58,41.8,True,2
+2026-11-06,"Mercer, Pennsylvania",-80.26,41.28,True,2
+2026-11-06,"Mifflin, Pennsylvania",-77.6,40.61,True,7
+2026-11-06,"Nashville-Davidson County Region, Tennessee",-86.11,35.88,False,1
+2026-11-06,"Northumberland, Pennsylvania",-76.66,40.9,True,1
+2026-11-06,"Parke, Indiana",-87.21,39.78,True,2
+2026-11-06,"Putnam, Indiana",-86.84,39.67,True,1
+2026-11-06,"Ripley, Indiana",-85.25,39.11,True,1
+2026-11-06,"Steuben, Indiana",-85.0,41.64,True,1
+2026-11-06,"Trigg, Kentucky",-87.91,36.82,True,1
+2026-11-06,"Warren, Pennsylvania",-79.27,41.81,True,6
+2026-11-06,"Wayne, Indiana",-85.02,39.86,True,1
+2026-11-06,"York, Pennsylvania",-76.69,39.97,True,1
+2026-11-07,"Broward, Florida",-80.48,26.15,True,1
+2026-11-07,"Cayuga, New York",-76.5,43.02,True,2
+2026-11-07,"Chautauqua, New York",-79.41,42.28,True,1
+2026-11-07,"Lewis, New York",-75.48,43.82,True,1
+2026-11-07,"Montgomery, New York",-74.42,42.91,True,4
+2026-11-07,"Oswego, New York",-76.19,43.43,True,1
+2026-11-07,"Seneca, New York",-76.78,42.78,True,22
+2026-11-07,"St. Lawrence, New York",-75.19,44.52,True,5
+2026-11-07,"Wayne, New York",-77.04,43.18,True,1
+2026-11-10,"Ashtabula, Ohio",-80.76,41.74,True,6
+2026-11-10,"Geauga, Ohio",-81.2,41.53,True,2
+2026-11-10,"Macon, Georgia",-84.05,32.34,True,3
+2026-11-10,"Mahoning, Ohio",-80.8,41.02,True,1
+2026-11-10,"Medina, Ohio",-81.93,41.13,True,1
+2026-11-10,"Pike, Ohio",-83.09,39.07,True,1
+2026-11-10,"Trumbull, Ohio",-80.76,41.32,True,2
+2026-11-10,"Tuscarawas, Ohio",-81.49,40.43,True,2
+2026-11-10,"Wayne, Ohio",-81.89,40.83,True,1
+2026-11-11,"Osage, Kansas",-95.73,38.65,True,5
+2026-11-12,"Adams, Indiana",-84.94,40.75,True,2
+2026-11-12,"Carbon, Montana",-108.96,45.31,True,2
+2026-11-12,"Central Region, Virginia",-78.52,37.55,False,2
+2026-11-12,"Coles, Illinois",-88.22,39.53,True,2
+2026-11-12,"Daviess, Indiana",-87.09,38.7,True,1
+2026-11-12,"Elkhart, Indiana",-85.86,41.6,True,1
+2026-11-12,"Fayette, Indiana",-85.17,39.66,True,1
+2026-11-12,"HHS District 3, Iowa",-93.46,42.03,False,1
+2026-11-12,"HHS District 5, Iowa",-93.46,42.03,False,1
+2026-11-12,"HHS District 6, Iowa",-93.46,42.03,False,1
+2026-11-12,"Jay, Indiana",-85.01,40.44,True,1
+2026-11-12,"Jennings, Indiana",-85.62,39.0,True,2
+2026-11-12,"Kosciusko, Indiana",-85.87,41.24,True,1
+2026-11-12,"LaGrange, Indiana",-85.43,41.64,True,5
+2026-11-12,"Moultrie, Illinois",-88.64,39.62,True,3
+2026-11-12,"Noble, Indiana",-85.42,41.4,True,1
+2026-11-12,"Parke, Indiana",-87.21,39.78,True,1
+2026-11-12,"Randolph, Indiana",-85.01,40.16,True,2
+2026-11-12,"Scott, Minnesota",-93.6,44.67,True,1
+2026-11-12,"Steuben, Indiana",-85.0,41.64,True,1
+2026-11-12,"Todd, Minnesota",-94.9,46.07,True,21
+2026-11-12,"Wayne, Indiana",-85.02,39.86,True,4
+2026-11-13,"Allen, Kentucky",-86.19,36.78,True,1
+2026-11-13,"Barron, Wisconsin",-91.85,45.42,True,1
+2026-11-13,"Bath, Kentucky",-83.74,38.15,True,5
+2026-11-13,"Berks, Pennsylvania",-75.98,40.41,True,1
+2026-11-13,"Centre, Pennsylvania",-77.75,40.97,True,2
+2026-11-13,"Chester, Pennsylvania",-75.75,39.98,True,2
+2026-11-13,"Chippewa, Wisconsin",-91.29,45.07,True,1
+2026-11-13,"Clarion, Pennsylvania",-79.45,41.2,True,1
+2026-11-13,"Clark, Wisconsin",-90.62,44.73,True,4
+2026-11-13,"Clinton, Pennsylvania",-77.62,41.22,True,8
+2026-11-13,"Columbia, Wisconsin",-89.4,43.46,True,14
+2026-11-13,"Crawford, Pennsylvania",-80.07,41.67,True,1
+2026-11-13,"Crawford, Wisconsin",-90.94,43.21,True,1
+2026-11-13,"Dauphin, Pennsylvania",-76.77,40.39,True,1
+2026-11-13,"Delta, Michigan",-86.92,45.85,True,1
+2026-11-13,"Dunn, Wisconsin",-91.9,44.95,True,1
+2026-11-13,"Grant, Wisconsin",-90.79,42.85,True,79
+2026-11-13,"Green Lake, Wisconsin",-89.07,43.81,True,9
+2026-11-13,"Henderson, Kentucky",-87.6,37.81,True,1
+2026-11-13,"Hillsdale, Michigan",-84.59,41.88,True,2
+2026-11-13,"Indiana, Pennsylvania",-79.13,40.65,True,4
+2026-11-13,"Jackson, Wisconsin",-90.74,44.33,True,43
+2026-11-13,"Jefferson, Pennsylvania",-78.96,41.13,True,7
+2026-11-13,"Lancaster, Pennsylvania",-76.3,40.02,True,20
+2026-11-13,"Marquette, Wisconsin",-89.38,43.81,True,8
+2026-11-13,"Mercer, Pennsylvania",-80.26,41.28,True,1
+2026-11-13,"Monroe, Wisconsin",-90.64,43.94,True,1
+2026-11-13,"Perry, Pennsylvania",-77.29,40.41,True,1
+2026-11-13,"Sauk, Wisconsin",-89.96,43.4,True,11
+2026-11-13,"Shawano, Wisconsin",-88.73,44.81,True,1
+2026-11-13,"St. Joseph, Michigan",-85.54,41.92,True,4
+2026-11-13,"Union, Pennsylvania",-77.08,40.97,True,1
+2026-11-13,"Warren, Pennsylvania",-79.27,41.81,True,2
+2026-11-13,"York, Pennsylvania",-76.69,39.97,True,2
+2026-11-14,"Cattaraugus, New York",-78.68,42.27,True,3
+2026-11-14,"Cayuga, New York",-76.5,43.02,True,1
+2026-11-14,"Chautauqua, New York",-79.41,42.28,True,2
+2026-11-14,"Otsego, New York",-75.02,42.61,True,8
+2026-11-14,"Schuyler, New York",-76.86,42.41,True,1
+2026-11-14,"Seneca, New York",-76.78,42.78,True,11
+2026-11-17,"Buffalo, Wisconsin",-91.81,44.31,True,1
+2026-11-17,"Clark, Indiana",-85.71,38.44,True,2
+2026-11-17,"Clark, Wisconsin",-90.62,44.73,True,1
+2026-11-17,"Daviess, Indiana",-87.09,38.7,True,3
+2026-11-17,"Elkhart, Indiana",-85.86,41.6,True,3
+2026-11-17,"Fayette, Indiana",-85.17,39.66,True,1
+2026-11-17,"Grant, Wisconsin",-90.79,42.85,True,11
+2026-11-17,"Jackson, Wisconsin",-90.74,44.33,True,4
+2026-11-17,"LaGrange, Indiana",-85.43,41.64,True,2
+2026-11-17,"Lafayette, Wisconsin",-90.13,42.66,True,2
+2026-11-17,"Marquette, Wisconsin",-89.38,43.81,True,20
+2026-11-17,"Montgomery, Indiana",-86.89,40.04,True,1
+2026-11-17,"Parke, Indiana",-87.21,39.78,True,1
+2026-11-17,"Sauk, Wisconsin",-89.96,43.4,True,5
+2026-11-17,"Steuben, Indiana",-85.0,41.64,True,1
+2026-11-17,"Wabash, Indiana",-85.79,40.85,True,1
+2026-11-17,"Wayne, Indiana",-85.02,39.86,True,2
+2026-11-18,"Ashtabula, Ohio",-80.76,41.74,True,5
+2026-11-18,"Geauga, Ohio",-81.2,41.53,True,9
+2026-11-18,"Holmes, Ohio",-81.93,40.56,True,4
+2026-11-18,"Jackson, Ohio",-82.62,39.03,True,1
+2026-11-18,"Mahoning, Ohio",-80.8,41.02,True,1
+2026-11-18,"Osage, Kansas",-95.73,38.65,True,6
+2026-11-18,"Paulding, Ohio",-84.57,41.12,True,1
+2026-11-18,"Pike, Ohio",-83.09,39.07,True,2
+2026-11-18,"Trumbull, Ohio",-80.76,41.32,True,1
+2026-11-18,"Wayne, Ohio",-81.89,40.83,True,8
+2026-11-19,"Adair, Missouri",-92.6,40.19,True,1
+2026-11-19,"Central Region, Virginia",-78.52,37.55,False,35
+2026-11-19,"HHS District 3, Iowa",-93.46,42.03,False,1
+2026-11-19,"HHS District 6, Iowa",-93.46,42.03,False,3
+2026-11-19,"HHS District 7, Iowa",-93.46,42.03,False,1
+2026-11-19,"Hillsdale, Michigan",-84.59,41.88,True,2
+2026-11-19,"Kanabec, Minnesota",-93.29,45.94,True,1
+2026-11-19,"Ramsey, Minnesota",-93.1,45.01,True,1
+2026-11-19,"Sanilac, Michigan",-82.81,43.42,True,2
+2026-11-19,"St. Joseph, Michigan",-85.54,41.92,True,2
+2026-11-19,"Todd, Minnesota",-94.9,46.07,True,41
+2026-11-19,"Wright, Missouri",-92.47,37.27,True,3
+2026-11-20,"Bath, Kentucky",-83.74,38.15,True,3
+2026-11-20,"Berks, Pennsylvania",-75.98,40.41,True,2
+2026-11-20,"Bucks, Pennsylvania",-75.1,40.33,True,1
+2026-11-20,"Centre, Pennsylvania",-77.75,40.97,True,7
+2026-11-20,"Chester, Pennsylvania",-75.75,39.98,True,4
+2026-11-20,"Christian, Kentucky",-87.5,36.9,True,2
+2026-11-20,"Clarion, Pennsylvania",-79.45,41.2,True,1
+2026-11-20,"Clinton, Pennsylvania",-77.62,41.22,True,5
+2026-11-20,"Crawford, Pennsylvania",-80.07,41.67,True,8
+2026-11-20,"Dauphin, Pennsylvania",-76.77,40.39,True,4
+2026-11-20,"Franklin, Pennsylvania",-77.78,40.0,True,2
+2026-11-20,"Indiana, Pennsylvania",-79.13,40.65,True,2
+2026-11-20,"Jefferson, Pennsylvania",-78.96,41.13,True,11
+2026-11-20,"Lancaster, Pennsylvania",-76.3,40.02,True,29
+2026-11-20,"Lebanon, Pennsylvania",-76.41,40.38,True,1
+2026-11-20,"Lycoming, Pennsylvania",-77.02,41.33,True,5
+2026-11-20,"Mercer, Pennsylvania",-80.26,41.28,True,2
+2026-11-20,"Nicholas, Kentucky",-84.02,38.33,True,4
+2026-11-20,"Northumberland, Pennsylvania",-76.66,40.9,True,1
+2026-11-20,"Schuylkill, Pennsylvania",-76.23,40.72,True,1
+2026-11-20,"Todd, Kentucky",-87.2,36.86,True,1
+2026-11-20,"Trigg, Kentucky",-87.91,36.82,True,1
+2026-11-20,"Warren, Pennsylvania",-79.27,41.81,True,1
+2026-11-20,"York, Pennsylvania",-76.69,39.97,True,3
+2026-11-21,"Cayuga, New York",-76.5,43.02,True,1
+2026-11-21,"Chautauqua, New York",-79.41,42.28,True,2
+2026-11-21,"Cortland, New York",-76.07,42.6,True,1
+2026-11-21,"Schuyler, New York",-76.86,42.41,True,1
+2026-11-21,"Seneca, New York",-76.78,42.78,True,32
+2026-11-21,"Steuben, New York",-77.36,42.29,True,1
+2026-11-23,"Blair, Pennsylvania",-78.37,40.49,True,1
+2026-11-23,"Chester, Pennsylvania",-75.75,39.98,True,1
+2026-11-23,"Crawford, Pennsylvania",-80.07,41.67,True,1
+2026-11-23,"Indiana, Pennsylvania",-79.13,40.65,True,1
+2026-11-23,"Jefferson, Pennsylvania",-78.96,41.13,True,2
+2026-11-24,"Adams, Indiana",-84.94,40.75,True,11
+2026-11-24,"Allen, Indiana",-85.07,41.09,True,11
+2026-11-24,"Ashland, Ohio",-82.28,40.81,True,5
+2026-11-24,"Central Region, Virginia",-78.52,37.55,False,8
+2026-11-24,"Chippewa, Wisconsin",-91.29,45.07,True,2
+2026-11-24,"Christian, Kentucky",-87.5,36.9,True,1
+2026-11-24,"Clark, Wisconsin",-90.62,44.73,True,6
+2026-11-24,"Columbia, Wisconsin",-89.4,43.46,True,54
+2026-11-24,"Coshocton, Ohio",-81.91,40.3,True,3
+2026-11-24,"Crawford, Wisconsin",-90.94,43.21,True,12
+2026-11-24,"DeKalb, Indiana",-85.0,41.4,True,1
+2026-11-24,"Eau Claire, Wisconsin",-91.29,44.73,True,2
+2026-11-24,"Elkhart, Indiana",-85.86,41.6,True,2
+2026-11-24,"Fayette, Indiana",-85.17,39.66,True,2
+2026-11-24,"Gallia, Ohio",-82.34,38.81,True,4
+2026-11-24,"Geauga, Ohio",-81.2,41.53,True,4
+2026-11-24,"Grant, Wisconsin",-90.79,42.85,True,1
+2026-11-24,"Green Lake, Wisconsin",-89.07,43.81,True,21
+2026-11-24,"Holmes, Ohio",-81.93,40.56,True,1
+2026-11-24,"Jackson, Wisconsin",-90.74,44.33,True,34
+2026-11-24,"Jay, Indiana",-85.01,40.44,True,1
+2026-11-24,"Jennings, Indiana",-85.62,39.0,True,3
+2026-11-24,"Kent, Delaware",-75.54,39.1,True,1
+2026-11-24,"LaGrange, Indiana",-85.43,41.64,True,6
+2026-11-24,"Lafayette, Wisconsin",-90.13,42.66,True,12
+2026-11-24,"Marathon, Wisconsin",-89.77,44.9,True,2
+2026-11-24,"Marquette, Wisconsin",-89.38,43.81,True,40
+2026-11-24,"Medina, Ohio",-81.93,41.13,True,12
+2026-11-24,"Mercer, Ohio",-84.62,40.54,True,4
+2026-11-24,"Monroe, Ohio",-81.07,39.7,True,1
+2026-11-24,"Monroe, Wisconsin",-90.64,43.94,True,5
+2026-11-24,"Noble, Indiana",-85.42,41.4,True,1
+2026-11-24,"Ohio, Indiana",-85.01,38.97,True,1
+2026-11-24,"Orleans, Vermont",-72.23,44.78,True,13
+2026-11-24,"Parke, Indiana",-87.21,39.78,True,1
+2026-11-24,"Pepin, Wisconsin",-91.98,44.55,True,2
+2026-11-24,"Pike, Ohio",-83.09,39.07,True,1
+2026-11-24,"Price, Wisconsin",-90.36,45.68,True,21
+2026-11-24,"Sauk, Wisconsin",-89.96,43.4,True,1
+2026-11-24,"Shawano, Wisconsin",-88.73,44.81,True,5
+2026-11-24,"Southwest Region, Virginia",-78.52,37.55,False,2
+2026-11-24,"Trigg, Kentucky",-87.91,36.82,True,6
+2026-11-24,"Trumbull, Ohio",-80.76,41.32,True,3
+2026-11-24,"Unknown County, Alabama",-86.71,32.89,False,1
+2026-11-24,"Waupaca, Wisconsin",-88.92,44.46,True,5
+2026-11-24,"Wayne, Indiana",-85.02,39.86,True,1
+2026-11-24,"Wayne, Ohio",-81.89,40.83,True,5
+2026-11-25,"Blair, Pennsylvania",-78.37,40.49,True,2
+2026-11-25,"Calhoun, Michigan",-85.0,42.25,True,2
+2026-11-25,"Chester, Pennsylvania",-75.75,39.98,True,1
+2026-11-25,"Crawford, Pennsylvania",-80.07,41.67,True,5
+2026-11-25,"Crow Wing, Minnesota",-94.08,46.48,True,1
+2026-11-25,"Dauphin, Pennsylvania",-76.77,40.39,True,8
+2026-11-25,"DeKalb, Indiana",-85.0,41.4,True,3
+2026-11-25,"Dickinson, Kansas",-97.13,38.87,True,1
+2026-11-25,"Douglas, Illinois",-88.21,39.77,True,1
+2026-11-25,"HHS District 5, Iowa",-93.46,42.03,False,2
+2026-11-25,"HHS District 7, Iowa",-93.46,42.03,False,1
+2026-11-25,"Henry, Indiana",-85.4,39.93,True,1
+2026-11-25,"Indiana, Pennsylvania",-79.13,40.65,True,1
+2026-11-25,"Jay, Indiana",-85.01,40.44,True,1
+2026-11-25,"Kosciusko, Indiana",-85.87,41.24,True,3
+2026-11-25,"Lancaster, Pennsylvania",-76.3,40.02,True,14
+2026-11-25,"Lycoming, Pennsylvania",-77.02,41.33,True,3
+2026-11-25,"Mifflin, Pennsylvania",-77.6,40.61,True,4
+2026-11-25,"Osage, Kansas",-95.73,38.65,True,4
+2026-11-25,"Porter, Indiana",-87.08,41.47,True,1
+2026-11-25,"Snyder, Pennsylvania",-77.08,40.76,True,1
+2026-11-25,"St. Joseph, Michigan",-85.54,41.92,True,1
+2026-11-25,"Steuben, Indiana",-85.0,41.64,True,1
+2026-11-25,"Todd, Minnesota",-94.9,46.07,True,24
+2026-11-25,"York, Pennsylvania",-76.69,39.97,True,3
+2026-11-27,"Waupaca, Wisconsin",-88.92,44.46,True,18
+2026-11-28,"Palm Beach, Florida",-80.46,26.65,True,1
+2026-11-30,"Baltimore City, Maryland",-76.62,39.29,True,3
+2026-11-30,"Cecil, Maryland",-76.0,39.55,True,8
+2026-11-30,"Charles, Maryland",-76.99,38.48,True,5
+2026-11-30,"Crawford, Pennsylvania",-80.07,41.67,True,2
+2026-11-30,"Fayette, Indiana",-85.17,39.66,True,1
+2026-11-30,"Harford, Maryland",-76.32,39.54,True,1
+2026-11-30,"Jefferson, Indiana",-85.44,38.75,True,3
+2026-11-30,"Jefferson, Pennsylvania",-78.96,41.13,True,1
+2026-11-30,"Perry, Pennsylvania",-77.29,40.41,True,1
+2026-11-30,"St. Mary's, Maryland",-76.6,38.28,True,24
+2026-11-30,"Starke, Indiana",-86.7,41.3,True,1
+2026-11-30,"Union, Pennsylvania",-77.08,40.97,True,1
+2026-11-30,"Warren, Pennsylvania",-79.27,41.81,True,1
+2026-11-30,"Washington, Indiana",-86.08,38.59,True,1
+2026-12-01,"Bath, Kentucky",-83.74,38.15,True,5
+2026-12-01,"Central Region, Virginia",-78.52,37.55,False,2
+2026-12-01,"Chippewa, Wisconsin",-91.29,45.07,True,1
+2026-12-01,"Christian, Kentucky",-87.5,36.9,True,6
+2026-12-01,"Clark, Wisconsin",-90.62,44.73,True,8
+2026-12-01,"Columbia, Wisconsin",-89.4,43.46,True,2
+2026-12-01,"Crawford, Wisconsin",-90.94,43.21,True,1
+2026-12-01,"Dunn, Wisconsin",-91.9,44.95,True,7
+2026-12-01,"Eau Claire, Wisconsin",-91.29,44.73,True,4
+2026-12-01,"Grant, Wisconsin",-90.79,42.85,True,2
+2026-12-01,"Green Lake, Wisconsin",-89.07,43.81,True,35
+2026-12-01,"Jackson, Wisconsin",-90.74,44.33,True,45
+2026-12-01,"Jefferson, Wisconsin",-88.77,43.02,True,1
+2026-12-01,"Lafayette, Wisconsin",-90.13,42.66,True,1
+2026-12-01,"Marathon, Wisconsin",-89.77,44.9,True,1
+2026-12-01,"Marquette, Wisconsin",-89.38,43.81,True,19
+2026-12-01,"Monroe, Wisconsin",-90.64,43.94,True,30
+2026-12-01,"Nicholas, Kentucky",-84.02,38.33,True,1
+2026-12-01,"Pepin, Wisconsin",-91.98,44.55,True,4
+2026-12-01,"Portage, Wisconsin",-89.54,44.46,True,2
+2026-12-01,"Price, Wisconsin",-90.36,45.68,True,6
+2026-12-01,"Seneca, New York",-76.78,42.78,True,32
+2026-12-01,"Shawano, Wisconsin",-88.73,44.81,True,11
+2026-12-01,"Steuben, New York",-77.36,42.29,True,1
+2026-12-01,"Taylor, Wisconsin",-90.48,45.21,True,6
+2026-12-01,"Trigg, Kentucky",-87.91,36.82,True,1
+2026-12-01,"Vernon, Wisconsin",-90.79,43.58,True,14
+2026-12-01,"Waupaca, Wisconsin",-88.92,44.46,True,5
+2026-12-01,"Wood, Wisconsin",-90.02,44.47,True,1
+2026-12-02,"Adams, Indiana",-84.94,40.75,True,27
+2026-12-02,"Allen, Indiana",-85.07,41.09,True,31
+2026-12-02,"Ashland, Ohio",-82.28,40.81,True,2
+2026-12-02,"Ashtabula, Ohio",-80.76,41.74,True,8
+2026-12-02,"Berrien, Michigan",-86.52,42.0,True,1
+2026-12-02,"Blair, Pennsylvania",-78.37,40.49,True,3
+2026-12-02,"Centre, Pennsylvania",-77.75,40.97,True,8
+2026-12-02,"Chester, Pennsylvania",-75.75,39.98,True,12
+2026-12-02,"Clinton, Pennsylvania",-77.62,41.22,True,8
+2026-12-02,"Coshocton, Ohio",-81.91,40.3,True,2
+2026-12-02,"Dauphin, Pennsylvania",-76.77,40.39,True,3
+2026-12-02,"Defiance, Ohio",-84.52,41.3,True,1
+2026-12-02,"Dickinson, Kansas",-97.13,38.87,True,5
+2026-12-02,"Franklin, Indiana",-85.06,39.4,True,1
+2026-12-02,"Franklin, Pennsylvania",-77.78,40.0,True,3
+2026-12-02,"Gallia, Ohio",-82.34,38.81,True,20
+2026-12-02,"Geauga, Ohio",-81.2,41.53,True,4
+2026-12-02,"Holmes, Ohio",-81.93,40.56,True,1
+2026-12-02,"Indiana, Pennsylvania",-79.13,40.65,True,3
+2026-12-02,"Jackson, Ohio",-82.62,39.03,True,1
+2026-12-02,"Juniata, Pennsylvania",-77.35,40.48,True,6
+2026-12-02,"LaGrange, Indiana",-85.43,41.64,True,22
+2026-12-02,"Lancaster, Pennsylvania",-76.3,40.02,True,36
+2026-12-02,"Medina, Ohio",-81.93,41.13,True,13
+2026-12-02,"Mercer, Ohio",-84.62,40.54,True,2
+2026-12-02,"Mifflin, Pennsylvania",-77.6,40.61,True,3
+2026-12-02,"Parke, Indiana",-87.21,39.78,True,12
+2026-12-02,"Switzerland, Indiana",-85.0,38.81,True,1
+2026-12-02,"Todd, Kentucky",-87.2,36.86,True,2
+2026-12-02,"Trumbull, Ohio",-80.76,41.32,True,1
+2026-12-02,"Wayne, Indiana",-85.02,39.86,True,4
+2026-12-02,"Wayne, Ohio",-81.89,40.83,True,1
+2026-12-03,"Adair, Missouri",-92.6,40.19,True,1
+2026-12-03,"Berrien, Michigan",-86.52,42.0,True,1
+2026-12-03,"Calhoun, Michigan",-85.0,42.25,True,1
+2026-12-03,"Clearwater, Minnesota",-95.38,47.59,True,1
+2026-12-03,"Crow Wing, Minnesota",-94.08,46.48,True,1
+2026-12-03,"Douglas, Illinois",-88.21,39.77,True,1
+2026-12-03,"Greenville, South Carolina",-82.46,34.84,True,1
+2026-12-03,"HHS District 5, Iowa",-93.46,42.03,False,1
+2026-12-03,"HHS District 7, Iowa",-93.46,42.03,False,9
+2026-12-03,"Hillsdale, Michigan",-84.59,41.88,True,1
+2026-12-03,"Kanabec, Minnesota",-93.29,45.94,True,1
+2026-12-03,"Mille Lacs, Minnesota",-93.62,45.9,True,1
+2026-12-03,"Morrison, Minnesota",-94.21,46.06,True,1
+2026-12-03,"Orleans, Vermont",-72.23,44.78,True,2
+2026-12-03,"Pettis, Missouri",-93.28,38.72,True,1
+2026-12-03,"Ramsey, Minnesota",-93.1,45.01,True,1
+2026-12-03,"Schuyler, Missouri",-92.53,40.47,True,2
+2026-12-03,"St. Joseph, Michigan",-85.54,41.92,True,5
+2026-12-03,"Texas, Missouri",-91.95,37.33,True,1
+2026-12-03,"Todd, Minnesota",-94.9,46.07,True,10
+2026-12-03,"Unknown County, Maryland",-76.68,39.0,False,2
+2026-12-03,"Webster, Missouri",-92.88,37.28,True,3
+2026-12-03,"Winona, Minnesota",-91.68,44.02,True,1
+2026-12-04,"Adams, Indiana",-84.94,40.75,True,5
+2026-12-04,"Allen, Indiana",-85.07,41.09,True,7
+2026-12-04,"Barron, Wisconsin",-91.85,45.42,True,17
+2026-12-04,"Bath, Kentucky",-83.74,38.15,True,2
+2026-12-04,"Blair, Pennsylvania",-78.37,40.49,True,1
+2026-12-04,"Centre, Pennsylvania",-77.75,40.97,True,1
+2026-12-04,"Chester, Pennsylvania",-75.75,39.98,True,1
+2026-12-04,"Chippewa, Wisconsin",-91.29,45.07,True,4
+2026-12-04,"Christian, Kentucky",-87.5,36.9,True,5
+2026-12-04,"Clark, Wisconsin",-90.62,44.73,True,6
+2026-12-04,"Clinton, Pennsylvania",-77.62,41.22,True,1
+2026-12-04,"Columbia, Wisconsin",-89.4,43.46,True,28
+2026-12-04,"Crawford, Wisconsin",-90.94,43.21,True,7
+2026-12-04,"Dauphin, Pennsylvania",-76.77,40.39,True,2
+2026-12-04,"DeKalb, Indiana",-85.0,41.4,True,1
+2026-12-04,"Fountain, Indiana",-87.26,40.16,True,1
+2026-12-04,"Golden Valley, Montana",-109.22,46.4,True,3
+2026-12-04,"Grant, Wisconsin",-90.79,42.85,True,15
+2026-12-04,"Green Lake, Wisconsin",-89.07,43.81,True,6
+2026-12-04,"Indiana, Pennsylvania",-79.13,40.65,True,1
+2026-12-04,"Iowa, Wisconsin",-90.13,43.01,True,1
+2026-12-04,"Jackson, Wisconsin",-90.74,44.33,True,56
+2026-12-04,"Jay, Indiana",-85.01,40.44,True,1
+2026-12-04,"Jefferson, Pennsylvania",-78.96,41.13,True,7
+2026-12-04,"LaGrange, Indiana",-85.43,41.64,True,5
+2026-12-04,"Lafayette, Wisconsin",-90.13,42.66,True,38
+2026-12-04,"Lancaster, Pennsylvania",-76.3,40.02,True,17
+2026-12-04,"Langlade, Wisconsin",-89.03,45.25,True,1
+2026-12-04,"Marathon, Wisconsin",-89.77,44.9,True,1
+2026-12-04,"Marquette, Wisconsin",-89.38,43.81,True,9
+2026-12-04,"Monroe, Wisconsin",-90.64,43.94,True,40
+2026-12-04,"Montour, Pennsylvania",-76.65,41.03,True,1
+2026-12-04,"Nicholas, Kentucky",-84.02,38.33,True,3
+2026-12-04,"Parke, Indiana",-87.21,39.78,True,2
+2026-12-04,"Pepin, Wisconsin",-91.98,44.55,True,1
+2026-12-04,"Shawano, Wisconsin",-88.73,44.81,True,3
+2026-12-04,"St. Croix, Wisconsin",-92.45,45.03,True,8
+2026-12-04,"Switzerland, Indiana",-85.0,38.81,True,1
+2026-12-04,"Taylor, Wisconsin",-90.48,45.21,True,12
+2026-12-04,"Todd, Kentucky",-87.2,36.86,True,5
+2026-12-04,"Trempealeau, Wisconsin",-91.38,44.29,True,1
+2026-12-04,"Trigg, Kentucky",-87.91,36.82,True,2
+2026-12-04,"Vernon, Wisconsin",-90.79,43.58,True,22
+2026-12-04,"Washington, Indiana",-86.08,38.59,True,1
+2026-12-04,"Waupaca, Wisconsin",-88.92,44.46,True,37
+2026-12-04,"Wayne, Indiana",-85.02,39.86,True,2
+2026-12-04,"York, Pennsylvania",-76.69,39.97,True,1
+2026-12-05,"Cattaraugus, New York",-78.68,42.27,True,1
+2026-12-05,"Herkimer, New York",-74.96,43.46,True,1
+2026-12-05,"Jefferson, New York",-75.92,44.04,True,1
+2026-12-05,"Seneca, New York",-76.78,42.78,True,15
+2026-12-05,"Steuben, New York",-77.36,42.29,True,1
+2026-12-05,"Yates, New York",-77.13,42.61,True,2
+2026-12-07,"Adams, Indiana",-84.94,40.75,True,2
+2026-12-07,"Allen, Indiana",-85.07,41.09,True,1
+2026-12-07,"Christian, Kentucky",-87.5,36.9,True,1
+2026-12-07,"Daviess, Indiana",-87.09,38.7,True,2
+2026-12-07,"Fayette, Indiana",-85.17,39.66,True,1
+2026-12-07,"Jay, Indiana",-85.01,40.44,True,2
+2026-12-07,"LaGrange, Indiana",-85.43,41.64,True,5
+2026-12-07,"Logan, Kentucky",-86.84,36.86,True,5
+2026-12-07,"Lycoming, Pennsylvania",-77.02,41.33,True,1
+2026-12-07,"Madison, Indiana",-85.72,40.16,True,1
+2026-12-07,"Unknown County, Georgia",-83.58,32.81,False,1
+2026-12-07,"Weston, Wyoming",-104.57,43.84,True,1
+2026-12-07,"Whitley, Indiana",-85.5,41.15,True,1
+2026-12-08,"Allen, Indiana",-85.07,41.09,True,2
+2026-12-08,"Burnett, Wisconsin",-92.46,45.9,True,1
+2026-12-08,"Chippewa, Wisconsin",-91.29,45.07,True,1
+2026-12-08,"Clark, Wisconsin",-90.62,44.73,True,14
+2026-12-08,"Eau Claire, Wisconsin",-91.29,44.73,True,7
+2026-12-08,"Grant, Wisconsin",-90.79,42.85,True,3
+2026-12-08,"Green Lake, Wisconsin",-89.07,43.81,True,4
+2026-12-08,"Iowa, Wisconsin",-90.13,43.01,True,2
+2026-12-08,"Jackson, Wisconsin",-90.74,44.33,True,12
+2026-12-08,"Lafayette, Wisconsin",-90.13,42.66,True,100
+2026-12-08,"Southwest Region, Virginia",-78.52,37.55,False,1
+2026-12-08,"Trempealeau, Wisconsin",-91.38,44.29,True,5
+2026-12-08,"Vernon, Wisconsin",-90.79,43.58,True,9
+2026-12-08,"Washington, Indiana",-86.08,38.59,True,1
+2026-12-08,"Waushara, Wisconsin",-89.24,44.11,True,1
+2026-12-09,"Adams, Indiana",-84.94,40.75,True,1
+2026-12-09,"Allen, Indiana",-85.07,41.09,True,1
+2026-12-09,"Berks, Pennsylvania",-75.98,40.41,True,1
+2026-12-09,"Blair, Pennsylvania",-78.37,40.49,True,2
+2026-12-09,"Crawford, Pennsylvania",-80.07,41.67,True,2
+2026-12-09,"Dauphin, Pennsylvania",-76.77,40.39,True,2
+2026-12-09,"DeKalb, Indiana",-85.0,41.4,True,1
+2026-12-09,"Jefferson, Pennsylvania",-78.96,41.13,True,1
+2026-12-09,"Lebanon, Pennsylvania",-76.41,40.38,True,1
+2026-12-09,"Mercer, Pennsylvania",-80.26,41.28,True,2
+2026-12-09,"Mifflin, Pennsylvania",-77.6,40.61,True,4
+2026-12-09,"Ripley, Indiana",-85.25,39.11,True,1
+2026-12-09,"Scott, Indiana",-85.73,38.69,True,1
+2026-12-09,"Weston, Wyoming",-104.57,43.84,True,6
+2026-12-10,"Allen, Indiana",-85.07,41.09,True,3
+2026-12-10,"Allen, Ohio",-84.14,40.78,True,1
+2026-12-10,"Ashland, Ohio",-82.28,40.81,True,1
+2026-12-10,"Central Region, Virginia",-78.52,37.55,False,7
+2026-12-10,"Coshocton, Ohio",-81.91,40.3,True,4
+2026-12-10,"Crow Wing, Minnesota",-94.08,46.48,True,5
+2026-12-10,"Defiance, Ohio",-84.52,41.3,True,1
+2026-12-10,"Dickinson, Kansas",-97.13,38.87,True,4
+2026-12-10,"Gallia, Ohio",-82.34,38.81,True,11
+2026-12-10,"Geauga, Ohio",-81.2,41.53,True,4
+2026-12-10,"HHS District 6, Iowa",-93.46,42.03,False,18
+2026-12-10,"Hillsdale, Michigan",-84.59,41.88,True,1
+2026-12-10,"Kittson, Minnesota",-96.81,48.77,True,1
+2026-12-10,"Lewis, Missouri",-91.69,40.1,True,6
+2026-12-10,"Logan, Kentucky",-86.84,36.86,True,23
+2026-12-10,"Macon, Missouri",-92.57,39.82,True,3
+2026-12-10,"Mecosta, Michigan",-85.32,43.64,True,3
+2026-12-10,"Medina, Ohio",-81.93,41.13,True,1
+2026-12-10,"Mercer, Ohio",-84.62,40.54,True,1
+2026-12-10,"Mille Lacs, Minnesota",-93.62,45.9,True,1
+2026-12-10,"Morrison, Minnesota",-94.21,46.06,True,3
+2026-12-10,"Osage, Kansas",-95.73,38.65,True,6
+2026-12-10,"Pike, Ohio",-83.09,39.07,True,1
+2026-12-10,"Putnam, Ohio",-84.14,41.01,True,1
+2026-12-10,"Ramsey, Minnesota",-93.1,45.01,True,2
+2026-12-10,"Saline, Illinois",-88.54,37.75,True,1
+2026-12-10,"St. Joseph, Michigan",-85.54,41.92,True,1
+2026-12-10,"Steuben, Indiana",-85.0,41.64,True,1
+2026-12-10,"Texas, Missouri",-91.95,37.33,True,1
+2026-12-10,"Todd, Minnesota",-94.9,46.07,True,48
+2026-12-10,"Trumbull, Ohio",-80.76,41.32,True,1
+2026-12-10,"Unknown County, Alaska",-142.84,60.38,False,1
+2026-12-10,"Unknown County, Maryland",-76.68,39.0,False,6
+2026-12-10,"Van Wert, Ohio",-84.57,40.84,True,1
+2026-12-10,"Wayne, Ohio",-81.89,40.83,True,7
+2026-12-10,"Williams, Ohio",-84.57,41.57,True,1
+2026-12-10,"Winona, Minnesota",-91.68,44.02,True,3
+2026-12-10,"Wright, Missouri",-92.47,37.27,True,1
+2026-12-11,"Adams, Indiana",-84.94,40.75,True,2
+2026-12-11,"Allen, Indiana",-85.07,41.09,True,3
+2026-12-11,"Armstrong, Pennsylvania",-79.45,40.85,True,2
+2026-12-11,"Barron, Wisconsin",-91.85,45.42,True,4
+2026-12-11,"Bath, Kentucky",-83.74,38.15,True,11
+2026-12-11,"Burnett, Wisconsin",-92.46,45.9,True,1
+2026-12-11,"Centre, Pennsylvania",-77.75,40.97,True,2
+2026-12-11,"Chippewa, Wisconsin",-91.29,45.07,True,4
+2026-12-11,"Clark, Wisconsin",-90.62,44.73,True,23
+2026-12-11,"Clinton, Pennsylvania",-77.62,41.22,True,5
+2026-12-11,"Eau Claire, Wisconsin",-91.29,44.73,True,6
+2026-12-11,"Elkhart, Indiana",-85.86,41.6,True,2
+2026-12-11,"Fayette, Indiana",-85.17,39.66,True,1
+2026-12-11,"Grant, Wisconsin",-90.79,42.85,True,248
+2026-12-11,"Green Lake, Wisconsin",-89.07,43.81,True,2
+2026-12-11,"Indiana, Pennsylvania",-79.13,40.65,True,4
+2026-12-11,"Jackson, Wisconsin",-90.74,44.33,True,2
+2026-12-11,"Juniata, Pennsylvania",-77.35,40.48,True,19
+2026-12-11,"LaGrange, Indiana",-85.43,41.64,True,10
+2026-12-11,"Lafayette, Wisconsin",-90.13,42.66,True,182
+2026-12-11,"Lancaster, Pennsylvania",-76.3,40.02,True,42
+2026-12-11,"Langlade, Wisconsin",-89.03,45.25,True,10
+2026-12-11,"Marathon, Wisconsin",-89.77,44.9,True,3
+2026-12-11,"Marquette, Wisconsin",-89.38,43.81,True,5
+2026-12-11,"Monroe, Wisconsin",-90.64,43.94,True,185
+2026-12-11,"Northumberland, Pennsylvania",-76.66,40.9,True,1
+2026-12-11,"Parke, Indiana",-87.21,39.78,True,14
+2026-12-11,"Pepin, Wisconsin",-91.98,44.55,True,11
+2026-12-11,"Portage, Wisconsin",-89.54,44.46,True,1
+2026-12-11,"Price, Wisconsin",-90.36,45.68,True,4
+2026-12-11,"Shawano, Wisconsin",-88.73,44.81,True,6
+2026-12-11,"Snyder, Pennsylvania",-77.08,40.76,True,2
+2026-12-11,"St. Croix, Wisconsin",-92.45,45.03,True,37
+2026-12-11,"Switzerland, Indiana",-85.0,38.81,True,2
+2026-12-11,"Taylor, Wisconsin",-90.48,45.21,True,6
+2026-12-11,"Washburn, Wisconsin",-91.79,45.9,True,1
+2026-12-11,"Waupaca, Wisconsin",-88.92,44.46,True,24
+2026-12-11,"Wayne, Indiana",-85.02,39.86,True,2
+2026-12-11,"Wood, Wisconsin",-90.02,44.47,True,2
+2026-12-11,"York, Pennsylvania",-76.69,39.97,True,2
+2026-12-12,"Allegany, New York",-78.02,42.26,True,1
+2026-12-12,"Erie, New York",-78.8,42.77,True,2
+2026-12-12,"Montgomery, New York",-74.42,42.91,True,1
+2026-12-12,"Ontario, New York",-77.28,42.81,True,18
+2026-12-12,"Seneca, New York",-76.78,42.78,True,34
+2026-12-12,"Steuben, New York",-77.36,42.29,True,14
+2026-12-12,"Yates, New York",-77.13,42.61,True,13
+2026-12-14,"Adams, Pennsylvania",-77.21,39.89,True,1
+2026-12-14,"Bedford, Pennsylvania",-78.47,40.02,True,1
+2026-12-14,"Clinton, Pennsylvania",-77.62,41.22,True,3
+2026-12-14,"Coshocton, Ohio",-81.91,40.3,True,1
+2026-12-14,"Jefferson, Indiana",-85.44,38.75,True,1
+2026-12-14,"Switzerland, Indiana",-85.0,38.81,True,1
+2026-12-14,"Weston, Wyoming",-104.57,43.84,True,22
+2026-12-14,"Whitley, Indiana",-85.5,41.15,True,1
+2026-12-15,"Allen, Indiana",-85.07,41.09,True,7
+2026-12-15,"Barren, Kentucky",-85.95,36.95,True,1
+2026-12-15,"Central Region, Virginia",-78.52,37.55,False,2
+2026-12-15,"Clark, Wisconsin",-90.62,44.73,True,2
+2026-12-15,"DeKalb, Indiana",-85.0,41.4,True,1
+2026-12-15,"Eastern Region, Virginia",-78.52,37.55,False,1
+2026-12-15,"Eau Claire, Wisconsin",-91.29,44.73,True,5
+2026-12-15,"Elkhart, Indiana",-85.86,41.6,True,3
+2026-12-15,"Golden Valley, Montana",-109.22,46.4,True,1
+2026-12-15,"Green Lake, Wisconsin",-89.07,43.81,True,12
+2026-12-15,"Jackson, Wisconsin",-90.74,44.33,True,11
+2026-12-15,"Marathon, Wisconsin",-89.77,44.9,True,3
+2026-12-15,"Marquette, Wisconsin",-89.38,43.81,True,10
+2026-12-15,"Monroe, Wisconsin",-90.64,43.94,True,179
+2026-12-15,"Northwest Region, Virginia",-78.52,37.55,False,3
+2026-12-15,"Southwest Region, Virginia",-78.52,37.55,False,2
+2026-12-15,"St. Croix, Wisconsin",-92.45,45.03,True,9
+2026-12-15,"Taylor, Wisconsin",-90.48,45.21,True,1
+2026-12-15,"Washburn, Wisconsin",-91.79,45.9,True,1
+2026-12-15,"Waupaca, Wisconsin",-88.92,44.46,True,2
+2026-12-16,"Adams, Indiana",-84.94,40.75,True,10
+2026-12-16,"Centre, Pennsylvania",-77.75,40.97,True,8
+2026-12-16,"Chester, Pennsylvania",-75.75,39.98,True,12
+2026-12-16,"Cumberland, Kentucky",-85.41,36.78,True,3
+2026-12-16,"Indiana, Pennsylvania",-79.13,40.65,True,3
+2026-12-16,"Jay, Indiana",-85.01,40.44,True,3
+2026-12-16,"Juniata, Pennsylvania",-77.35,40.48,True,4
+2026-12-16,"LaGrange, Indiana",-85.43,41.64,True,3
+2026-12-16,"Lancaster, Pennsylvania",-76.3,40.02,True,25
+2026-12-16,"Lycoming, Pennsylvania",-77.02,41.33,True,2
+2026-12-16,"Mifflin, Pennsylvania",-77.6,40.61,True,1
+2026-12-16,"Ohio, Indiana",-85.01,38.97,True,1
+2026-12-16,"Parke, Indiana",-87.21,39.78,True,9
+2026-12-16,"Washington, Indiana",-86.08,38.59,True,6
+2026-12-16,"Wayne, Indiana",-85.02,39.86,True,7
+2026-12-16,"York, Pennsylvania",-76.69,39.97,True,2
+2026-12-17,"Ashtabula, Ohio",-80.76,41.74,True,12
+2026-12-17,"Berrien, Michigan",-86.52,42.0,True,1
+2026-12-17,"Branch, Michigan",-85.06,41.92,True,5
+2026-12-17,"Dakota, Minnesota",-93.03,44.68,True,1
+2026-12-17,"Gallia, Ohio",-82.34,38.81,True,1
+2026-12-17,"Geauga, Ohio",-81.2,41.53,True,1
+2026-12-17,"Greene, Missouri",-93.35,37.26,True,1
+2026-12-17,"Hardin, Ohio",-83.65,40.66,True,1
+2026-12-17,"Harrison, Missouri",-94.0,40.36,True,3
+2026-12-17,"Hillsdale, Michigan",-84.59,41.88,True,2
+2026-12-17,"Holmes, Ohio",-81.93,40.56,True,2
+2026-12-17,"Jasper, Missouri",-94.34,37.21,True,1
+2026-12-17,"Jay, Indiana",-85.01,40.44,True,2
+2026-12-17,"Kanabec, Minnesota",-93.29,45.94,True,3
+2026-12-17,"Lewis, Missouri",-91.69,40.1,True,3
+2026-12-17,"Logan, Ohio",-83.77,40.38,True,1
+2026-12-17,"Macon, Missouri",-92.57,39.82,True,1
+2026-12-17,"Mecosta, Michigan",-85.32,43.64,True,3
+2026-12-17,"Medina, Ohio",-81.93,41.13,True,20
+2026-12-17,"Mercer, Ohio",-84.62,40.54,True,5
+2026-12-17,"Mille Lacs, Minnesota",-93.62,45.9,True,4
+2026-12-17,"Morrison, Minnesota",-94.21,46.06,True,6
+2026-12-17,"Nicholas, Kentucky",-84.02,38.33,True,2
+2026-12-17,"Noble, Ohio",-81.47,39.77,True,1
+2026-12-17,"Parke, Indiana",-87.21,39.78,True,3
+2026-12-17,"Richland, Ohio",-82.53,40.77,True,1
+2026-12-17,"Schuyler, Missouri",-92.53,40.47,True,5
+2026-12-17,"St. Joseph, Michigan",-85.54,41.92,True,12
+2026-12-17,"Todd, Minnesota",-94.9,46.07,True,7
+2026-12-17,"Trumbull, Ohio",-80.76,41.32,True,1
+2026-12-17,"Van Buren, Michigan",-86.06,42.24,True,2
+2026-12-17,"Washington, Indiana",-86.08,38.59,True,1
+2026-12-17,"Wayne, Ohio",-81.89,40.83,True,20
+2026-12-17,"Weston, Wyoming",-104.57,43.84,True,17
+2026-12-17,"Williamson, Illinois",-88.93,37.73,True,1
+2026-12-18,"Adams, Indiana",-84.94,40.75,True,6
+2026-12-18,"Allen, Indiana",-85.07,41.09,True,2
+2026-12-18,"Barron, Wisconsin",-91.85,45.42,True,16
+2026-12-18,"Bath, Kentucky",-83.74,38.15,True,3
+2026-12-18,"Burnett, Wisconsin",-92.46,45.9,True,6
+2026-12-18,"Chester, Pennsylvania",-75.75,39.98,True,1
+2026-12-18,"Chippewa, Wisconsin",-91.29,45.07,True,1
+2026-12-18,"Christian, Kentucky",-87.5,36.9,True,6
+2026-12-18,"Clark, Wisconsin",-90.62,44.73,True,5
+2026-12-18,"Columbia, Wisconsin",-89.4,43.46,True,2
+2026-12-18,"Crawford, Wisconsin",-90.94,43.21,True,1
+2026-12-18,"Dauphin, Pennsylvania",-76.77,40.39,True,1
+2026-12-18,"Eau Claire, Wisconsin",-91.29,44.73,True,8
+2026-12-18,"Elkhart, Indiana",-85.86,41.6,True,1
+2026-12-18,"Green Lake, Wisconsin",-89.07,43.81,True,10
+2026-12-18,"HHS District 7, Iowa",-93.46,42.03,False,1
+2026-12-18,"Jackson, Wisconsin",-90.74,44.33,True,4
+2026-12-18,"Jefferson, Pennsylvania",-78.96,41.13,True,4
+2026-12-18,"Juniata, Pennsylvania",-77.35,40.48,True,1
+2026-12-18,"LaGrange, Indiana",-85.43,41.64,True,7
+2026-12-18,"Lancaster, Pennsylvania",-76.3,40.02,True,9
+2026-12-18,"Logan, Kentucky",-86.84,36.86,True,1
+2026-12-18,"Marathon, Wisconsin",-89.77,44.9,True,3
+2026-12-18,"Marquette, Wisconsin",-89.38,43.81,True,2
+2026-12-18,"Monroe, Wisconsin",-90.64,43.94,True,9
+2026-12-18,"Pepin, Wisconsin",-91.98,44.55,True,11
+2026-12-18,"Richland, Wisconsin",-90.43,43.36,True,1
+2026-12-18,"Shawano, Wisconsin",-88.73,44.81,True,8
+2026-12-18,"St. Croix, Wisconsin",-92.45,45.03,True,2
+2026-12-18,"Switzerland, Indiana",-85.0,38.81,True,5
+2026-12-18,"Taylor, Wisconsin",-90.48,45.21,True,2
+2026-12-18,"Todd, Kentucky",-87.2,36.86,True,1
+2026-12-18,"Vernon, Wisconsin",-90.79,43.58,True,2
+2026-12-18,"Washburn, Wisconsin",-91.79,45.9,True,10
+2026-12-18,"Wayne, Indiana",-85.02,39.86,True,1
+2026-12-18,"Wood, Wisconsin",-90.02,44.47,True,2
+2026-12-19,"Chenango, New York",-75.59,42.47,True,1
+2026-12-19,"Montgomery, New York",-74.42,42.91,True,5
+2026-12-19,"Ontario, New York",-77.28,42.81,True,1
+2026-12-19,"St. Lawrence, New York",-75.19,44.52,True,2
+2026-12-19,"Steuben, New York",-77.36,42.29,True,10
+2026-12-19,"Yates, New York",-77.13,42.61,True,34
+2026-12-21,"Bath, Kentucky",-83.74,38.15,True,3
+2026-12-21,"Carroll, Indiana",-86.57,40.58,True,1
+2026-12-21,"Howard, Indiana",-86.12,40.47,True,4
+2026-12-21,"Jay, Indiana",-85.01,40.44,True,2
+2026-12-21,"Lawrence, Indiana",-86.48,38.84,True,1
+2026-12-21,"Northumberland, Pennsylvania",-76.66,40.9,True,1
+2026-12-22,"Barron, Wisconsin",-91.85,45.42,True,6
+2026-12-22,"Burnett, Wisconsin",-92.46,45.9,True,1
+2026-12-22,"Central Region, Virginia",-78.52,37.55,False,7
+2026-12-22,"Clark, Wisconsin",-90.62,44.73,True,4
+2026-12-22,"DeKalb, Indiana",-85.0,41.4,True,2
+2026-12-22,"Eau Claire, Wisconsin",-91.29,44.73,True,4
+2026-12-22,"Jackson, Wisconsin",-90.74,44.33,True,123
+2026-12-22,"Marathon, Wisconsin",-89.77,44.9,True,1
+2026-12-22,"Marshall, Indiana",-86.26,41.32,True,1
+2026-12-22,"Monroe, Wisconsin",-90.64,43.94,True,13
+2026-12-22,"Parke, Indiana",-87.21,39.78,True,4
+2026-12-22,"Shawano, Wisconsin",-88.73,44.81,True,8
+2026-12-22,"Southwest Region, Virginia",-78.52,37.55,False,1
+2026-12-22,"Vernon, Wisconsin",-90.79,43.58,True,12
+2026-12-22,"Wells, Indiana",-85.26,40.74,True,3
+2026-12-22,"Whitley, Indiana",-85.5,41.15,True,1
+2026-12-22,"Wood, Wisconsin",-90.02,44.47,True,1
+2026-12-23,"Adams, Indiana",-84.94,40.75,True,3
+2026-12-23,"Allen, Indiana",-85.07,41.09,True,17
+2026-12-23,"Big Horn, Wyoming",-107.88,44.58,True,2
+2026-12-23,"Chester, Pennsylvania",-75.75,39.98,True,4
+2026-12-23,"Christian, Kentucky",-87.5,36.9,True,8
+2026-12-23,"Crawford, Pennsylvania",-80.07,41.67,True,1
+2026-12-23,"Dauphin, Pennsylvania",-76.77,40.39,True,1
+2026-12-23,"Elkhart, Indiana",-85.86,41.6,True,1
+2026-12-23,"HHS District 2, Iowa",-93.46,42.03,False,1
+2026-12-23,"HHS District 4, Iowa",-93.46,42.03,False,1
+2026-12-23,"HHS District 5, Iowa",-93.46,42.03,False,1
+2026-12-23,"Huntington, Indiana",-85.49,40.83,True,1
+2026-12-23,"Indiana, Pennsylvania",-79.13,40.65,True,2
+2026-12-23,"Jackson, Illinois",-89.41,37.76,True,1
+2026-12-23,"Juniata, Pennsylvania",-77.35,40.48,True,5
+2026-12-23,"LaGrange, Indiana",-85.43,41.64,True,7
+2026-12-23,"Lancaster, Pennsylvania",-76.3,40.02,True,18
+2026-12-23,"Lebanon, Pennsylvania",-76.41,40.38,True,3
+2026-12-23,"Mercer, Pennsylvania",-80.26,41.28,True,2
+2026-12-23,"Perry, Pennsylvania",-77.29,40.41,True,1
+2026-12-23,"Saline, Illinois",-88.54,37.75,True,1
+2026-12-23,"Snyder, Pennsylvania",-77.08,40.76,True,1
+2026-12-23,"Wayne, Indiana",-85.02,39.86,True,6
+2026-12-23,"Weston, Wyoming",-104.57,43.84,True,4
+2026-12-23,"York, Pennsylvania",-76.69,39.97,True,2
+2026-12-24,"Aitkin, Minnesota",-93.43,46.59,True,12
+2026-12-24,"Antrim, Michigan",-85.14,45.01,True,1
+2026-12-24,"Branch, Michigan",-85.06,41.92,True,1
+2026-12-24,"Calhoun, Michigan",-85.0,42.25,True,2
+2026-12-24,"King, Washington",-121.79,47.43,True,4
+2026-12-24,"Lenawee, Michigan",-84.06,41.89,True,1
+2026-12-24,"Lewis, Missouri",-91.69,40.1,True,6
+2026-12-24,"Macon, Missouri",-92.57,39.82,True,1
+2026-12-24,"Mecosta, Michigan",-85.32,43.64,True,2
+2026-12-24,"Mille Lacs, Minnesota",-93.62,45.9,True,5
+2026-12-24,"Morrison, Minnesota",-94.21,46.06,True,5
+2026-12-24,"Newaygo, Michigan",-85.8,43.55,True,1
+2026-12-24,"Nicholas, Kentucky",-84.02,38.33,True,1
+2026-12-24,"St. Joseph, Michigan",-85.54,41.92,True,13
+2026-12-24,"Texas, Missouri",-91.95,37.33,True,1
+2026-12-24,"Todd, Minnesota",-94.9,46.07,True,57
+2026-12-24,"Van Buren, Michigan",-86.06,42.24,True,4
+2026-12-24,"Webster, Missouri",-92.88,37.28,True,6
+2026-12-25,"Ashtabula, Ohio",-80.76,41.74,True,6
+2026-12-25,"Coshocton, Ohio",-81.91,40.3,True,1
+2026-12-25,"Gallia, Ohio",-82.34,38.81,True,8
+2026-12-25,"Geauga, Ohio",-81.2,41.53,True,2
+2026-12-25,"Hardin, Ohio",-83.65,40.66,True,7
+2026-12-25,"Holmes, Ohio",-81.93,40.56,True,2
+2026-12-25,"Knox, Ohio",-82.47,40.4,True,2
+2026-12-25,"Medina, Ohio",-81.93,41.13,True,1
+2026-12-25,"Mercer, Ohio",-84.62,40.54,True,3
+2026-12-25,"Trumbull, Ohio",-80.76,41.32,True,1
+2026-12-25,"Tuscarawas, Ohio",-81.49,40.43,True,1
+2026-12-25,"Van Wert, Ohio",-84.57,40.84,True,1
+2026-12-25,"Wayne, Ohio",-81.89,40.83,True,33

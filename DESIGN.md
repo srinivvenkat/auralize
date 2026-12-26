@@ -1,6 +1,6 @@
 # Auralize: design
 
-Auralize turns an Altair chart into a short stereo soundscape that a speaker can play in a talk. This document sets out the design and the reason for each choice. Four worked examples implement it.
+Auralize turns an Altair chart into a short stereo soundscape that a speaker can play in a talk. The subject is epidemiology, mobility and public health. This document sets out the design and the reason for each choice. Four worked scenes implement it, and two classic datasets remain as teaching demos.
 
 ## The design in brief
 
@@ -55,56 +55,60 @@ This is what separates a soundscape from a string of beeps. It also limits load:
 | **Time** | The variable the audience scans, usually x | Sound is ordered in time, so this is its strongest axis | 7 to 12 s for a phrase, under 50 s for a scene |
 | **Pitch** | The main quantity | The most used channel across 179 publications [6], and rated the most intuitive by blind and low-vision participants [7] | Linear in semitones, 2 to 3 octaves, higher value is higher |
 | **Loudness** | A second quantity that means *amount* or *force* | Natural for magnitude, but rooms, seats and speakers distort it | Linear in dB. 10 dB per step is heard as roughly twice as loud |
-| **Rhythm and density** | Counts and event times | Many events fuse into a texture, which gives an overview | Never quantised to a beat |
+| **Density** | Counts, above all counts of people | A count is mapped to a count, so there is no scale to learn. Repeated tapping was more accurate than pitch for quantities [7] | One tap is always the same number of cases, within a scene |
+| **Rhythm** | Cycles and event times | A weekly or yearly cycle is already a beat, and the ear notices when a beat breaks | Never quantised or evened out |
 | **Timbre: voice** | Categories | Second most intuitive for categories, among the weakest for quantities [7] | At most three voices |
 | **Timbre: brightness** | A quantity, as backup | Reads as warm/cold or near/far | Never the only carrier of a key message |
 | **Pan** | Left-right position | Matches the chart and the map | Never the only carrier, because off-centre seats lose it |
 
-**Polarity.** Higher pitch for a higher value is the default. It should be reconsidered for each variable: listeners mostly agreed for temperature, but split almost evenly for size [8]. That is why larger earthquakes are *lower*, as large things tend to sound, with loudness carrying the main message.
+**Polarity.** Higher pitch for a higher value is the default. It should be reconsidered for each variable: listeners mostly agreed for temperature, but split almost evenly for size [8].
 
-**Interaction between channels.** Pitch and loudness bias each other, and changing both can distort the data people hear [9]. Each note is therefore levelled with a standard frequency weighting before its data-driven loudness is applied. In tests, moving pitch and pan across their ranges changes the measured level by less than 0.5 dB. This is an approximation of hearing, not a full model of it.
+**Interaction between channels.** Pitch and loudness bias each other, and changing both can distort the data people hear [9]. Each note is therefore levelled with a standard frequency weighting before its data-driven loudness is applied. In tests, moving pitch, pan and brightness across their ranges changes the measured level by less than 0.5 dB. This is an approximation of hearing, not a full model of it.
 
-**Redundancy.** The brief advises one cue per magnitude, to avoid doubling a signal by accident. I agree about accidents, but I double on purpose where one cue may fail in a room. Pan always repeats something else, and magnitude is loudness, pitch and length together.
+**Redundancy.** The brief advises one cue per magnitude, to avoid doubling a signal by accident. I agree about accidents, but I double on purpose where one cue may fail in a room. Pan always repeats something the chart or another channel also shows.
 
 ## Choices that apply to every scene
 
 - **No snapping to a musical scale.** Snapping to a pentatonic scale can move a note by 1.5 semitones, which is half a unit of y in Anscombe's quartet. It would sound sweeter and be wrong. Pleasantness comes from the voices, the room and the bed.
 - **No compressor or limiter.** Either would rewrite the loudness channel. Each scene gets a single gain.
-- **Familiar sounds where the subject has one.** Rain sounds like rain, so there is no code to learn.
-- **Reverb and the stereo spread of raindrops are decoration.** They create immersion and carry no data. They are the same for every value.
+- **No sirens, coughs or heartbeats.** These are people's illnesses. A plain dry tap per case is enough, and it leaves the feeling to the listener.
+- **Reverb is decoration.** It creates the sense of a room and is the same for every value.
 - **The chart appears as it sounds.** The audience's eye and ear get the same item at the same moment, and nobody reads ahead.
-- **Ask, listen, then tell.** Each scene opens with a question and a listening cue. The takeaway appears only at the end.
+- **Ask, listen, then tell.** Each scene opens with a question and a cue for what to listen for. The takeaway appears only at the end.
 - **A sound key replaces the legend.** Buttons play reference values. Layers can be muted, so a speaker can build the scene up one layer at a time.
 
 ## The four scenes
 
-Each one is built to exercise different channels.
+### 1. The measles vaccine: density over 75 years
+*What did the measles vaccine sound like?*
 
-### 1. Anscombe's quartet: pitch against a reference
-*Four datasets share one summary. Do they share a shape?*
+The chart is the well-known Project Tycho heat map: reported measles by state and year, 1928 to 2002. One tap is 25 reported cases per 100,000 people in a state, at half a second per year, with western states on the left and eastern on the right. A bell marks 1963.
 
-The drone glides along the fitted regression line, and it is the same drone four times because the four fits agree. The points are notes. A note on the line melts into the drone, and a note off the line stands clear. **You hear the summary and the residuals at once**, which is the point of the quartet.
+**Nothing is rescaled between eras**, and that is the whole design. The roar before the vaccine and the near-silence after it come from one rule. A log scale would suit a chart, but it would fill the quiet years with sound.
 
-Points sharing an x are strummed 30 ms apart, so dataset IV is a cluster, then silence, then one far note.
+Taps are counted on each state's running total, so small years carry over instead of being rounded away. State-years with under 10 weeks of reports are left blank, because scaling them to a full year invents outbreaks.
 
-### 2. Seattle weather: texture and timbre
-*When does it actually rain in Seattle?*
+### 2. The return of measles: one tap per person
+*What does losing measles elimination sound like?*
 
-Rain is one drop per millimetre, scattered within its day, at 10 s per year. That is a unit chart in sound. Temperature is a drone that gets higher and brighter with warmth, and wind is wind. A bell marks each new year. Temperature and wind use a 14-day mean, on the chart as well as in the sound, because a day lasts only 27 ms.
+This picks up where the first scene falls silent. Every confirmed case since January 2025 is one tap, placed by longitude, at 0.4 s per week. Circles grow on the map as cases are reported. The sound starts near the centre in Texas, moves left to Utah and right to South Carolina, then settles over Pennsylvania and Wisconsin and thickens. A low gong marks 17 November 2026, when elimination status was lost.
 
-### 3. A week of earthquakes: rhythm, loudness and pan
-*What does a week of earthquakes sound like?*
+The two measles scenes use different units, 25 per 100,000 and one person. **They must not be compared by loudness.** The page states the unit each time.
 
-A day lasts 6 s and nothing is moved, so the rhythm is the data. Each unit of magnitude adds 10 dB. The physical difference is about 32 times the energy, or 15 dB, which would bury the small events in a real room. Depth muffles the sound, and longitude is pan on a Pacific-centred map.
+### 3. Flu seasons: melody against a baseline
+*Flu comes every winter. Does it come the same way?*
 
-The Hualien sequence has its own voice, matching its colour. It bursts two days before the magnitude 6.4 and again after it. The set is limited to M4.5 and above because small earthquakes are only recorded where instruments are dense. 17 people died in this earthquake, so the scene avoids musical flourishes and the credit says so.
+This uses the structure of the Anscombe demo, which worked best on a first listen. The drone is the median season, identical each time. The notes are the actual season, one per week. An early season climbs before the drone does, and 2020-21 stays on the floor while the drone rises without it. The same structure would fit a forecast against what happened.
 
-### 4. Barley yields: contour and voice
-*Six sites, ten varieties, two harvests. Which site is the odd one out?*
+### 4. Virginia stays home: a rhythm that breaks
+*What happened to the weekend in Virginia?*
 
-Each variety is a pair of notes: 1931 plucked on the left, 1932 glass on the right. Falling or rising is easier to judge than two separate levels. Five sites fall in 48 of 50 pairs, and Morris rises in all 10. The held tone is the site's 1931 average. Sites are ordered by change, so Morris comes last.
+One note per day from January to June 2020, with pitch as the share of phones that stayed home all day. Weekdays are wooden, weekends are glass. In January the share is 5 points higher at weekends, so the week has an audible beat. By May the gap is zero and the beat is gone. The held tone is an ordinary weekday, and soft taps are COVID-19 cases.
 
-**Compared with the brief's list.** Anscombe stays. Seattle covers trend plus season, which was the job of Mauna Loa CO₂. Barley covers grouped comparison, which was the job of Palmer Penguins. Earthquakes were added because nothing on the list tested rhythm or real spatial position. Gapminder is the best next scene, and the hardest: dozens of countries moving at once needs a rule for choosing whom to follow.
+The rise in staying home starts in mid-March, before the order of 30 March. The scene lets people hear that order of events and does not claim a cause.
+
+### The demos
+Anscombe's quartet and barley yields live in `demos/`. They introduce the method to an audience that knows neither the data nor sonification. Barley now plays at about half its first speed, so that each rise or fall can be heard.
 
 ## Why render in Python
 
@@ -128,24 +132,32 @@ sound.save("trend.wav")
 
 | Check | Result |
 |---|---|
-| Anscombe x and y decoded from isolated notes | Within 0.05 units |
-| y decoded from the finished mix, datasets I to III | Median error 0.007 units, worst 0.13 |
-| One magnitude step at 5, 50 and 600 km depth, both voices | 10 dB, within 0.5 dB |
-| Raindrops against millimetres, each year | Within 2% |
-| Every revealed mark has an onset, in all four scenes | Pass |
+| Vaccine taps against reported rates, in four eras | Within one tap per state |
+| Resurgence taps against confirmed cases, every week | Exact |
+| Flu percentages decoded from the finished mix | 130 of 132 weeks within about 1 percentage point, median error 0.03 |
+| Virginia daily values decoded from the finished mix | All 182 days within about 1 percentage point |
+| Each takeaway about flu and Virginia, and the vaccine-era fall | Computed from the data in the tests |
+| Every revealed mark matches its data, in all scenes | Pass |
 | Clipping | None |
 
-These show that the data is *in* the sound. They do not show that people hear it, or that it is pleasant. **No one has listened to these pieces yet: they were tuned by measurement, not by ear.** Expect to adjust voices and levels after a first listen.
+These show that the data is *in* the sound. They do not show that people hear it. Srini listened to the first set of scenes, and that feedback chose this one. **No one has listened to these four yet.**
 
-**The test that matters next:** play each scene to 5 to 8 people with the chart hidden (press L). For Anscombe, ask them to match each phrase to one of four scatterplots. Guessing gets one in four right. If most people do not clearly beat that, the mapping is wrong, whatever the measurements say.
+**The test that matters next:** play each scene to 5 to 8 people with the chart hidden (press L). For flu, ask them to match each season to one of four curves. Guessing gets one in four right. If most people do not clearly beat that, the mapping is wrong, whatever the measurements say.
+
+## Limits of the data
+
+- **Vaccine.** Reported cases, not infections. Reporting was far from complete before the vaccine, so the early roar is an undercount.
+- **Resurgence.** Dated by report, not by rash onset, and later than onset by an unknown amount. Weekly batches make the rhythm inside a week meaningless. Its total is higher than CDC's 2025 and 2026 counts together (11,499 as of 17 December 2026). About 8% of cases have no exact county and sit at the centre of their state.
+- **Flu.** Share of tests positive, which depends on who gets tested. The typical season includes the four seasons shown.
+- **Virginia.** SafeGraph phones are a sample of people, not all of them.
 
 ## Next steps, in order
 
 1. Listen on real speakers and adjust.
 2. Run the matching test above.
-3. Add Gapminder.
+3. Forecasts: hub quantiles as a drone that widens with uncertainty, with the observed season as notes.
 4. Export video, so that chart and sound drop into PowerPoint or Keynote together.
-5. Add styles (clear, warm, bright), as the brief suggests, with one rule: **a style may only change channels the scene is not using for data.** A "bright" style would corrupt Seattle, where brightness is temperature.
+5. Weekly Project Tycho data, which would let the yearly epidemics before 1963 be heard as a rhythm.
 
 ## Sources
 
@@ -155,8 +167,10 @@ These show that the data is *in* the sound. They do not show that people hear it
 4. Schafer (1977), summarised in [Soundscape](https://en.wikipedia.org/wiki/Soundscape). Secondary source.
 5. [Sonification of reference markers for auditory graphs](https://peerj.com/articles/cs-51) (2016). The study used reference tones, not clicks, with 60 sighted participants.
 6. Dubus and Bresin (2013). [A Systematic Review of Mapping Strategies for the Sonification of Physical Quantities](https://pmc.ncbi.nlm.nih.gov/articles/PMC3866150/). It also finds that few mappings are ever properly evaluated.
-7. Wang, Jung and Kim (2022). [Seeing Through Sounds](https://pages.cs.wisc.edu/~yeaseulkim/assets/papers/2022_auditory_mapping.pdf). 20 participants. Repeated tapping was *more accurate* than pitch, which supports using counts for rain.
+7. Wang, Jung and Kim (2022). [Seeing Through Sounds](https://pages.cs.wisc.edu/~yeaseulkim/assets/papers/2022_auditory_mapping.pdf). 20 participants. Repeated tapping was more accurate than pitch for quantities. It was tested at small counts, not as a dense texture.
 8. Walker et al. [Universal Design of Auditory Graphs](https://wirelessrerc.gatech.edu/sites/default/files/publications/walker_et_al_-_a_comparison_of_sonification_mappings.pdf). Sighted listeners: temperature 11 to 6 for higher pitch, size 9 to 10.
 9. Neuhoff, Kramer and Wayand (2000). [Sonification and the interaction of perceptual dimensions](https://repository.gatech.edu/entities/publication/b42c37f0-ff76-47b9-833e-24b977198d26). I read the abstract only.
 
-Statements without a number are design judgement or general audio practice. Earthquake facts come from the USGS catalogue in vega-datasets and [this summary](https://en.wikipedia.org/wiki/2018_Hualien_earthquake).
+Statements without a number are design judgement or general audio practice.
+
+**Data:** [Project Tycho](https://www.tycho.pitt.edu/) measles by state and year, from the copy in the dslabs R package. [JHU Measles Tracking Team Data](https://github.com/CSSEGISandData/measles_data), CC BY 4.0. [CDC measles counts and elimination status](https://www.cdc.gov/measles/data-research/index.html). CDC flu laboratory data, SafeGraph mobility and JHU COVID-19 cases, from the [Delphi Epidata API](https://api.delphi.cmu.edu/). State outlines from [vega-datasets](https://github.com/vega/vega-datasets).

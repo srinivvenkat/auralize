@@ -1,10 +1,12 @@
 # auralize
 
-Data-driven soundscapes from Altair charts, for presentations. See [DESIGN.md](DESIGN.md) for the design and its justification.
+Data-driven soundscapes of epidemics, mobility and public health, from Altair charts, for presentations. See [DESIGN.md](DESIGN.md) for the design and its justification.
 
 ```sh
 pip install -e ".[dev]"
 python -m examples.build     # writes dist/auralize.html and one WAV per scene
+python -m demos.build        # writes dist/demos.html (Anscombe, barley)
+python -m examples.prepare_data  # refreshes the data, including weekly measles updates
 python -m pytest             # decodes the data back out of the audio
 ```
 
@@ -26,6 +28,7 @@ sound.save("groups.wav")
 | `auralize/soundscape.py` | Layers and rendering |
 | `auralize/chart.py` | Default soundscape from an Altair chart |
 | `auralize/page.py`, `player.html` | The presentation page |
-| `examples/` | Anscombe, Seattle weather, earthquakes, barley |
+| `examples/` | Measles vaccine, measles resurgence, flu seasons, Virginia mobility |
+| `demos/` | Anscombe's quartet and barley yields |
 
-Earthquake data is from the USGS via [vega-datasets](https://github.com/vega/vega-datasets), as is the world map. The other datasets load from the `vega_datasets` package.
+Data sources and their limits are listed in [DESIGN.md](DESIGN.md).

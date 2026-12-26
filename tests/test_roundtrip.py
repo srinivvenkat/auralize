@@ -12,7 +12,8 @@ import pytest
 import auralize as au
 from auralize import synth
 from auralize.synth import SR
-from examples import anscombe, barley, quakes, seattle
+from demos import anscombe, barley
+from examples import flu, resurgence, vaccine, virginia
 
 
 @pytest.fixture(scope="module")
@@ -55,28 +56,57 @@ def test_anscombe_values_can_be_read_back(solo):
     assert np.abs(x - df.x).max() < 0.05
 
 
-def test_magnitude_is_loudness_whatever_the_depth(solo):
-    """A step of one magnitude must be 10 dB for shallow and deep quakes alike."""
-    df = pd.DataFrame([dict(magnitude=m, depth_km=d, east=180.0, sequence=s)
-                       for s in (quakes.ELSEWHERE, quakes.HUALIEN) for d in (5, 50, 600) for m in (4.5, 5.5, 6.5)])
-    enc = pd.DataFrame(quakes.encode(df))
-    heard = np.array([heard_level(solo(**row)) for row in enc.to_dict("records")])
-    assert np.abs(heard - (df.magnitude - 6.5) * 10).max() < 0.5
-
-
 @pytest.mark.parametrize("voice", sorted(synth.VOICES))
-def test_pitch_and_pan_do_not_change_loudness(solo, voice):
-    levels = [heard_level(solo(pitch=p, pan=q, voice=voice)) for p in (45, 57, 69, 81) for q in (-0.9, 0, 0.9)]
+def test_only_the_loudness_channel_changes_loudness(solo, voice):
+    levels = [heard_level(solo(pitch=p, pan=q, bright=b, voice=voice))
+              for p in (45, 57, 69, 81) for q, b in ((-0.9, 1), (0, 0.5), (0.9, 0.2))]
     assert np.ptp(levels) < 0.5
+    step = heard_level(solo(pitch=57, voice=voice, loudness=-10)) - heard_level(solo(pitch=57, voice=voice))
+    assert abs(step + 10) < 0.5
 
 
-def test_one_drop_per_millimetre():
-    df = seattle.load()
-    drops = seattle.drop_times(df, np.random.default_rng(0))
-    year = np.digitize(drops, [df["at"][df.date.dt.year == y].iloc[0] for y in range(2012, 2016)]) + 2011
-    heard = pd.Series(year).value_counts().sort_index()
-    fell = df.precipitation.groupby(df.date.dt.year).sum()
-    assert (np.abs(heard - fell) / fell).max() < 0.02
+def test_vaccine_taps_follow_the_reported_rate():
+    df = vaccine.load()
+    at, _ = vaccine.tap_times(df, np.random.default_rng(0))
+    years = np.floor((at - vaccine.LEAD) / vaccine.YEAR).astype(int) + vaccine.YEARS[0]
+    for first, last in ((1928, 1945), (1946, 1962), (1963, 1967), (1968, 2002)):
+        taps = ((years >= first) & (years <= last)).sum() * vaccine.RATE_PER_TAP
+        rate = df.rate[df.year.between(first, last)].sum()
+        assert abs(taps - rate) < 51 * vaccine.RATE_PER_TAP  # at most one tap per state
+    # The takeaway: within five years, the typical state is down by more than 95%.
+    typical = df.groupby("year").rate.median()
+    assert typical[1968] < 0.05 * typical.loc[1953:1962].mean()
+
+
+def test_resurgence_is_one_tap_per_person():
+    df = resurgence.load()
+    at, side = resurgence.tap_times(df, np.random.default_rng(0))
+    assert len(at) == len(side) == df.cases.sum()
+    week = np.floor((at - resurgence.LEAD) / resurgence.WEEK + 1e-9).astype(int)
+    expected = df.groupby((df.week - resurgence.START).dt.days // 7).cases.sum()
+    assert pd.Series(week).value_counts().sort_index().tolist() == expected.tolist()
+    steps = resurgence.growth(df, resurgence.places(df))
+    assert all(s[-1][1] == 1 for s in steps)
+
+
+def test_flu_takeaway():
+    df = flu.load()
+    peak = df.loc[df.groupby("season").percent_positive.idxmax()].set_index("season")
+    typical = flu.typical(df)
+    assert peak.percent_positive[2020] < 1
+    assert peak.epiweek[2022] == 202249 and peak.week[2022] < typical.idxmax() - 4
+    assert peak.epiweek[2025] == 202552 and peak.percent_positive[2025] > typical.max()
+
+
+def test_virginia_weekend_disappears():
+    df = virginia.load()
+    gap = {}
+    for month, g in df.groupby(df.date.dt.month):
+        gap[month] = g.home[g.day == "Weekend"].mean() - g.home[g.day == "Weekday"].mean()
+    assert gap[1] > 0.05 and gap[2] > 0.035
+    assert abs(gap[5]) < 0.01 and abs(gap[6]) < 0.01
+    fortnight = df.home[df.date.between("2020-03-16", "2020-03-29")].mean()
+    assert fortnight > virginia.normal(df) + 0.08  # the rise came before the order
 
 
 def test_barley_direction_of_change():
@@ -84,17 +114,6 @@ def test_barley_direction_of_change():
     rises = (wide.y1932 > wide.y1931).groupby(wide.site).sum()
     assert rises["Morris"] == 10
     assert rises.drop("Morris").sum() == 2
-
-
-def test_hualien_bursts():
-    """The takeaway: bursts about two days before the M6.4 and again after it."""
-    h = quakes.load().query("sequence == 'Hualien, Taiwan'")
-    main = h.loc[h.magnitude.idxmax()]
-    assert main.magnitude == 6.4
-    hours = (h.time - main.time) / pd.Timedelta(hours=1)
-    assert len(h) == 20
-    assert ((hours > -51) & (hours < -46)).sum() == 7
-    assert ((hours > 0) & (hours < 8)).sum() == 8
 
 
 def test_from_chart_follows_the_encodings():
@@ -121,7 +140,7 @@ def test_from_chart_refuses_what_it_cannot_translate():
         au.scale([11], (0, 10), (0, 1))
 
 
-@pytest.mark.parametrize("module", [anscombe, seattle, quakes, barley])
+@pytest.mark.parametrize("module", [anscombe, barley, flu, resurgence, vaccine, virginia])
 def test_marks_match_onsets_and_mix_is_clean(module):
     """Every mark on the chart has a sound, in the same order, and nothing clips."""
     import re
@@ -130,7 +149,7 @@ def test_marks_match_onsets_and_mix_is_clean(module):
 
     scene = module.build()
     svg = vlc.vegalite_to_svg(scene.chart.to_dict())
-    for mark, onsets in scene.reveals.items():
+    for mark, onsets in {**scene.reveals, **scene.growth}.items():
         groups = re.findall(rf'<g class="mark-\w+ role-mark {mark}\w*_marks"[^>]*>(.*?)</g>', svg, re.S)
         assert sum(len(re.findall(r"<(?:path|line)\b", g)) for g in groups) == len(onsets)
     mix = sum(scene.sound.stems().values())
@@ -138,11 +157,9 @@ def test_marks_match_onsets_and_mix_is_clean(module):
     assert {n for n, _, _ in scene.layers} == {layer.name for layer in scene.sound.layers}
 
 
-def test_anscombe_shape_survives_the_finished_mix():
-    """Decode pitch from the final mix, with drone, ruler, room and neighbouring notes in the way."""
-    df = anscombe.load()
-    df = df[df.phrase < 3]  # dataset IV is a strummed cluster, not a melody
-    mix = sum(anscombe.build().sound.stems().values()).sum(axis=1)
+def decode(mix, onsets, domain):
+    """Pitch of each onset in a finished mix, read back into data units."""
+    mix = mix.sum(axis=1)
     size, n = int(0.16 * SR), 1 << 16
     f = np.fft.rfftfreq(n, 1 / SR)
     midi = 69 + 12 * np.log2(np.maximum(f, 1) / 440)
@@ -153,11 +170,32 @@ def test_anscombe_shape_survives_the_finished_mix():
         return np.abs(np.fft.rfft(mix[i : i + size] * np.hanning(size), n))
 
     heard = []
-    for at in df["at"]:
-        new = spectrum(at + 0.01) - spectrum(at - 0.17)  # what this onset added
+    for at in onsets:
+        # Discount what was already ringing, but only by half: a repeated note must not cancel itself.
+        new = spectrum(at + 0.01) - 0.5 * spectrum(at - 0.17)
         heard.append(midi[band][new[band].argmax()])
-    y = au.scale(heard, [au.midi(p) for p in anscombe.PITCH], anscombe.Y, clamp=True)
+    return au.scale(heard, [au.midi("A2"), au.midi("A5")], domain, clamp=True)
+
+
+def test_anscombe_shape_survives_the_finished_mix():
+    """Drone, ruler, room and neighbouring notes are all in the way."""
+    df = anscombe.load()
+    df = df[df.phrase < 3]  # dataset IV is a strummed cluster, not a melody
+    y = decode(sum(anscombe.build().sound.stems().values()), df["at"], anscombe.Y)
     error = np.abs(y - df.y)
-    print(f"median error {error.median():.3f}, max {error.max():.3f} (y units)")
-    assert error.median() < 0.1
-    assert error.max() < 0.4
+    print("anscombe median", error.median(), "max", error.max())
+    assert error.median() < 0.1 and error.max() < 0.4
+
+
+@pytest.mark.parametrize("module, name, domain, tolerance", [
+    (flu, "this season", flu.PERCENT, 1.0), (virginia, "staying home", virginia.HOME, 0.01)])
+def test_epidemic_curves_survive_the_finished_mix(module, name, domain, tolerance):
+    """At four notes a second, most weeks or days must still decode, and the curve must correlate."""
+    sound = module.build().sound
+    p = next(layer.params for layer in sound.layers if layer.name == name)
+    truth = au.scale(p["pitch"], [au.midi("A2"), au.midi("A5")], domain)
+    heard = decode(sum(sound.stems().values()), p["at"], domain)
+    error = np.abs(heard - truth)
+    print(name, "median", np.median(error), "p90", np.quantile(error, 0.9), "misses", (error > 0.03 * (domain[1] - domain[0])).sum(), "of", len(error), "r", np.corrcoef(heard, truth)[0, 1])
+    assert np.median(error) < tolerance
+    assert np.corrcoef(heard, truth)[0, 1] > 0.9
