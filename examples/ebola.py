@@ -148,12 +148,12 @@ class drc:
 
 
 class pace:
-    """Three epidemics from their first confirmed case."""
+    """Three epidemics from their first confirmed case, each one unbroken climbing tone."""
 
-    WEEKS, STEP = 52, 0.72
-    CASES, PITCH = (50, 20000), ("A2", "A5")
-    EPIDEMICS = {"west_africa": ("West Africa 2014", "mallet", -0.8, BLUE), "kivu_2018": ("Kivu and Ituri 2018", "pluck", 0.0, AQUA),
-                 "drc_2026": ("DRC 2026", "glass", 0.8, ORANGE)}
+    WEEKS, STEP = 52, 0.62
+    CASES, PITCH, LINE = (50, 20000), ("A2", "A5"), 10000
+    EPIDEMICS = {"west_africa": ("West Africa 2014", "strings", -0.8, BLUE), "kivu_2018": ("Kivu and Ituri 2018", "clarinet", 0.0, AQUA),
+                 "drc_2026": ("DRC 2026", "flute", 0.8, ORANGE)}
 
     @classmethod
     def load(cls):
@@ -165,47 +165,59 @@ class pace:
         return au.scale(np.log10(cases), np.log10(cls.CASES), cls.PITCH)
 
     @classmethod
+    def crossings(cls, df):
+        """When each epidemic passed 10,000, in weeks, read off the same lines that are drawn and heard."""
+        return {k: float(np.interp(np.log10(cls.LINE), np.log10(g.cases), g.week))
+                for k, g in df.groupby("epidemic") if g.cases.max() >= cls.LINE}
+
+    @classmethod
     def build(cls):
         df = cls.load()
-        slot = dict(zip(cls.EPIDEMICS, (0, 1 / 3, 2 / 3)))
-        df["at"] = LEAD + (df.week + df.epidemic.map(slot)) * cls.STEP
+        df["at"] = LEAD + df.week * cls.STEP
         df["name"] = df.epidemic.map({k: v[0] for k, v in cls.EPIDEMICS.items()})
         names, colors = [v[0] for v in cls.EPIDEMICS.values()], [v[3] for v in cls.EPIDEMICS.values()]
-        x = alt.X("week:Q", title="Weeks since the first confirmed case", scale=alt.Scale(domain=(0, cls.WEEKS + 1), nice=False))
+        x = alt.X("week:Q", title="Weeks since the first confirmed case", scale=alt.Scale(domain=(0, cls.WEEKS), nice=False),
+                  axis=alt.Axis(tickCount=12))
         y = alt.Y("cases:Q", title="People confirmed so far (each step is ten times more)", axis=alt.Axis(values=[100, 1000, 10000], format=","),
                   scale=alt.Scale(type="log", domain=cls.CASES, nice=False))
-        color = alt.Color("name:N", scale=alt.Scale(domain=names, range=colors), legend=alt.Legend(title=None))
-        layers = [alt.Chart(df[df.epidemic == k], name=k).mark_circle(size=110, opacity=1, stroke="#191919", strokeWidth=1).encode(x=x, y=y, color=color)
-                  for k in cls.EPIDEMICS]
-        rule = alt.Chart(pd.DataFrame({"cases": [10000]})).mark_rule(color=MUTED, strokeDash=[6, 4], strokeWidth=1.5).encode(y=y)
-        chart = themed(alt.layer(rule, *layers).properties(width=1000, height=440))
-        end = LEAD + (cls.WEEKS + 1) * cls.STEP
-        sound = au.Soundscape(end + 1.8)
-        for k, (name, voice, pan, _) in cls.EPIDEMICS.items():
+        color = alt.Color("name:N", scale=alt.Scale(domain=names, range=colors), legend=alt.Legend(title=None, symbolType="stroke", symbolStrokeWidth=4))
+        lines = alt.Chart(df).mark_line(strokeWidth=4, strokeCap="round", strokeJoin="round").encode(x=x, y=y, color=color)
+        crossed = cls.crossings(df)
+        meet = pd.DataFrame({"week": crossed.values(), "cases": cls.LINE, "name": [cls.EPIDEMICS[k][0] for k in crossed]})
+        rule = alt.Chart(pd.DataFrame({"cases": [cls.LINE]})).mark_rule(color=MUTED, strokeDash=[6, 4], strokeWidth=1.5).encode(y=y)
+        points = alt.Chart(meet, name="crossings").mark_circle(size=170, opacity=1, stroke="#efefef", strokeWidth=2).encode(x=x, y=y, color=color)
+        chart = themed(alt.layer(rule, lines, points).properties(width=1000, height=440))
+        end = LEAD + cls.WEEKS * cls.STEP
+        rings = LEAD + np.array(list(crossed.values())) * cls.STEP
+        sound = au.Soundscape(end + 2.0, wet=0.15)
+        for k, (name, instrument, pan, _) in cls.EPIDEMICS.items():
             g = df[df.epidemic == k]
-            sound.notes(name, g["at"], cls.pitch(g.cases), voice=voice, pan=pan, length=0.7)
-        sound.drone("10,000 people", [LEAD, end], [cls.pitch(10000)] * 2, db=-13)
+            sound.glide(name, g["at"], cls.pitch(g.cases), instrument, pan)
+        sound.drone("10,000 people", [0.1, end], [cls.pitch(cls.LINE)] * 2, db=-9)
+        sound.notes("crossing", rings, cls.pitch(cls.LINE), voice="glass", pan=[cls.EPIDEMICS[k][2] for k in crossed], role="landmark", db=8)
 
         def key(k):
-            return au.Soundscape(2.4).notes("key", 0.1 + 0.6 * np.arange(3), cls.pitch([100, 1000, 10000]), voice=cls.EPIDEMICS[k][1], pan=cls.EPIDEMICS[k][2])
+            _, instrument, pan, _ = cls.EPIDEMICS[k]
+            return au.Soundscape(2.8, wet=0.15).glide("key", [0.1, 2.3], cls.pitch([100, 10000]), instrument, pan)
 
-        ten = df[df.cases >= 10000].groupby("epidemic").week.min()
+        west, drc_now = round(crossed["west_africa"]), round(crossed["drc_2026"])
         return au.Scene(
             id="pace",
             title="How fast did three Ebola epidemics grow?",
-            cue="Three epidemics start together. Wood on the left is West Africa, strings in the centre Kivu 2018, glass on the right the DRC in 2026. The drone is 10,000 people.",
-            takeaway=f"The 2026 epidemic passed 10,000 confirmed cases in week {ten['drc_2026']}. West Africa took until week {ten['west_africa']}. Kivu, over its first year, stayed under 3,000.",
+            cue="Three epidemics climb from their first weeks towards a held tone at 10,000 people. Strings on the left: West Africa. Clarinet in the centre: Kivu 2018. Flute on the right: the DRC in 2026.",
+            takeaway=f"The 2026 epidemic reached 10,000 confirmed cases after about {drc_now} weeks. West Africa took about {west}. Kivu, over its first year, stayed under 3,000.",
             chart=chart, sound=sound, curtains=[(0, LEAD, end)],
-            reveals={k: df["at"][df.epidemic == k] for k in cls.EPIDEMICS},
+            reveals={"crossings": rings},
             readout=[(0, "")] + [(LEAD + w * cls.STEP, f"Week {w}") for w in range(cls.WEEKS + 1)],
             layers=[
-                ("West Africa 2014", "One wooden note a week on the left. Pitch is the running total", "Pitch steps are ratios, as on the chart's log scale: the same rise in pitch is the same number of times more people."),
-                ("Kivu and Ituri 2018", "One plucked note a week in the centre", "The same region as part of the 2026 epidemic, with a different virus and a vaccine in use."),
-                ("DRC 2026", "One glass note a week on the right. It stops where the data stop", "When it goes silent, that is today. The other two carry on into weeks this epidemic has not reached."),
-                ("10,000 people", "A held tone at 10,000 confirmed cases", "A line to cross. Listen for which voice reaches it first."),
+                ("West Africa 2014", "Strings on the left. Pitch is the running total of confirmed cases", "An unbroken tone lets you hear the climb itself. How quickly the pitch rises is how quickly the epidemic grows."),
+                ("Kivu and Ituri 2018", "A clarinet in the centre", "Three instruments and three positions, so each can be followed while the others play. The same region as part of the 2026 epidemic, with a different virus and a vaccine in use."),
+                ("DRC 2026", "A flute on the right. It stops where the data stop", "When it goes silent, that is today. The other two carry on into weeks this epidemic has not reached."),
+                ("10,000 people", "A held tone at 10,000 confirmed cases", "The level to climb to. As an instrument closes in, the two tones rub against each other, then merge."),
+                ("crossing", "A glass note when an epidemic passes 10,000", "It marks the moment the ear is waiting for, on the side of the epidemic that got there."),
             ],
-            keys=[("100, 1,000, 10,000: West Africa", key("west_africa")), ("The same in 2026", key("drc_2026"))],
+            keys=[(f"{cls.EPIDEMICS[k][1].capitalize()}, 100 to 10,000", key(k)) for k in cls.EPIDEMICS],
             credit=("ONE Campaign comparison of WHO and INSP reports (MIT licence), and UNICEF's record of the 2018 to 2020 epidemic, which ends in August "
-                    "2019 (CC BY). Confirmed cases only. Testing was far scarcer in 2014, when many cases were never confirmed, so part of the gap is testing. "
-                    "The viruses differ too: Zaire in 2014 and 2018, Bundibugyo in 2026."),
+                    "2019 (CC BY). Confirmed cases only, weekly, with the tone drawn between weeks. Each starts to sound at 50 cases. Testing was far scarcer in "
+                    "2014, when many cases were never confirmed, so part of the gap is testing. The viruses differ too: Zaire in 2014 and 2018, Bundibugyo in 2026."),
         )

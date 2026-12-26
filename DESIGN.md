@@ -140,7 +140,9 @@ One tap is one person. Ituri is high and Nord-Kivu is low, as they are north and
 ### Ebola: the pace of three epidemics
 *How fast did they grow?*
 
-West Africa 2014, Kivu and Ituri 2018, and the DRC in 2026 start together at their first confirmed case. Pitch is the logarithm of the running total, to match the chart, and a drone holds 10,000 people. The 2026 voice stops where its data stop.
+West Africa 2014, Kivu and Ituri 2018, and the DRC in 2026 start together at their first confirmed case. Each is one unbroken tone on its own instrument: strings on the left, clarinet in the centre, flute on the right. Pitch is the logarithm of the running total, to match the chart, so the speed of the climb is the speed of growth. A drone holds 10,000 people, and a glass note marks each crossing. As an instrument closes in on the drone the two tones beat, then merge. The 2026 flute stops where its data stop.
+
+The first version gave each epidemic one note a week, in turn. Srini found the alternating points hard to compare. **A comparison of slopes needs lines, in sound as on a chart.** Notes suit single values, and sustained tones suit trajectories. Each tone keeps a constant loudness. The strings' and flute's vibrato, and the flute's breath, are the same at every value and only identify the instrument.
 
 ### COVID-19: Virginia stays home, a level that returns and a rhythm that does not
 *What happened to the weekend in Virginia?*
@@ -183,6 +185,7 @@ sound.save("trend.wav")
 | Flu percentages decoded from the finished mix | 296 of 330 weeks within about 1 percentage point, median error 0.05. At the slower pace of the first version it was 130 of 132 |
 | Wave as rendered by the page against Python | The same to within rounding, for the default listener |
 | Wave at other listeners | Directions tested for Virginia and Maine. No clipping at Maine, Alaska, Virginia or DC |
+| Epidemic pace tones, read back at every week | Within a quarter of a semitone, loudness within 0.2 dB |
 | Ebola taps against reported cases, each place | Exact, or within one tap of ten people |
 | Virginia daily values decoded from the finished mix | 459 of 472 days within about 1 percentage point, median error 0.03 |
 | The numbers in the flu, Ebola and Virginia takeaways, and the vaccine-era fall | Computed from the data in the tests |

@@ -151,6 +151,27 @@ def test_ebola_taps_are_people():
             assert len(ebola.tap_times(np.arange(len(df)), count, 1, rng)) == count.sum()
 
 
+def test_pace_tones_follow_the_cases():
+    """Pitch is read from each rendered tone at every week, and its loudness must not drift as it climbs."""
+    df, sound = ebola.pace.load(), ebola.pace.build().sound
+    stems = sound.dry()
+    for k, (name, _, _, _) in ebola.pace.EPIDEMICS.items():
+        g = df[df.epidemic == k].iloc[1:-1]
+        at = ebola.LEAD + g.week.to_numpy() * ebola.pace.STEP
+        # 0.38 s spans two vibrato cycles; the glide inside it is close to straight
+        clips = [stems[name][int((t - 0.19) * SR) : int((t + 0.19) * SR)] for t in at]
+        heard = []
+        for clip, truth in zip(clips, ebola.pace.pitch(g.cases)):
+            s = np.abs(np.fft.rfft(clip.sum(axis=1) * np.hanning(len(clip)), 1 << 17))
+            midi = 69 + 12 * np.log2(np.maximum(np.fft.rfftfreq(1 << 17, 1 / SR), 1) / 440)
+            near = np.abs(midi - truth) < 4
+            heard.append((midi[near] * s[near] ** 2).sum() / (s[near] ** 2).sum())
+        error = np.abs(np.array(heard) - ebola.pace.pitch(g.cases))
+        levels = [heard_level(c) for c in clips]
+        print(name, "semitones off: median", np.median(error).round(3), "max", error.max().round(2), "level range dB", np.ptp(levels).round(2))
+        assert np.median(error) < 0.15 and np.ptp(levels) < 1.5
+
+
 def test_ebola_takeaways():
     new = ebola.drc.weekly(ebola.drc.load())
     late = new.iloc[-4:]
@@ -161,7 +182,9 @@ def test_ebola_takeaways():
     new = west.diff().loc["2014-12-01":"2014-12-31"].sum()
     assert new.idxmax() == "Sierra Leone"
     df = ebola.pace.load()
-    assert df[df.cases >= 10000].groupby("epidemic").week.min().to_dict() == {"drc_2026": 23, "west_africa": 35}
+    crossed = ebola.pace.crossings(df)
+    assert set(crossed) == {"drc_2026", "west_africa"}
+    assert 22 < crossed["drc_2026"] < 23 and 34 < crossed["west_africa"] < 35
     assert df[df.epidemic == "kivu_2018"].cases.max() < 3000
 
 

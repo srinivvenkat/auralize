@@ -66,6 +66,11 @@ class Soundscape:
         at, pitch, bright = (np.atleast_2d(c) for c in columns)
         return self._add(name, role, "drone", db, at=at, pitch=pitch, bright=bright)
 
+    def glide(self, name, at, pitch, instrument, pan=0.0, role="figure", db=0.0):
+        """One sustained instrument whose pitch follows (at, pitch) without a break. See synth.INSTRUMENTS."""
+        at, pitch = np.broadcast_arrays(np.asarray(at, dtype=float), np.asarray(pitch, dtype=float))
+        return self._add(name, role, "glide", db, at=at, midi=pitch, instrument=instrument, pan=pan)
+
     def taps(self, name, at, pan=0.0, low=500.0, high=1400.0, role="figure", db=-6.0):
         """One tap per entry in `at`: a unit chart in sound. Each tap's pitch is random between low and high Hz."""
         at, pan = np.broadcast_arrays(np.asarray(at, dtype=float), pan)
@@ -116,6 +121,8 @@ class Soundscape:
                 out[first : first + size] += synth.drone(size, at - first / SR, pitch, bright)
         elif layer.kind == "taps":
             out = synth.taps(n, p["at"], p["pan"], rng, p["low"], p["high"])
+        elif layer.kind == "glide":
+            out = synth.glide(n, rng=rng, **p)
         elif layer.kind == "around":
             out = synth.around(n, **p)
         else:
