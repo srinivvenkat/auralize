@@ -1,4 +1,4 @@
-"""Four flu seasons, each played against the same typical season."""
+"""Ten flu seasons, each played against the same typical season."""
 
 from pathlib import Path
 
@@ -13,8 +13,9 @@ from .theme import AQUA, MUTED, SURFACE, themed
 WEEKS = 33  # from epidemiological week 40, early October to mid May
 PERCENT = (0, 35)
 PITCH = ("A2", "A5")
-STEP, GAP, LEAD = 0.25, 1.4, 0.6  # seconds per week, between seasons, before the first
-SHOWN = {2019: "2019-20", 2020: "2020-21", 2022: "2022-23", 2025: "2025-26"}
+STEP, GAP, LEAD = 0.15, 0.95, 0.6  # seconds per week, between seasons, before the first
+SHOWN = {y: f"{y}-{y % 100 + 1}" for y in range(2016, 2026)}  # every complete season on record
+ROW = 5
 
 
 def load():
@@ -27,7 +28,7 @@ def load():
 
 
 def typical(df):
-    """Median across all complete seasons, week by week."""
+    """Median across the ten seasons, week by week."""
     return df.groupby("week").percent_positive.median()
 
 
@@ -45,20 +46,20 @@ def build():
               axis=alt.Axis(values=list(names), labelExpr=label))
     panels = []
     for i, (season, name) in enumerate(SHOWN.items()):
-        y = alt.Y("percent_positive:Q", title="Flu tests positive (%)" if i == 0 else None,
-                  scale=alt.Scale(domain=PERCENT, nice=False), axis=alt.Axis(values=[0, 10, 20, 30]))
+        y = alt.Y("percent_positive:Q", title="Flu tests positive (%)" if i % ROW == 0 else None,
+                  scale=alt.Scale(domain=PERCENT, nice=False), axis=alt.Axis(values=[0, 10, 20, 30], minExtent=30))
         dash = alt.Chart(base).mark_line(color=MUTED, strokeWidth=1.5, strokeDash=[6, 4]).encode(x=x, y=y)
         dots = alt.Chart(df[df.season == season], name=f"weeks{i}").mark_circle(
-            color=AQUA, size=90, opacity=1, stroke=SURFACE, strokeWidth=1.5).encode(x=x, y=y)
+            color=AQUA, size=55, opacity=1, stroke=SURFACE, strokeWidth=1).encode(x=x, y=y)
         panels.append(alt.layer(dash, dots).properties(
-            width=235, height=330, title=alt.Title(name, color="#efefef", fontSize=15, fontWeight="normal")))
-    chart = themed(alt.hconcat(*panels, spacing=34))
+            width=185, height=175, title=alt.Title(name, color="#efefef", fontSize=15, fontWeight="normal")))
+    chart = themed(alt.vconcat(*(alt.hconcat(*panels[k:k + ROW], spacing=24) for k in range(0, len(panels), ROW)), spacing=12))
 
     pieces = [df[df.season == s] for s in SHOWN]
     at = [s + p.week.to_numpy() * STEP for s, p in zip(starts, pieces)]
     values = np.concatenate([p.percent_positive for p in pieces])
     sound = au.Soundscape(starts[-1] + WEEKS * STEP + 2.0)
-    sound.notes("this season", np.concatenate(at), au.scale(values, PERCENT, PITCH), voice="mallet", length=0.6,
+    sound.notes("this season", np.concatenate(at), au.scale(values, PERCENT, PITCH), voice="mallet", length=0.5,
                 pan=np.tile(np.linspace(-0.8, 0.8, WEEKS), len(SHOWN)))
     sound.drone("typical season", [s + norm.index.to_numpy() * STEP for s in starts],
                 au.scale(norm.to_numpy(), PERCENT, PITCH), db=-9)
@@ -72,7 +73,7 @@ def build():
         id="flu",
         title="Flu comes every winter. Does it come the same way?",
         cue="The drone is a typical season, the same each time. Listen for notes that leave it, and for when.",
-        takeaway="In 2020-21 flu never left the floor. In 2022-23 it peaked in early December, weeks ahead of the drone. 2025-26 peaked higher, in the last week of December.",
+        takeaway="No two winters matched. Flu all but vanished in 2020-21, came weeks early in 2022-23, and reached its two highest peaks in the last two winters.",
         chart=chart,
         sound=sound,
         curtains=[(i, s, s + WEEKS * STEP) for i, s in enumerate(starts)],
@@ -81,7 +82,7 @@ def build():
         layers=[
             ("this season", "One note a week. Higher pitch is a larger share of tests positive for flu",
              "Pitch traces the epidemic curve, so an early, late or missing peak is a change of melody."),
-            ("typical season", "The drone follows the median of all complete seasons since 2016",
+            ("typical season", "The drone follows the median of these ten seasons, week by week",
              "A season only means something against a baseline. Where the two agree they fuse, and where they differ you hear both."),
             ("new year", "A click at the turn of the year",
              "Fixes the peak in time: before the click or after it."),

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
+__ICON__
 <style>
 :root{color-scheme:dark;--surface:#191919;--raised:#242424;--line:#383838;--text:#efefef;--muted:#9c9c9c;--accent:#338ced}
 *{box-sizing:border-box}
@@ -12,6 +13,15 @@ body{background:var(--surface);color:var(--text);font:16px/1.45 system-ui,-apple
 h1{font-size:clamp(22px,2.7vw,40px);line-height:1.15;font-weight:600;margin:0;text-wrap:balance}
 header p{margin:8px 0 0;font-size:clamp(15px,1.45vw,21px);color:var(--muted);max-width:105ch;min-height:2.9em}
 header p.on{color:var(--text)}
+nav{display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:10px;font-size:15px}
+nav:empty{display:none}
+nav a{color:var(--muted);text-decoration:none;padding:2px 0;border-bottom:2px solid transparent}
+nav a:hover{color:var(--text)}
+nav a[aria-current]{color:var(--text);border-color:var(--text)}
+nav a:first-child{font-weight:600;color:var(--text)}
+.here{stroke:var(--text)!important;stroke-width:2.5px!important}
+#place[hidden]{display:none}
+select{font:inherit;color:var(--text);background:var(--raised);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
 #stage{position:relative;min-height:0;display:flex;align-items:center;justify-content:center}
 #stage svg{width:100%;height:100%;display:block}
 #stage.listen svg{visibility:hidden}
@@ -23,7 +33,7 @@ footer{display:grid;gap:12px}
 .bar{display:flex;align-items:center;gap:14px}
 button{font:inherit;color:var(--text);background:var(--raised);border:1px solid var(--line);border-radius:6px;padding:7px 13px;cursor:pointer;white-space:nowrap}
 button:hover{border-color:var(--muted)}
-button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 button[aria-pressed=false]{color:var(--muted);text-decoration:line-through}
 #play{background:var(--text);color:var(--surface);border-color:var(--text);min-width:88px;font-weight:600}
 #seek{flex:1;min-width:60px;accent-color:var(--accent)}
@@ -45,7 +55,7 @@ dialog p{color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
-<header><h1 id="title"></h1><p id="takeaway" aria-live="polite"></p></header>
+<header><nav aria-label="Diseases">__NAV__</nav><h1 id="title"></h1><p id="takeaway" aria-live="polite"></p></header>
 <main id="stage"></main>
 <footer>
   <div class="bar">
@@ -54,6 +64,7 @@ dialog p{color:var(--muted);font-size:14px}
     <span id="where"></span>
     <button id="prev" aria-label="Previous scene">←</button><span id="count"></span><button id="next" aria-label="Next scene">→</button>
   </div>
+  <div class="row" id="place" hidden><label for="state">You are in</label><select id="state"></select><button id="locate">Use my location</button><span id="located" role="status">Worked out on this page. It is not sent anywhere.</span></div>
   <div class="row"><span>Layers</span><div id="layers" class="row"></div><span>Sound key</span><div id="keys" class="row"></div>
     <button id="hide" class="push" title="L">Hide chart</button><button id="why" title="W">Why it sounds this way</button></div>
 </footer>
@@ -63,6 +74,7 @@ dialog p{color:var(--muted);font-size:14px}
 const scenes = __SCENES__;
 const $ = id => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
 let ctx, scene, index = 0, playing = false, busy = false, offset = 0, startedAt = 0, sources = [], keySource = null;
+let land = []; // state outlines in data order
 let marks = [], growing = [], curtains = [], overlay = null, muted = new Set(), token = 0;
 const buffers = new Map();
 
@@ -78,6 +90,99 @@ async function decode(b64) {
   return buffers.get(b64);
 }
 
+// --- a listener who can move. Mirrors strike(), bearings() and around() in synth.py ---
+const SR = 44100, NEAR = 800;
+let here = null; // index of the listener's place, kept between scenes but never stored
+function ring(s) {
+  const n = Math.floor(s.seconds * SR), x = new Float32Array(n), end = (n - 1) / SR;
+  for (const [f, g, d] of s.partials) for (let i = 0; i < n; i++) x[i] += g * Math.exp(-i / SR / d) * Math.sin(2 * Math.PI * f * i / SR);
+  for (let i = 0; i < n; i++) x[i] *= s.gain * Math.min(i / SR / s.attack, 1) * Math.min((end - i / SR) / 0.01, 1);
+  return x;
+}
+function bearing(a, k, me) {
+  const rad = Math.PI / 180, here = a.lat[me] * rad, there = a.lat[k] * rad, turn = (a.lon[k] - a.lon[me]) * rad;
+  const east = Math.sin(turn) * Math.cos(there);
+  const north = Math.cos(here) * Math.sin(there) - Math.sin(here) * Math.cos(there) * Math.cos(turn);
+  const away = Math.hypot(east, north);
+  const km = 6371 * Math.atan2(away, Math.sin(here) * Math.sin(there) + Math.cos(here) * Math.cos(there) * Math.cos(turn));
+  return { pan: away > 1e-9 ? east / away * km / (km + 200) : 0, gain: 1 / (1 + km / NEAR) };
+}
+function around(a, seconds, me) {
+  const left = new Float32Array(Math.floor(seconds * SR)), right = new Float32Array(left.length);
+  const spots = a.lon.map((_, k) => bearing(a, k, me)), rings = {};
+  const power = a.own ? 1 : Math.sqrt(a.source.reduce((sum, k) => sum + spots[k].gain ** 2, 0) / a.source.length);
+  a.at.forEach((at, n) => {
+    const k = a.source[n];
+    if (a.own && k !== me) return;
+    const x = rings[k] ||= ring(a.strikes[k]), angle = (spots[k].pan + 1) * Math.PI / 4, g = a.gain * spots[k].gain / power;
+    const l = g * Math.cos(angle), r = g * Math.sin(angle), stop = Math.min(x.length, left.length - at);
+    for (let i = 0; i < stop; i++) { left[at + i] += l * x[i]; right[at + i] += r * x[i]; }
+  });
+  return [left, right];
+}
+// Moving can stack nearby sounds, so a scene is turned down as a whole if it would clip.
+function render(parts, seconds, me) {
+  const mixes = parts.map(p => around(p.around, seconds, me));
+  let peak = 0;
+  if (mixes.length) for (const c of [0, 1]) for (let i = 0; i < mixes[0][c].length; i++) peak = Math.max(peak, Math.abs(mixes.reduce((sum, m) => sum + m[c][i], 0)));
+  const turn = Math.min(1, 0.85 / peak);
+  return mixes.map(m => {
+    const buffer = ctx.createBuffer(2, m[0].length, SR);
+    m.forEach((x, c) => buffer.copyToChannel(x.map(v => v * turn), c));
+    return buffer;
+  });
+}
+const rendered = new Map(); // scene -> { me, buffers }
+async function sounds() {
+  const moving = scene.layers.filter(l => l.around);
+  if (moving.length && rendered.get(scene)?.me !== here) rendered.set(scene, { me: here, buffers: render(moving, scene.seconds, here) });
+  return Promise.all(scene.layers.map(l => l.around ? rendered.get(scene).buffers[moving.indexOf(l)] : decode(l.audio)));
+}
+function inside(rings, lon, lat) {
+  let odd = false;
+  for (const r of rings) for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
+    const [x, y] = r[i], [u, v] = r[j];
+    if ((y > lat) !== (v > lat) && lon < (u - x) * (lat - y) / (v - y) + x) odd = !odd;
+  }
+  return odd;
+}
+function nearest(lon, lat) {
+  const places = scene.listener.places, k = places.findIndex(p => inside(p.rings, lon, lat));
+  if (k >= 0) return { k, exact: true };
+  // Coasts are simplified, so allow a short miss from an outline before calling it outside.
+  let best = Infinity, at = 0;
+  places.forEach((p, i) => p.rings.forEach(r => r.forEach(([x, y]) => {
+    const d = Math.hypot((x - lon) * Math.cos(lat * Math.PI / 180), y - lat);
+    if (d < best) { best = d; at = i; }
+  })));
+  return { k: at, exact: best < 0.5 };
+}
+function moveTo(k) {
+  const resume = playing;
+  pause(); stopKey();
+  here = k;
+  $('state').value = k;
+  markHere();
+  if (resume) play();
+}
+function markHere() {
+  const svg = $('stage').querySelector('svg');
+  svg.querySelectorAll('.here').forEach(n => n.classList.remove('here'));
+  const shape = land[scene.listener.places[here].shape];
+  shape.classList.add('here');
+  shape.parentNode.append(shape); // draw its outline over its neighbours
+}
+function locate() {
+  const say = text => $('located').textContent = text;
+  if (!navigator.geolocation) return say('This browser cannot tell where you are. Pick a state instead.');
+  say('Finding you…');
+  navigator.geolocation.getCurrentPosition(p => {
+    const { k, exact } = nearest(p.coords.longitude, p.coords.latitude);
+    moveTo(k);
+    say(exact ? 'Found on this page. Your location was not sent anywhere.' : `You seem to be outside the US, so this is the nearest state, ${scene.listener.places[k].name}.`);
+  }, () => say('Your location is not available. Pick a state instead.'), { timeout: 15000, maximumAge: 600000 });
+}
+
 // The audio clock drives everything on screen. outputLatency covers Bluetooth and HDMI delay.
 function now() {
   if (!playing) return offset;
@@ -90,7 +195,7 @@ async function play() {
   try {
     stopKey();
     await audio();
-    const decoded = await Promise.all(scene.layers.map(l => decode(l.audio)));
+    const decoded = await sounds();
     if (mine !== token) return;
     if (offset >= scene.seconds - 0.05) { offset = 0; draw(0, 0); }
     const at = ctx.currentTime + 0.08;
@@ -122,7 +227,7 @@ async function playKey(key) {
   pause(); stopKey();
   const mine = token;
   await audio();
-  const buffer = await decode(key.audio);
+  const buffer = key.around ? render([key], key.seconds, here)[0] : await decode(key.audio);
   if (mine !== token) return;
   stopKey();
   keySource = ctx.createBufferSource();
@@ -154,6 +259,9 @@ function boxIn(svg, node) {
   const b = node.getBBox(), m = svg.getScreenCTM().inverse().multiply(node.getScreenCTM());
   return { x: m.a * b.x + m.e, y: m.d * b.y + m.f, width: m.a * b.width, height: m.d * b.height };
 }
+const find = (svg, mark) => [...svg.querySelectorAll('[class*="mark-"]')]
+  .filter(g => g.getAttribute('class').split(' ').some(c => c.startsWith(mark) && c.endsWith('_marks')))
+  .flatMap(g => [...g.children]);
 function show(i) {
   pause(); stopKey();
   index = (i + scenes.length) % scenes.length;
@@ -161,6 +269,7 @@ function show(i) {
   $('title').textContent = scene.title;
   $('count').textContent = `${index + 1} / ${scenes.length}`;
   $('seek').max = scene.seconds;
+  history.replaceState(null, '', '#' + scene.id);
   $('credit').textContent = 'Data: ' + scene.credit;
   $('stage').innerHTML = scene.svg;
   const svg = $('stage').querySelector('svg');
@@ -168,23 +277,21 @@ function show(i) {
   svg.removeAttribute('width'); svg.removeAttribute('height');
   svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', scene.title);
 
-  const find = mark => [...svg.querySelectorAll('[class*="mark-"]')]
-    .filter(g => g.getAttribute('class').split(' ').some(c => c.startsWith(mark) && c.endsWith('_marks')))
-    .flatMap(g => [...g.children]);
   growing = scene.growth.flatMap(g => {
-    const nodes = find(g.mark);
+    const nodes = find(svg, g.mark);
     if (nodes.length !== g.steps.length) console.error(scene.id, g.mark, nodes.length, 'marks for', g.steps.length);
     return nodes.map((node, k) => ({ node, steps: g.steps[k], base: node.getAttribute('transform') || '' }));
   });
   marks = scene.reveals.flatMap(r => {
-    const nodes = find(r.mark);
+    const nodes = find(svg, r.mark);
     if (nodes.length !== r.at.length) console.error(scene.id, r.mark, nodes.length, 'marks for', r.at.length, 'onsets');
     return nodes.map((node, k) => {
       const b = boxIn(svg, node);
       return { node, at: r.at[k], x: b.x + b.width / 2, y: b.y + b.height / 2, r: Math.max(b.width, b.height) / 2, pulses: !r.mark.startsWith('links') };
     });
   });
-  const panels = [...svg.querySelectorAll('.role-scope > g > .background')];
+  // A row of charts inside a column has a background of its own. Only charts count as panels.
+  const panels = [...svg.querySelectorAll('.role-scope > g > .background')].filter(p => !p.parentNode.querySelector('.role-scope'));
   const boxes = (panels.length ? panels : [...svg.querySelectorAll('.background')]).map(p => boxIn(svg, p));
   overlay = element('g', {});
   curtains = scene.curtains.map(([panel, from, to]) => {
@@ -218,6 +325,15 @@ function show(i) {
     }
     return row;
   }));
+  $('place').hidden = !scene.listener;
+  if (scene.listener) {
+    const places = scene.listener.places;
+    here ??= places.findIndex(p => p.name === scene.listener.place);
+    $('state').replaceChildren(...places.map((p, k) => new Option(p.name, k)));
+    $('state').value = here;
+    land = find(svg, scene.listener.shapes);
+    markHere();
+  }
   draw(0, 0);
 }
 function draw(t, before) {
@@ -266,10 +382,12 @@ $('seek').oninput = e => seek(+e.target.value);
 $('prev').onclick = () => show(index - 1);
 $('next').onclick = () => show(index + 1);
 $('hide').onclick = toggleChart;
+$('state').onchange = e => { moveTo(+e.target.value); $('located').textContent = 'Worked out on this page. It is not sent anywhere.'; };
+$('locate').onclick = locate;
 $('why').onclick = () => $('sheet').showModal();
 addEventListener('keydown', e => {
   if ($('sheet').open || e.ctrlKey || e.metaKey || e.altKey) return;
-  const onButton = e.target.tagName === 'BUTTON', onSeek = e.target.tagName === 'INPUT';
+  const onButton = e.target.tagName === 'BUTTON', onSeek = ['INPUT', 'SELECT'].includes(e.target.tagName);
   if (e.key === ' ' && !onButton) { e.preventDefault(); toggle(); }
   else if ((e.key === 'ArrowRight' && !onSeek) || e.key === 'PageDown') { e.preventDefault(); show(index + 1); }
   else if ((e.key === 'ArrowLeft' && !onSeek) || e.key === 'PageUp') { e.preventDefault(); show(index - 1); }
@@ -285,7 +403,9 @@ $('stage').addEventListener('pointermove', e => {
   tip.style.cssText = `display:block;white-space:pre-line;left:${Math.min(e.clientX + 14, innerWidth - 330)}px;top:${e.clientY + 14}px`;
 });
 $('stage').addEventListener('pointerleave', () => $('tip').style.display = 'none');
-show(0);
+const linked = () => Math.max(0, scenes.findIndex(s => '#' + s.id === location.hash));
+addEventListener('hashchange', () => { if ('#' + scene.id !== location.hash) show(linked()); });
+show(linked());
 </script>
 </body>
 </html>

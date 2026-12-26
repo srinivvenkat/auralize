@@ -95,7 +95,7 @@ def pan_gains(pan):
 
 def place(out, x, at, pan, gain=1.0):
     """Mix a mono signal into a stereo buffer at `at` seconds."""
-    i = int(round(at * SR))
+    i = int(np.round(at * SR))
     if i >= len(out):
         return
     x = x[: len(out) - i]
@@ -148,6 +148,61 @@ def taps(n, at, pan, rng, low=500.0, high=1400.0):
         x = np.exp(-t / (0.003 + 5.0 / f)) * np.sin(2 * np.pi * f * t)
         x[:24] *= attack
         place(out, x / a_weight(f), when, side)
+    return out
+
+
+# --- places around a listener ------------------------------------------------
+# player.html repeats strike(), bearings() and around() so that a listener can move. Keep them in step.
+
+NEAR = 800.0  # km at which a sound has lost 6 dB
+
+
+def strike(partials, attack, seconds):
+    """A recipe that Python and the page render alike: [(Hz, gain, decay in s)], levelled to 1."""
+    recipe = {"partials": [list(map(float, p)) for p in partials], "attack": attack, "seconds": seconds, "gain": 1.0}
+    recipe["gain"] = 1 / level(_ring(recipe))
+    return recipe
+
+
+def struck(voice, midi):
+    """The strike recipe of a voice in VOICES, without its noise."""
+    ratios, gains, decays, _, attack = VOICES[voice]
+    f0 = float(hz(midi))
+    return strike([(f0 * r, g, d) for r, g, d in zip(ratios, gains, decays)], attack, 3 * max(decays))
+
+
+def _ring(recipe):
+    t = np.arange(int(recipe["seconds"] * SR)) / SR
+    x = sum(g * np.exp(-t / d) * np.sin(2 * np.pi * f * t) for f, g, d in recipe["partials"])
+    return x * recipe["gain"] * np.minimum(t / recipe["attack"], 1) * np.minimum((t[-1] - t) / 0.01, 1)
+
+
+def bearings(lon, lat, listener):
+    """Pan and gain of each place for a listener at one of them.
+
+    Pan is the east-west part of the bearing, eased to the centre within a few
+    hundred km. Gain falls with distance.
+    """
+    here, there, turn = np.radians(lat[listener]), np.radians(lat), np.radians(lon - lon[listener])
+    east = np.sin(turn) * np.cos(there)
+    north = np.cos(here) * np.sin(there) - np.sin(here) * np.cos(there) * np.cos(turn)
+    away = np.hypot(east, north)
+    km = 6371 * np.arctan2(away, np.sin(here) * np.sin(there) + np.cos(here) * np.cos(there) * np.cos(turn))
+    pan = np.where(away > 1e-9, east / np.maximum(away, 1e-9), 0) * km / (km + 200)
+    return pan, 1 / (1 + km / NEAR)
+
+
+def around(n, at, source, strikes, lon, lat, listener, own):
+    """Strikes at places. Gains are levelled over the piece, so every listener hears the same total loudness."""
+    out = np.zeros((n, 2))
+    pan, gain = bearings(lon, lat, listener)
+    if own:
+        at, source = at[source == listener], source[source == listener]
+    else:
+        gain = gain / np.sqrt((gain[source] ** 2).mean())
+    rings = {k: _ring(strikes[k]) for k in set(source.tolist())}
+    for when, k in zip(at, source):
+        place(out, rings[k], when, pan[k], gain[k])
     return out
 
 

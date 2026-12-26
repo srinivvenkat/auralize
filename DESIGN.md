@@ -1,6 +1,8 @@
 # Auralize: design
 
-Auralize turns an Altair chart into a short stereo soundscape that a speaker can play in a talk. The subject is epidemiology, mobility and public health. This document sets out the design and the reason for each choice. Four worked scenes implement it, and two classic datasets remain as teaching demos.
+Auralize turns an Altair chart into a short stereo soundscape that a speaker can play in a talk. The subject is epidemiology, mobility and public health. This document sets out the design and the reason for each choice. Nine worked scenes implement it, grouped by disease, and two classic datasets remain as teaching demos.
+
+**On the name.** We *auralize* data as we would *visualize* it, a use of the word that goes back to early 1990s papers on listening to computer programs [10, 11]. In acoustics the word means rendering a modelled sound field audible [12]. The technique here is **sonification**, and that is the term to use in a paper.
 
 ## The design in brief
 
@@ -8,7 +10,7 @@ Auralize turns an Altair chart into a short stereo soundscape that a speaker can
 2. **The chart decides the default mapping.** Position along x becomes time and pan, y becomes pitch, colour becomes voice, size becomes loudness, and small multiples become phrases.
 3. **Every sound that varies either carries data or is declared as decoration.** Nothing varies just to be interesting.
 4. **Channels are kept independent.** Pitch, pan and brightness are corrected so that they do not change loudness.
-5. **The audio is rendered once, in Python, and tested.** The slide plays that recording, and its clock moves the chart.
+5. **The audio is rendered in Python and tested.** The slide plays that recording, and its clock moves the chart. One scene, the flu wave, is rendered again in the page when the listener moves.
 
 ## What we learned from the first version
 
@@ -77,9 +79,9 @@ This is what separates a soundscape from a string of beeps. It also limits load:
 - **Ask, listen, then tell.** Each scene opens with a question and a cue for what to listen for. The takeaway appears only at the end.
 - **A sound key replaces the legend.** Buttons play reference values. Layers can be muted, so a speaker can build the scene up one layer at a time.
 
-## The four scenes
+## The scenes
 
-### 1. The measles vaccine: density over 75 years
+### Measles: the vaccine: density over 75 years
 *What did the measles vaccine sound like?*
 
 The chart is the well-known Project Tycho heat map: reported measles by state and year, 1928 to 2002. One tap is 25 reported cases per 100,000 people in a state, at half a second per year, with western states on the left and eastern on the right. A bell marks 1963.
@@ -88,19 +90,59 @@ The chart is the well-known Project Tycho heat map: reported measles by state an
 
 Taps are counted on each state's running total, so small years carry over instead of being rounded away. State-years with under 10 weeks of reports are left blank, because scaling them to a full year invents outbreaks.
 
-### 2. The return of measles: one tap per person
+### Measles: the return, one tap per person
 *What does losing measles elimination sound like?*
 
 This picks up where the first scene falls silent. Every confirmed case since January 2025 is one tap, placed by longitude, at 0.4 s per week. Circles grow on the map as cases are reported. The sound starts near the centre in Texas, moves left to Utah and right to South Carolina, then settles over Pennsylvania and Wisconsin and thickens. A low gong marks 17 November 2026, when elimination status was lost.
 
 The two measles scenes use different units, 25 per 100,000 and one person. **They must not be compared by loudness.** The page states the unit each time.
 
-### 3. Flu seasons: melody against a baseline
+### Flu: ten seasons against a baseline
 *Flu comes every winter. Does it come the same way?*
 
-This uses the structure of the Anscombe demo, which worked best on a first listen. The drone is the median season, identical each time. The notes are the actual season, one per week. An early season climbs before the drone does, and 2020-21 stays on the floor while the drone rises without it. The same structure would fit a forecast against what happened.
+This uses the structure of the Anscombe demo, which worked best on a first listen. The drone is the median season, identical each time. The notes are the actual season, one per week, for all ten complete seasons since 2016. An early season climbs before the drone does, and 2020-21 stays on the floor while the drone rises without it. Ten seasons in a minute means 0.15 s a week, so each season is a gesture of five seconds rather than a tune to follow note by note. The same structure would fit a forecast against what happened.
 
-### 4. Virginia stays home: a level that returns and a rhythm that does not
+### Flu: clinic visits against hospital admissions
+*Did a bad winter at the clinic mean a bad winter in the hospital?*
+
+ILINet is on the left in wood, NHSN admissions on the right in glass, for the four seasons since 2022-23. The two alternate instead of sounding together, so neither masks the other. They have different units, so **each has its own pitch scale, and the chart keeps them in separate rows**. The comparison to listen for is within a side, from winter to winter: visits peak between 6.8% and 8.3% every year, while admissions peak anywhere from 6.4 to 16.5 per 100,000.
+
+### Flu: the wave across the states
+*Which way does flu cross the country?*
+
+The listener stands in one state and hears the others around them.
+
+| Sound | Data |
+|---|---|
+| Glass note | The moment a state passes half of its own peak that winter, interpolated between weekly reports |
+| Soft taps | One per 2 admissions per 100,000 people |
+| Left and right | The east-west part of the direction from the listener to the state |
+| Higher pitch | Further north, because two speakers cannot put a sound in front or behind |
+| Loudness | Nearer states are louder. A sound loses 6 dB by 800 km |
+| Low gong | The listener's own state |
+
+This is the one scene where loudness and pan depend on the listener and not only on the data. The page says so, and overall loudness is levelled so that every state hears an equally loud piece.
+
+I expected a wave that travels the same way each year. **The data say otherwise.** In 2022-23 it runs from the Deep South to New England, in 2024-25 from west to east, and in 2025-26 most states take off within a week of each other. That became the question of the scene.
+
+**Location is asked for only when someone presses the button.** The browser's position is compared with state outlines stored in the page, and nothing is sent. There is no lookup by internet address, which would send data to a third party. Anyone who declines can pick a state.
+
+### Ebola: West Africa, 2014 to 2015
+*One epidemic or three?*
+
+One tap is ten reported people. Sierra Leone, Guinea and Liberia sit left to right, as they do from west to east, and each has its own band of tap pitch, so three epidemics can be told apart when they overlap.
+
+### Ebola: DRC, 2026
+*Where is Ebola moving?*
+
+One tap is one person. Ituri is high and Nord-Kivu is low, as they are north and south on the map, so the shift of the epidemic between them is a shift in pitch. **This epidemic is still going on.** The scene states its last date and does not predict.
+
+### Ebola: the pace of three epidemics
+*How fast did they grow?*
+
+West Africa 2014, Kivu and Ituri 2018, and the DRC in 2026 start together at their first confirmed case. Pitch is the logarithm of the running total, to match the chart, and a drone holds 10,000 people. The 2026 voice stops where its data stop.
+
+### COVID-19: Virginia stays home, a level that returns and a rhythm that does not
 *What happened to the weekend in Virginia?*
 
 One note per day from January 2020 to April 2021, with pitch as the share of phones that stayed home all day. Weekdays are wooden, weekends are glass. The held tone is an ordinary weekday in early 2020, and soft taps are COVID-19 cases.
@@ -138,13 +180,16 @@ sound.save("trend.wav")
 |---|---|
 | Vaccine taps against reported rates, in four eras | Within one tap per state |
 | Resurgence taps against confirmed cases, every week | Exact |
-| Flu percentages decoded from the finished mix | 130 of 132 weeks within about 1 percentage point, median error 0.03 |
+| Flu percentages decoded from the finished mix | 296 of 330 weeks within about 1 percentage point, median error 0.05. At the slower pace of the first version it was 130 of 132 |
+| Wave as rendered by the page against Python | The same to within rounding, for the default listener |
+| Wave at other listeners | Directions tested for Virginia and Maine. No clipping at Maine, Alaska, Virginia or DC |
+| Ebola taps against reported cases, each place | Exact, or within one tap of ten people |
 | Virginia daily values decoded from the finished mix | 459 of 472 days within about 1 percentage point, median error 0.03 |
-| Each takeaway about flu and Virginia, and the vaccine-era fall | Computed from the data in the tests |
+| The numbers in the flu, Ebola and Virginia takeaways, and the vaccine-era fall | Computed from the data in the tests |
 | Every revealed mark matches its data, in all scenes | Pass |
 | Clipping | None |
 
-These show that the data is *in* the sound. They do not show that people hear it. Srini listened to the first set of scenes, and that feedback chose this one. **No one has listened to these four yet.**
+These show that the data is *in* the sound. They do not show that people hear it. Srini listened to the measles, Virginia and first flu scenes and liked them. **No one has listened to the new flu and Ebola scenes yet.**
 
 **The test that matters next:** play each scene to 5 to 8 people with the chart hidden (press L). For flu, ask them to match each season to one of four curves. Guessing gets one in four right. If most people do not clearly beat that, the mapping is wrong, whatever the measurements say.
 
@@ -152,7 +197,12 @@ These show that the data is *in* the sound. They do not show that people hear it
 
 - **Vaccine.** Reported cases, not infections. Reporting was far from complete before the vaccine, so the early roar is an undercount.
 - **Resurgence.** Dated by report, not by rash onset, and later than onset by an unknown amount. Weekly batches make the rhythm inside a week meaningless. Its total is higher than CDC's 2025 and 2026 counts together (11,499 as of 17 December 2026). About 8% of cases have no exact county and sit at the centre of their state.
-- **Flu.** Share of tests positive, which depends on who gets tested. The typical season includes the four seasons shown.
+- **Flu.** Share of tests positive, which depends on who gets tested. The typical season is the median of the same ten seasons shown.
+- **ILINet and NHSN.** Flu-like illness includes COVID-19, RSV and other viruses, and NHSN counts laboratory-confirmed flu, so they would differ even with perfect reporting. NHSN reporting was voluntary from May to October 2024 and covered well under half of hospitals, just before the 2024-25 season starts. Seven missing state-weeks are filled in from their neighbours.
+- **The wave.** Weekly reports limit how finely arrivals can be ordered. In 2025-26 most states are within one week, so their order inside that week means little.
+- **West Africa.** Confirmed, probable and suspected cases by report date. Reports came in batches: Liberia's 1,393 cases in one week of late October 2014 are a backlog. Early weeks come from OCHA, later ones from WHO.
+- **DRC 2026.** Provisional counts by report date, and one downward correction is spread back over earlier days. The first two weeks have no split by province and are filled in evenly.
+- **Pace of epidemics.** Confirmed cases only. Testing was much scarcer in 2014, so part of the difference is testing. The 2018 series stops after a year, in August 2019. That epidemic ended in 2020 with more cases than are heard here.
 - **Virginia.** SafeGraph phones are a sample of people, not all of them. The signal ends on 16 April 2021, so the scene cannot show a full return. The level also drifts between years: January weekdays were at 35% in 2019 and 23% in 2020. Read the return in level with care. The weekend gap is safer, because it compares days within the same week, and it was 3 to 7 points in every month of 2019.
 
 ## Next steps, in order
@@ -175,6 +225,10 @@ These show that the data is *in* the sound. They do not show that people hear it
 8. Walker et al. [Universal Design of Auditory Graphs](https://wirelessrerc.gatech.edu/sites/default/files/publications/walker_et_al_-_a_comparison_of_sonification_mappings.pdf). Sighted listeners: temperature 11 to 6 for higher pitch, size 9 to 10.
 9. Neuhoff, Kramer and Wayand (2000). [Sonification and the interaction of perceptual dimensions](https://repository.gatech.edu/entities/publication/b42c37f0-ff76-47b9-833e-24b977198d26). I read the abstract only.
 
+10. Albright, Jackson and Francioni (1991). [Auralization of Parallel Programs](https://doi.org/10.1145/126729.1056083). It calls auralization "the sonic equivalent of visualization".
+11. DiGiano and Baecker (1992). [Program Auralization](https://graphicsinterface.org/wp-content/uploads/gi1992-6.pdf).
+12. Kleiner, Dalenbäck and Svensson (1993). [Auralization: An Overview](https://aes.org/publications/elibrary-page/?id=6976). I read the abstract only.
+
 Statements without a number are design judgement or general audio practice.
 
-**Data:** [Project Tycho](https://www.tycho.pitt.edu/) measles by state and year, from the copy in the dslabs R package. [JHU Measles Tracking Team Data](https://github.com/CSSEGISandData/measles_data), CC BY 4.0. [CDC measles counts and elimination status](https://www.cdc.gov/measles/data-research/index.html). CDC flu laboratory data, SafeGraph mobility and JHU COVID-19 cases, from the [Delphi Epidata API](https://api.delphi.cmu.edu/). State outlines from [vega-datasets](https://github.com/vega/vega-datasets).
+**Data:** [Project Tycho](https://www.tycho.pitt.edu/) measles by state and year, from the copy in the dslabs R package. [JHU Measles Tracking Team Data](https://github.com/CSSEGISandData/measles_data), CC BY 4.0. [CDC measles counts and elimination status](https://www.cdc.gov/measles/data-research/index.html). CDC flu laboratory data, ILINet, SafeGraph mobility and JHU COVID-19 cases, from the [Delphi Epidata API](https://api.delphi.cmu.edu/). [NHSN hospital admissions](https://data.cdc.gov/d/ua7e-t2fy) from CDC. West Africa from [WHO](https://data.humdata.org/dataset/0d089fa0-3567-4b01-9c03-39d340ff34e3) and [OCHA](https://data.humdata.org/dataset/f326cf9d-8e37-437d-9b85-5ea3d36e3d39). DRC 2026 and the West Africa comparison from the [ONE Campaign](https://github.com/ONEcampaign/ebola-2026-outbreak), MIT licence, compiled from INSP reports. Kivu 2018 from [UNICEF](https://data.humdata.org/dataset/a3fe7795-dbe3-410f-942c-ef407c040868), CC BY, of which only weekly totals are kept. State outlines from [vega-datasets](https://github.com/vega/vega-datasets).

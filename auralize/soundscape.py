@@ -39,6 +39,7 @@ class Soundscape:
     target_db: float = -29.0  # A-weighted level of the loudest 3 s, matched across scenes
     ceiling_db: float = -1.0  # peak limit; wins over the target
     layers: list = field(default_factory=list)
+    gain: float = field(default=None, init=False)  # master gain, known once rendered
 
     def _add(self, name, role, kind, db, **params):
         if role not in ROLES:
@@ -65,15 +66,29 @@ class Soundscape:
         at, pitch, bright = (np.atleast_2d(c) for c in columns)
         return self._add(name, role, "drone", db, at=at, pitch=pitch, bright=bright)
 
-    def taps(self, name, at, pan=0.0, role="figure", db=-6.0):
-        """One tap per entry in `at`: a unit chart in sound."""
+    def taps(self, name, at, pan=0.0, low=500.0, high=1400.0, role="figure", db=-6.0):
+        """One tap per entry in `at`: a unit chart in sound. Each tap's pitch is random between low and high Hz."""
         at, pan = np.broadcast_arrays(np.asarray(at, dtype=float), pan)
-        return self._add(name, role, "taps", db, at=np.atleast_1d(at), pan=np.atleast_1d(pan))
+        return self._add(name, role, "taps", db, at=np.atleast_1d(at), pan=np.atleast_1d(pan),
+                         low=low, high=high)
 
     def wind(self, name, at, strength, role="bed", db=-12.0):
         """Wind noise whose strength (0..1) follows the data."""
         return self._add(name, role, "wind", db, at=np.asarray(at, dtype=float),
                          strength=np.asarray(strength, dtype=float))
+
+    def around(self, name, at, source, strikes, places, listener, own=False, role="figure", db=0.0):
+        """Sounds at fixed places, heard by a listener who stands at one of them.
+
+        source    index into `places` for each onset in `at`
+        strikes   one synth.strike recipe per place
+        places    data frame with name, lon and lat
+        own       play only the sounds of the listener's own place
+        The web page can render this layer again when the listener moves.
+        """
+        return self._add(name, role, "around", db, at=np.asarray(at, dtype=float), source=np.asarray(source, dtype=int),
+                         strikes=strikes, lon=places.lon.to_numpy(), lat=places.lat.to_numpy(),
+                         listener=places.name.tolist().index(listener), own=own)
 
     def ticks(self, name, at, pitch="C6", pan=0.0, db=-16.0):
         """Quiet clicks that act as axis ticks."""
@@ -100,7 +115,9 @@ class Soundscape:
                 size = min(n, int(at[-1] * SR) + 1) - first
                 out[first : first + size] += synth.drone(size, at - first / SR, pitch, bright)
         elif layer.kind == "taps":
-            out = synth.taps(n, p["at"], p["pan"], rng)
+            out = synth.taps(n, p["at"], p["pan"], rng, p["low"], p["high"])
+        elif layer.kind == "around":
+            out = synth.around(n, **p)
         else:
             out = synth.wind(n, p["at"], p["strength"], rng)
         return out * 10 ** (layer.db / 20)
@@ -121,6 +138,7 @@ class Soundscape:
             raise ValueError("the soundscape is silent")
         gain = min(10 ** (self.target_db / 20) / loud,
                    10 ** (self.ceiling_db / 20) / np.abs(mix).max())
+        self.gain = gain
         return {name: (x * gain).astype(np.float32) for name, x in wet.items()}
 
     def save(self, path):

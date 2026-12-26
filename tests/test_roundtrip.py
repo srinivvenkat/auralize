@@ -13,7 +13,7 @@ import auralize as au
 from auralize import synth
 from auralize.synth import SR
 from demos import anscombe, barley
-from examples import flu, resurgence, vaccine, virginia
+from examples import ebola, flu, flu_severity, flu_wave, resurgence, vaccine, virginia
 
 
 @pytest.fixture(scope="module")
@@ -93,9 +93,76 @@ def test_flu_takeaway():
     df = flu.load()
     peak = df.loc[df.groupby("season").percent_positive.idxmax()].set_index("season")
     typical = flu.typical(df)
+    assert list(peak.index) == list(flu.SHOWN)
     assert peak.percent_positive[2020] < 1
+    assert set(peak.percent_positive.nlargest(2).index) == {2024, 2025}
     assert peak.epiweek[2022] == 202249 and peak.week[2022] < typical.idxmax() - 4
     assert peak.epiweek[2025] == 202552 and peak.percent_positive[2025] > typical.max()
+
+
+def test_clinic_visits_and_admissions_tell_different_stories():
+    df = flu_severity.load()
+    assert (df.groupby("season").size() == flu_severity.WEEKS).all()
+    peak = df.groupby("season")[["wili", "rate"]].max()
+    assert peak.wili.between(6.7, 8.4).all()
+    assert peak.rate[2024] > 2 * peak.rate[2022]
+
+
+def test_the_wave_takes_a_different_route_each_winter():
+    came = flu_wave.arrivals(flu_wave.load()).query("state != 'United States'").merge(
+        flu_wave.places(), left_on="state", right_on="name")
+    south = ["Alabama", "Georgia", "Mississippi", "Louisiana", "South Carolina"]
+    first = came[came.season == 2022].nsmallest(5, "week").state
+    assert set(first) <= {*south, "District Of Columbia", "Virginia"}
+    g = {s: d for s, d in came.groupby("season")}
+    print({s: (round(d.week.corr(d.lon), 2), round(d.week.corr(d.lat), 2), round(d.week.quantile(0.9) - d.week.quantile(0.1), 2)) for s, d in g.items()})
+    assert g[2022].week.corr(g[2022].lat) > 0.4  # south first
+    assert g[2024].week.corr(g[2024].lon) > 0.3  # west first
+    spread = {s: d.week.quantile(0.9) - d.week.quantile(0.1) for s, d in g.items()}
+    assert min(spread, key=spread.get) == 2025  # nearly everywhere at once
+
+
+def test_wave_taps_follow_admission_rates():
+    df = flu_wave.load().query("state != 'United States'")
+    at, state = flu_wave.tap_times(df, np.random.default_rng(0))
+    taps = pd.Series(state).value_counts() * flu_wave.RATE_PER_TAP
+    total = df.groupby("state").rate.sum()
+    assert (taps - total).abs().max() < flu_wave.RATE_PER_TAP * len(flu_wave.SEASONS)
+
+
+def test_places_sound_from_their_own_direction():
+    spots = flu_wave.places()
+    row = {name: i for i, name in enumerate(spots.name)}
+    pan, gain = synth.bearings(spots.lon.to_numpy(), spots.lat.to_numpy(), row["Virginia"])
+    assert pan[row["Virginia"]] == 0 and gain[row["Virginia"]] == 1
+    assert pan[row["California"]] < -0.5 and pan[row["Rhode Island"]] > 0.4
+    assert gain[row["Maryland"]] > gain[row["Maine"]] > gain[row["Hawaii"]]
+    from_maine, _ = synth.bearings(spots.lon.to_numpy(), spots.lat.to_numpy(), row["Maine"])
+    assert from_maine[row["Virginia"]] < 0  # move, and Virginia is on the other side
+
+
+def test_ebola_taps_are_people():
+    rng = np.random.default_rng(0)
+    for scene, unit in ((ebola.drc, 1), (ebola.west_africa, ebola.west_africa.PEOPLE_PER_TAP)):
+        df = scene.load()
+        for place in scene.PLACES:
+            count = ebola.counts(df[place], unit)
+            assert (count >= 0).all() and count.sum() == df[place].iloc[-1] // unit
+            assert len(ebola.tap_times(np.arange(len(df)), count, 1, rng)) == count.sum()
+
+
+def test_ebola_takeaways():
+    new = ebola.drc.weekly(ebola.drc.load())
+    late = new.iloc[-4:]
+    assert (late["Nord-Kivu"] > late["Ituri"]).all()
+    assert late["Ituri"].mean() < 0.5 * new["Ituri"].iloc[9:14].mean()
+    west = ebola.west_africa.load().set_index("week_ending")
+    assert west.iloc[-1].drop("Guinea").min() > west.Guinea.iloc[-1] > 3700
+    new = west.diff().loc["2014-12-01":"2014-12-31"].sum()
+    assert new.idxmax() == "Sierra Leone"
+    df = ebola.pace.load()
+    assert df[df.cases >= 10000].groupby("epidemic").week.min().to_dict() == {"drc_2026": 23, "west_africa": 35}
+    assert df[df.epidemic == "kivu_2018"].cases.max() < 3000
 
 
 def test_virginia_level_returns_but_the_weekend_does_not():
@@ -149,7 +216,8 @@ def test_from_chart_refuses_what_it_cannot_translate():
         au.scale([11], (0, 10), (0, 1))
 
 
-@pytest.mark.parametrize("module", [anscombe, barley, flu, resurgence, vaccine, virginia])
+@pytest.mark.parametrize("module", [
+    anscombe, barley, flu, flu_severity, flu_wave, resurgence, vaccine, virginia, ebola.drc, ebola.west_africa, ebola.pace])
 def test_marks_match_onsets_and_mix_is_clean(module):
     """Every mark on the chart has a sound, in the same order, and nothing clips."""
     import re
@@ -169,7 +237,7 @@ def test_marks_match_onsets_and_mix_is_clean(module):
 def decode(mix, onsets, domain):
     """Pitch of each onset in a finished mix, read back into data units."""
     mix = mix.sum(axis=1)
-    size, n = int(0.16 * SR), 1 << 16
+    size, n = int(min(0.16, np.diff(onsets).min() * 0.97) * SR), 1 << 16
     f = np.fft.rfftfreq(n, 1 / SR)
     midi = 69 + 12 * np.log2(np.maximum(f, 1) / 440)
     band = (midi > 44) & (midi < 82)
@@ -181,7 +249,7 @@ def decode(mix, onsets, domain):
     heard = []
     for at in onsets:
         # Discount what was already ringing, but only by half: a repeated note must not cancel itself.
-        new = spectrum(at + 0.01) - 0.5 * spectrum(at - 0.17)
+        new = spectrum(at + 0.01) - 0.5 * spectrum(at - 0.01 - size / SR)
         heard.append(midi[band][new[band].argmax()])
     return au.scale(heard, [au.midi("A2"), au.midi("A5")], domain, clamp=True)
 

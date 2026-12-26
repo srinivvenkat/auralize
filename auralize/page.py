@@ -13,6 +13,7 @@ from functools import cached_property
 from pathlib import Path
 
 import altair as alt
+import numpy as np
 import soundfile as sf
 import vl_convert as vlc
 
@@ -30,6 +31,8 @@ class Scene:
     readout   [(s, text)] label for the current position
     layers    [(layer name, what it means, why it sounds that way)]
     keys      [(label, Soundscape)] short clips that act as the legend
+    listener  {"place": name, "shapes": mark name of the map, "places": [{name, shape, lon, lat, rings}]}
+              lets people move; layers made with Soundscape.around follow them
     """
 
     id: str
@@ -45,6 +48,7 @@ class Scene:
     layers: list = field(default_factory=list)
     keys: list = field(default_factory=list)
     credit: str = ""
+    listener: dict = None
 
     @cached_property
     def stems(self):
@@ -62,11 +66,34 @@ def _mp3(x):
     return base64.b64encode(buffer.getvalue()).decode()
 
 
+def _audio(layer, stem, gain):
+    """Recorded sound, or the recipe for a layer that the page renders around the listener."""
+    if layer.kind != "around":
+        return {"audio": _mp3(stem)}
+    p = layer.params
+    used = sorted(set(p["source"].tolist()))
+    return {"around": {
+        "at": np.round(p["at"] * SR).astype(int).tolist(), "source": p["source"].tolist(), "own": p["own"],
+        "strikes": {k: p["strikes"][k] for k in used}, "lon": p["lon"].tolist(), "lat": p["lat"].tolist(),
+        "gain": float(gain * 10 ** (layer.db / 20)),
+    }}
+
+
+def _key(label, clip):
+    stems = clip.stems()
+    if [layer.kind for layer in clip.layers] == ["around"]:
+        return {"label": label, "seconds": clip.seconds, **_audio(clip.layers[0], None, clip.gain)}
+    return {"label": label, "audio": _mp3(sum(stems.values()))}
+
+
 def _payload(scene):
     stems = scene.stems
     described = {name for name, _, _ in scene.layers}
     if described != set(stems):
         raise ValueError(f"{scene.id}: layers described {described} but rendered {set(stems)}")
+    if scene.sound.wet and any(layer.kind == "around" for layer in scene.sound.layers):
+        raise ValueError(f"{scene.id}: the page renders around layers without a room, so set wet=0")
+    by_name = {layer.name: layer for layer in scene.sound.layers}
     return {
         "id": scene.id,
         "title": scene.title,
@@ -80,16 +107,18 @@ def _payload(scene):
                     for k, v in scene.reveals.items()],
         "growth": [{"mark": k, "steps": v} for k, v in scene.growth.items()],
         "readout": scene.readout,
-        "layers": [{"name": n, "meaning": m, "why": w, "audio": _mp3(stems[n])}
+        "layers": [{"name": n, "meaning": m, "why": w, **_audio(by_name[n], stems[n], scene.sound.gain)}
                    for n, m, w in scene.layers],
-        "keys": [{"label": label, "audio": _mp3(sum(clip.stems().values()))}
-                 for label, clip in scene.keys],
+        "keys": [_key(label, clip) for label, clip in scene.keys],
+        "listener": scene.listener,
     }
 
 
-def build_page(scenes, path, title="Auralize"):
+def build_page(scenes, path, title="Auralize", nav=(), icon=""):
+    """nav is [(label, href)]; the link to this page itself is shown as current. icon is an image URL."""
     template = (Path(__file__).parent / "player.html").read_text()
     data = json.dumps([_payload(s) for s in scenes]).replace("</", "<\\/")
     path = Path(path)
-    path.write_text(template.replace("__TITLE__", title).replace("__SCENES__", data))
+    links = "".join(f'<a href="{href}"{" aria-current=page" if href == path.name else ""}>{label}</a>' for label, href in nav)
+    path.write_text(template.replace("__TITLE__", title).replace("__NAV__", links).replace("__ICON__", icon and f'<link rel="icon" href="{icon}">').replace("__SCENES__", data))
     return path
