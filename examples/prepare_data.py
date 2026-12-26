@@ -19,6 +19,9 @@ ATLAS = "https://raw.githubusercontent.com/vega/vega-datasets/main/data/us-10m.j
 MIN_WEEKS = 10  # scaling a few reported weeks up to a year invents outbreaks
 DELPHI = "https://api.delphi.cmu.edu/epidata"
 NHSN = "https://data.cdc.gov/resource/ua7e-t2fy.csv"
+CDC_VARIANTS = "https://data.cdc.gov/resource/jr58-6ysp.csv"
+PANGO = "https://raw.githubusercontent.com/cov-lineages/pango-designation/master/pango_designation/alias_key.json"
+JHU_COVID = "https://raw.githubusercontent.com/CSSEGISandData/COVID-19/master/csse_covid_19_data/csse_covid_19_time_series"
 ONE = "https://raw.githubusercontent.com/ONEcampaign/ebola-2026-outbreak/main/data"
 HDX = "https://data.humdata.org/dataset"
 WHO_2014 = f"{HDX}/0d089fa0-3567-4b01-9c03-39d340ff34e3/resource/c59b5722-ca4b-41ca-a446-472d6d824d01/download/ebola_data_db_format.csv"
@@ -213,6 +216,75 @@ def ebola_pace():
     return df.astype("Int64")
 
 
+def india():
+    """Reported COVID-19 cases and deaths a day in India, from JHU's running totals."""
+    out = {}
+    for name in ("confirmed", "deaths"):
+        df = pd.read_csv(f"{JHU_COVID}/time_series_covid19_{name}_global.csv")
+        total = df[(df["Country/Region"] == "India") & df["Province/State"].isna()].iloc[0, 4:].astype(int)
+        total.index = pd.to_datetime(total.index, format="%m/%d/%y")
+        out[name] = never_falling(total).diff().fillna(0).astype(int)
+    df = pd.DataFrame(out).rename(columns={"confirmed": "cases"}).rename_axis("date")
+    return df.loc["2020-02-01":].reset_index()
+
+
+def variant_group(name, alias):
+    """Sort a Pango lineage into the groups heard in the variants scene, by ancestry and not by its short name."""
+
+    def full(lineage):
+        head, *rest = lineage.split(".")
+        long = alias.get(head)
+        return full(".".join([long, *rest])) if isinstance(long, str) and long else lineage
+
+    line = full(name)
+    head = line.split(".")[0]
+
+    def within(*ancestors):
+        return any(line == a or line.startswith(a + ".") for a in ancestors)
+
+    if head == "XBB":
+        return "XBB"
+    if head == "XFG":
+        return "XFG"
+    if head.startswith("X"):  # other recombinants go with a parent of the youngest group
+        parents = {variant_group(p.rstrip("*"), alias) for p in alias[head]}
+        return next(g for g in ("JN.1", "XBB", "BA.5", "BA.1 and BA.2", "Others") if g in parents)
+    for group, ancestors in (("Alpha", ["B.1.1.7"]), ("Delta", ["B.1.617.2"]), ("JN.1", ["B.1.1.529.2.86"]),
+                             ("BA.5", ["B.1.1.529.4", "B.1.1.529.5"]), ("Others", ["B.1.1.529.3"]), ("BA.1 and BA.2", ["B.1.1.529"]),
+                             ("Others", ["B.1.351", "P", "B.1.1.28", "B.1.427", "B.1.429", "B.1.526", "B.1.525", "B.1.621", "B.1.617", "R", "A"])):
+        if within(*ancestors):
+            return group
+    return "Early lineages"
+
+
+def variants():
+    """Share of US infections by variant group.
+
+    CDC re-publishes each week many times and folds old variants into "Other" as it
+    goes. For each week this takes the release that leaves the least unnamed, and
+    prefers CDC's weighted estimates, which stop in May 2025, to its raw shares.
+    """
+    pages = []
+    while not pages or len(pages[-1]) == 100000:
+        query = urlencode({"$where": "usa_or_hhsregion='USA' AND modeltype != 'smoothed'", "$order": ":id",
+                           "$limit": 100000, "$offset": 100000 * len(pages)})
+        pages.append(pd.read_csv(f"{CDC_VARIANTS}?{query}", keep_default_na=False, na_values=[""], low_memory=False))
+    df = pd.concat(pages).dropna(subset=["variant", "share"]).drop_duplicates()
+    df["week_ending"] = df.week_ending.str[:10]
+    release = ["week_ending", "modeltype", "time_interval", "creation_date"]
+    unnamed = df[df.variant == "Other"].groupby(release).share.sum()
+    total = df.groupby(release).share.sum()
+    best = unnamed[(total - 1).abs().reindex(unnamed.index) < 0.02].reset_index()
+    best = best.sort_values(["modeltype", "share"], ascending=[False, True]).drop_duplicates("week_ending")
+    df = df.merge(best[release], on=release)
+    alias = read_json(PANGO)
+    # Until Delta arrived, what CDC left unnamed was mostly the early lineages. After that it is a mix.
+    df["group"] = [("Early lineages" if week < "2021-07-01" else "Others") if v in ("Other", "NA") else variant_group(v, alias)
+                   for v, week in zip(df.variant, df.week_ending)]
+    wide = df.pivot_table(index="week_ending", columns="group", values="share", aggfunc="sum").fillna(0)
+    return wide.div(wide.sum(axis=1), axis=0).round(4).reset_index()
+
+
 def main():
     counties, states, outline = atlas()
     (DATA / "us-places.json").write_text(json.dumps(state_places(states, outline), separators=(",", ":")))
@@ -224,6 +296,8 @@ def main():
         "flu_admissions.csv": flu_admissions(),
         "flu_ilinet.csv": ilinet(),
         "virginia_mobility_covid.csv": virginia(),
+        "covid_india.csv": india(),
+        "covid_variants_us.csv": variants(),
         "ebola_west_africa.csv": west_africa(),
         "ebola_drc_2026.csv": drc_2026(),
         "ebola_pace.csv": ebola_pace(),

@@ -12,12 +12,12 @@ from PIL import Image
 
 import auralize as au
 
-from . import ebola, flu, flu_severity, flu_wave, resurgence, vaccine, virginia
+from . import ebola, flu, flu_severity, flu_wave, india, resurgence, vaccine, variants, virginia
 
 DISEASES = [
     ("Measles", "measles.html", [vaccine, resurgence]),
     ("Flu", "flu.html", [flu, flu_severity, flu_wave]),
-    ("COVID-19", "covid.html", [virginia]),
+    ("COVID-19", "covid.html", [india, variants, virginia]),
     ("Ebola", "ebola.html", [ebola.drc, ebola.west_africa, ebola.pace]),
 ]
 NAV = [("Auralize", "index.html")] + [(name, page) for name, page, _ in DISEASES]

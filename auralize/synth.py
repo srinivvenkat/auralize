@@ -156,12 +156,13 @@ def taps(n, at, pan, rng, low=500.0, high=1400.0):
 INSTRUMENTS = {
     "strings": ([1, 0.85, 0.7, 0.45, 0.42, 0.3, 0.26, 0.2, 0.16, 0.13, 0.1, 0.08], 0.14, 0.0),
     "clarinet": ([1, 0.04, 0.62, 0.06, 0.38, 0.07, 0.2, 0.06, 0.1], 0.0, 0.0),
+    "brass": ([1, 0.95, 0.85, 0.75, 0.6, 0.45, 0.33, 0.24, 0.17, 0.12, 0.08], 0.0, 0.0),
     "flute": ([1, 0.28, 0.08, 0.02], 0.05, 0.05),
 }
 
 
-def glide(n, at, midi, instrument, pan, rng, fade=0.12):
-    """One sustained voice whose pitch follows the breakpoints. Its level is held constant."""
+def glide(n, at, midi, strength, instrument, pan, rng, fade=0.12):
+    """One sustained voice through (at, midi, strength) breakpoints. Strength is the only thing that moves its level."""
     gains, vibrato, breath = INSTRUMENTS[instrument]
     t = np.arange(n) / SR
     pitch = _curve(at, midi, n)
@@ -178,6 +179,7 @@ def glide(n, at, midi, instrument, pan, rng, fade=0.12):
         octaves = np.log2(np.maximum(np.fft.rfftfreq(n, 1 / SR), 1) / 1500)
         air = np.fft.irfft(air * np.exp(-0.5 * (octaves / 0.8) ** 2), n)
         x += breath * air / air.std()
+    x *= _curve(at, strength, n)
     left, right = pan_gains(pan)
     return (x * _fade(at, n, fade))[:, None] * [left, right]
 

@@ -66,10 +66,15 @@ class Soundscape:
         at, pitch, bright = (np.atleast_2d(c) for c in columns)
         return self._add(name, role, "drone", db, at=at, pitch=pitch, bright=bright)
 
-    def glide(self, name, at, pitch, instrument, pan=0.0, role="figure", db=0.0):
-        """One sustained instrument whose pitch follows (at, pitch) without a break. See synth.INSTRUMENTS."""
-        at, pitch = np.broadcast_arrays(np.asarray(at, dtype=float), np.asarray(pitch, dtype=float))
-        return self._add(name, role, "glide", db, at=at, midi=pitch, instrument=instrument, pan=pan)
+    def glide(self, name, at, pitch, instrument, pan=0.0, strength=1.0, role="figure", db=0.0):
+        """One sustained instrument through (at, pitch, strength) breakpoints. See synth.INSTRUMENTS.
+
+        Strength is an amplitude from 0 to 1. Pass 2-D arrays, one row per
+        segment, for a tone that stops and restarts.
+        """
+        columns = np.broadcast_arrays(*(np.asarray(a, dtype=float) for a in (at, pitch, strength)))
+        at, pitch, strength = (np.atleast_2d(c) for c in columns)
+        return self._add(name, role, "glide", db, at=at, pitch=pitch, strength=strength, instrument=instrument, pan=pan)
 
     def taps(self, name, at, pan=0.0, low=500.0, high=1400.0, role="figure", db=-6.0):
         """One tap per entry in `at`: a unit chart in sound. Each tap's pitch is random between low and high Hz."""
@@ -122,7 +127,11 @@ class Soundscape:
         elif layer.kind == "taps":
             out = synth.taps(n, p["at"], p["pan"], rng, p["low"], p["high"])
         elif layer.kind == "glide":
-            out = synth.glide(n, rng=rng, **p)
+            out = np.zeros((n, 2))
+            for at, pitch, strength in zip(p["at"], p["pitch"], p["strength"]):
+                first = max(0, int(at[0] * SR))
+                size = min(n, int(at[-1] * SR) + 1) - first
+                out[first : first + size] += synth.glide(size, at - first / SR, pitch, strength, p["instrument"], p["pan"], rng)
         elif layer.kind == "around":
             out = synth.around(n, **p)
         else:

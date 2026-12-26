@@ -13,7 +13,7 @@ import auralize as au
 from auralize import synth
 from auralize.synth import SR
 from demos import anscombe, barley
-from examples import ebola, flu, flu_severity, flu_wave, resurgence, vaccine, virginia
+from examples import ebola, flu, flu_severity, flu_wave, india, resurgence, vaccine, variants, virginia
 
 
 @pytest.fixture(scope="module")
@@ -151,25 +151,74 @@ def test_ebola_taps_are_people():
             assert len(ebola.tap_times(np.arange(len(df)), count, 1, rng)) == count.sum()
 
 
+def check_tone(name, stem, at, pitch):
+    """Pitch read from a rendered tone must match the data, and its loudness must not drift as it climbs."""
+    # 0.38 s spans two vibrato cycles; the glide inside it is close to straight
+    clips = [stem[int((t - 0.19) * SR) : int((t + 0.19) * SR)] for t in at]
+    heard = []
+    for clip, truth in zip(clips, pitch):
+        s = np.abs(np.fft.rfft(clip.sum(axis=1) * np.hanning(len(clip)), 1 << 17))
+        midi = 69 + 12 * np.log2(np.maximum(np.fft.rfftfreq(1 << 17, 1 / SR), 1) / 440)
+        near = np.abs(midi - truth) < 4
+        heard.append((midi[near] * s[near] ** 2).sum() / (s[near] ** 2).sum())
+    error = np.abs(np.array(heard) - pitch)
+    levels = [heard_level(c) for c in clips]
+    print(name, "semitones off: median", np.median(error).round(3), "max", error.max().round(2), "level range dB", np.ptp(levels).round(2))
+    assert np.median(error) < 0.15 and np.ptp(levels) < 1.5
+
+
 def test_pace_tones_follow_the_cases():
-    """Pitch is read from each rendered tone at every week, and its loudness must not drift as it climbs."""
-    df, sound = ebola.pace.load(), ebola.pace.build().sound
-    stems = sound.dry()
+    df, stems = ebola.pace.load(), ebola.pace.build().sound.dry()
     for k, (name, _, _, _) in ebola.pace.EPIDEMICS.items():
         g = df[df.epidemic == k].iloc[1:-1]
-        at = ebola.LEAD + g.week.to_numpy() * ebola.pace.STEP
-        # 0.38 s spans two vibrato cycles; the glide inside it is close to straight
-        clips = [stems[name][int((t - 0.19) * SR) : int((t + 0.19) * SR)] for t in at]
-        heard = []
-        for clip, truth in zip(clips, ebola.pace.pitch(g.cases)):
-            s = np.abs(np.fft.rfft(clip.sum(axis=1) * np.hanning(len(clip)), 1 << 17))
-            midi = 69 + 12 * np.log2(np.maximum(np.fft.rfftfreq(1 << 17, 1 / SR), 1) / 440)
-            near = np.abs(midi - truth) < 4
-            heard.append((midi[near] * s[near] ** 2).sum() / (s[near] ** 2).sum())
-        error = np.abs(np.array(heard) - ebola.pace.pitch(g.cases))
-        levels = [heard_level(c) for c in clips]
-        print(name, "semitones off: median", np.median(error).round(3), "max", error.max().round(2), "level range dB", np.ptp(levels).round(2))
-        assert np.median(error) < 0.15 and np.ptp(levels) < 1.5
+        check_tone(name, stems[name], ebola.LEAD + g.week.to_numpy() * ebola.pace.STEP, ebola.pace.pitch(g.cases))
+
+
+def test_severity_tones_follow_visits_and_admissions():
+    sound = flu_severity.build().sound
+    stems = sound.dry()
+    for layer in sound.layers[:2]:
+        at, pitch = layer.params["at"][:, 1:-1].ravel(), layer.params["pitch"][:, 1:-1].ravel()
+        check_tone(layer.name, stems[layer.name], at, pitch)
+
+
+def test_india_keeps_cases_and_deaths_in_their_own_ears():
+    df, rng = india.load(), np.random.default_rng(0)
+    for field, unit in (("cases", india.CASES_PER_TAP), ("deaths", india.DEATHS_PER_TAP)):
+        assert len(india.tap_times(df, field, unit, rng)) == int(df[field].sum() // unit)
+    stems = india.build().sound.stems()
+    assert np.abs(stems["cases"][:, 1]).max() < 1e-6 and np.abs(stems["deaths"][:, 0]).max() < 1e-6
+    low, peak = india.trough(df), df.loc[df.cases.idxmax()]
+    assert low.date.strftime("%Y-%m") == "2021-02" and peak.date.strftime("%Y-%m") == "2021-05"
+    assert peak.cases > 30 * low.cases
+    late = df.loc[df.deaths.idxmax()]
+    assert 12 <= (late.date - peak.date).days <= 16 and 4100 < late.deaths < 4250
+
+
+def test_variant_loudness_is_its_share():
+    df, stems = variants.load(), variants.build().sound.dry()
+    assert np.allclose(df.sum(axis=1), 1, atol=0.002)
+    at = variants.when(df.index, df.index[0]).to_numpy()
+    for group in variants.GROUPS:
+        level = {}
+        for i in range(3, len(df) - 3):
+            if df[group].iloc[i - 1 : i + 2].min() > 0.05:
+                a = int(at[i] * SR)
+                level[i] = heard_level(stems[group][a - 2205 : a + 2205]) - 10 * np.log10(df[group].iloc[i])
+        assert np.ptp(list(level.values())) < 2  # dB, over a 13 dB range of shares
+    assert variants.takeover_weeks(df, "BA.1 and BA.2") < 3.5 < 6 < variants.takeover_weeks(df, "Delta")
+    since = df.loc["2022-01-15":, ["BA.1 and BA.2", "BA.5", "XBB", "JN.1", "XFG"]].sum(axis=1)
+    assert since.min() > 0.85
+
+
+@pytest.mark.parametrize("lineage, group", [
+    ("AY.3", "Delta"), ("BQ.1.1", "BA.5"), ("EG.5", "XBB"), ("KP.3.1.1", "JN.1"), ("XEC", "JN.1"), ("XFG.1.1", "XFG"), ("P.1", "Others"), ("B.1.2", "Early lineages")])
+def test_lineages_are_grouped_by_ancestry(lineage, group):
+    from examples.prepare_data import variant_group
+
+    alias = {"AY": "B.1.617.2", "BQ": "B.1.1.529.5.3.1.1.1.1", "EG": "XBB.1.9.2", "KP": "B.1.1.529.2.86.1.1.11.1", "P": "B.1.1.28",
+             "XBB": ["BJ.1", "BM.1.1.1"], "XEC": ["KS.1.1", "KP.3.3"], "KS": "B.1.1.529.2.86.1.1.13.1", "XFG": ["LF.7", "LP.8.1.2"]}
+    assert variant_group(lineage, alias) == group
 
 
 def test_ebola_takeaways():
@@ -240,7 +289,7 @@ def test_from_chart_refuses_what_it_cannot_translate():
 
 
 @pytest.mark.parametrize("module", [
-    anscombe, barley, flu, flu_severity, flu_wave, resurgence, vaccine, virginia, ebola.drc, ebola.west_africa, ebola.pace])
+    anscombe, barley, flu, flu_severity, flu_wave, india, resurgence, vaccine, variants, virginia, ebola.drc, ebola.west_africa, ebola.pace])
 def test_marks_match_onsets_and_mix_is_clean(module):
     """Every mark on the chart has a sound, in the same order, and nothing clips."""
     import re

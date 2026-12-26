@@ -1,6 +1,6 @@
 # Auralize: design
 
-Auralize turns an Altair chart into a short stereo soundscape that a speaker can play in a talk. The subject is epidemiology, mobility and public health. This document sets out the design and the reason for each choice. Nine worked scenes implement it, grouped by disease, and two classic datasets remain as teaching demos.
+Auralize turns an Altair chart into a short stereo soundscape that a speaker can play in a talk. The subject is epidemiology, mobility and public health. This document sets out the design and the reason for each choice. Eleven worked scenes implement it, grouped by disease, and two classic datasets remain as teaching demos.
 
 **On the name.** We *auralize* data as we would *visualize* it, a use of the word that goes back to early 1990s papers on listening to computer programs [10, 11]. In acoustics the word means rendering a modelled sound field audible [12]. The technique here is **sonification**, and that is the term to use in a paper.
 
@@ -105,7 +105,7 @@ This uses the structure of the Anscombe demo, which worked best on a first liste
 ### Flu: clinic visits against hospital admissions
 *Did a bad winter at the clinic mean a bad winter in the hospital?*
 
-ILINet is on the left in wood, NHSN admissions on the right in glass, for the four seasons since 2022-23. The two alternate instead of sounding together, so neither masks the other. They have different units, so **each has its own pitch scale, and the chart keeps them in separate rows**. The comparison to listen for is within a side, from winter to winter: visits peak between 6.8% and 8.3% every year, while admissions peak anywhere from 6.4 to 16.5 per 100,000.
+ILINet is on the left on strings, NHSN admissions on the right on a clarinet, for the four seasons since 2022-23. Both are unbroken tones, for the same reason as in the Ebola pace scene. They have different units, so **each has its own pitch scale, and the chart keeps them in separate rows**. The comparison to listen for is within a side, from winter to winter: visits peak between 6.8% and 8.3% every year, while admissions peak anywhere from 6.4 to 16.5 per 100,000.
 
 ### Flu: the wave across the states
 *Which way does flu cross the country?*
@@ -143,6 +143,20 @@ One tap is one person. Ituri is high and Nord-Kivu is low, as they are north and
 West Africa 2014, Kivu and Ituri 2018, and the DRC in 2026 start together at their first confirmed case. Each is one unbroken tone on its own instrument: strings on the left, clarinet in the centre, flute on the right. Pitch is the logarithm of the running total, to match the chart, so the speed of the climb is the speed of growth. A drone holds 10,000 people, and a glass note marks each crossing. As an instrument closes in on the drone the two tones beat, then merge. The 2026 flute stops where its data stop.
 
 The first version gave each epidemic one note a week, in turn. Srini found the alternating points hard to compare. **A comparison of slopes needs lines, in sound as on a chart.** Notes suit single values, and sustained tones suit trajectories. Each tone keeps a constant loudness. The strings' and flute's vibrato, and the flute's breath, are the same at every value and only identify the instrument.
+
+### COVID-19: India, cases in one ear and deaths in the other
+*How sudden was India's Delta wave?*
+
+One high tap in the left ear is 10,000 reported cases. One low tap in the right ear is 100 reported deaths. **Nothing is rescaled**, so the near-silence of February 2021 and the roar twelve weeks later come from one rule, and the contrast between them is the suddenness. The two units are chosen so that both ears are equally busy at one reported death per 100 reported cases, which makes the balance between ears mean something.
+
+There is no reverb, because an echo would leak into the other ear. This is the one scene that needs headphones to work fully. The taps follow seven-day averages, since the raw series follows the working week more than the epidemic.
+
+### COVID-19: variants replacing each other in the US
+*What does one variant replacing another sound like?*
+
+Each group is an instrument on a held note, and its loudness is its share of infections. Shares add up to one, and each instrument's power follows its share, so the total stays equally loud. **What changes is who is playing.** Early lineages are strings, Alpha a clarinet and Delta a flute. All of Omicron is brass, so a family arrives and its members then replace each other, each a step higher than the last. The step shows order of arrival and nothing else, and the notes are chosen to sit well together, because here pitch is a label and not a measurement.
+
+The seven groups Srini agreed to are kept, with one addition from the data. **XFG** led US infections for over a year from August 2025, and as part of JN.1 it would have been inaudible. Beta, Gamma, Epsilon, Iota, Mu and BA.3.2 never led in the US and share a quiet low tone.
 
 ### COVID-19: Virginia stays home, a level that returns and a rhythm that does not
 *What happened to the weekend in Virginia?*
@@ -185,7 +199,9 @@ sound.save("trend.wav")
 | Flu percentages decoded from the finished mix | 296 of 330 weeks within about 1 percentage point, median error 0.05. At the slower pace of the first version it was 130 of 132 |
 | Wave as rendered by the page against Python | The same to within rounding, for the default listener |
 | Wave at other listeners | Directions tested for Virginia and Maine. No clipping at Maine, Alaska, Virginia or DC |
-| Epidemic pace tones, read back at every week | Within a quarter of a semitone, loudness within 0.2 dB |
+| Continuous tones for Ebola pace and flu severity, read back at every week | Median error under 0.04 of a semitone. At the sharpest flu peaks up to 0.9, where the tone rounds the corner. Loudness steady within 0.3 dB |
+| India taps against reported cases and deaths | Exact to one tap, and nothing in the wrong ear |
+| Variant loudness against share, for shares above 5% | Within 2 dB |
 | Ebola taps against reported cases, each place | Exact, or within one tap of ten people |
 | Virginia daily values decoded from the finished mix | 459 of 472 days within about 1 percentage point, median error 0.03 |
 | The numbers in the flu, Ebola and Virginia takeaways, and the vaccine-era fall | Computed from the data in the tests |
@@ -203,6 +219,8 @@ These show that the data is *in* the sound. They do not show that people hear it
 - **Flu.** Share of tests positive, which depends on who gets tested. The typical season is the median of the same ten seasons shown.
 - **ILINet and NHSN.** Flu-like illness includes COVID-19, RSV and other viruses, and NHSN counts laboratory-confirmed flu, so they would differ even with perfect reporting. NHSN reporting was voluntary from May to October 2024 and covered well under half of hospitals, just before the 2024-25 season starts. Seven missing state-weeks are filled in from their neighbours.
 - **The wave.** Weekly reports limit how finely arrivals can be ordered. In 2025-26 most states are within one week, so their order inside that week means little.
+- **India.** Reported cases and deaths, both undercounts. WHO estimated 4.7 million excess deaths in 2020 and 2021 against 481,000 reported, which India's government disputes. States added older deaths in batches, Bihar's in June 2021 being the largest.
+- **Variants.** CDC re-publishes each week many times and folds old variants into "Other", so each week uses the release that names the most. Weighted estimates end in May 2025, and later points are raw four-week shares from few samples. The return of JN.1's other branches in November 2026 rests on such a sample. A share says nothing about how many people were infected.
 - **West Africa.** Confirmed, probable and suspected cases by report date. Reports came in batches: Liberia's 1,393 cases in one week of late October 2014 are a backlog. Early weeks come from OCHA, later ones from WHO.
 - **DRC 2026.** Provisional counts by report date, and one downward correction is spread back over earlier days. The first two weeks have no split by province and are filled in evenly.
 - **Pace of epidemics.** Confirmed cases only. Testing was much scarcer in 2014, so part of the difference is testing. The 2018 series stops after a year, in August 2019. That epidemic ended in 2020 with more cases than are heard here.
@@ -234,4 +252,4 @@ These show that the data is *in* the sound. They do not show that people hear it
 
 Statements without a number are design judgement or general audio practice.
 
-**Data:** [Project Tycho](https://www.tycho.pitt.edu/) measles by state and year, from the copy in the dslabs R package. [JHU Measles Tracking Team Data](https://github.com/CSSEGISandData/measles_data), CC BY 4.0. [CDC measles counts and elimination status](https://www.cdc.gov/measles/data-research/index.html). CDC flu laboratory data, ILINet, SafeGraph mobility and JHU COVID-19 cases, from the [Delphi Epidata API](https://api.delphi.cmu.edu/). [NHSN hospital admissions](https://data.cdc.gov/d/ua7e-t2fy) from CDC. West Africa from [WHO](https://data.humdata.org/dataset/0d089fa0-3567-4b01-9c03-39d340ff34e3) and [OCHA](https://data.humdata.org/dataset/f326cf9d-8e37-437d-9b85-5ea3d36e3d39). DRC 2026 and the West Africa comparison from the [ONE Campaign](https://github.com/ONEcampaign/ebola-2026-outbreak), MIT licence, compiled from INSP reports. Kivu 2018 from [UNICEF](https://data.humdata.org/dataset/a3fe7795-dbe3-410f-942c-ef407c040868), CC BY, of which only weekly totals are kept. State outlines from [vega-datasets](https://github.com/vega/vega-datasets).
+**Data:** [Project Tycho](https://www.tycho.pitt.edu/) measles by state and year, from the copy in the dslabs R package. [JHU Measles Tracking Team Data](https://github.com/CSSEGISandData/measles_data), CC BY 4.0. [CDC measles counts and elimination status](https://www.cdc.gov/measles/data-research/index.html). CDC flu laboratory data, ILINet, SafeGraph mobility and JHU COVID-19 cases, from the [Delphi Epidata API](https://api.delphi.cmu.edu/). [NHSN hospital admissions](https://data.cdc.gov/d/ua7e-t2fy) from CDC. West Africa from [WHO](https://data.humdata.org/dataset/0d089fa0-3567-4b01-9c03-39d340ff34e3) and [OCHA](https://data.humdata.org/dataset/f326cf9d-8e37-437d-9b85-5ea3d36e3d39). DRC 2026 and the West Africa comparison from the [ONE Campaign](https://github.com/ONEcampaign/ebola-2026-outbreak), MIT licence, compiled from INSP reports. Kivu 2018 from [UNICEF](https://data.humdata.org/dataset/a3fe7795-dbe3-410f-942c-ef407c040868), CC BY, of which only weekly totals are kept. India from [JHU CSSE](https://github.com/CSSEGISandData/COVID-19), CC BY 4.0, with the WHO estimate as reported in the [BMJ](https://www.bmj.com/content/377/bmj.o1144) and [The Quint](https://www.thequint.com/coronavirus/india-most-pandemic-related-deaths-47-million-who). [CDC variant proportions](https://data.cdc.gov/d/jr58-6ysp), grouped by [Pango](https://github.com/cov-lineages/pango-designation) ancestry. State outlines from [vega-datasets](https://github.com/vega/vega-datasets).
